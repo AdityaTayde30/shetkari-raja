@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Filter, 
   Calendar, 
@@ -9,15 +9,24 @@ import {
   Bookmark,
   Building2,
   FileSpreadsheet,
-  Globe
+  Globe,
+  Sun,
+  Droplets,
+  Activity
 } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
 import { MandiPriceTicker } from '../components/common/MandiPriceTicker';
+import { fetchAgrometData, AgrometData } from '../lib/agrometApi';
 
 export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { tokens, dispatches, activeMandi, activeState } = useProcurement();
   const [startDate, setStartDate] = useState('03-10-2025');
   const [endDate, setEndDate] = useState('02-11-2025');
+  const [agromet, setAgromet] = useState<AgrometData | null>(null);
+
+  useEffect(() => {
+    fetchAgrometData('karnal').then(data => setAgromet(data));
+  }, []);
 
   // Metrics from current state
   const totalTokens = tokens.length;
@@ -48,6 +57,50 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
 
       {/* Live Mandi Spot Price Ticker */}
       <MandiPriceTicker onNavigate={onNavigate} />
+
+      {/* Live Agrometeorological & Solar Radiation Intelligence Bar */}
+      <div 
+        onClick={() => onNavigate('/innovation/weatherLogistics')}
+        className="bg-white/90 backdrop-blur-sm border border-amber-300/80 hover:border-amber-500 p-3 rounded-xl shadow-xs flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-all hover:shadow-sm group"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-transform border border-amber-200">
+            <Sun className="w-4 h-4 text-amber-500" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded">
+                ECMWF Agromet Feed
+              </span>
+              <span className="text-xs font-bold text-gray-900">
+                Mandi Solar Irradiance & Soil Moisture Radar
+              </span>
+            </div>
+            <p className="text-[11px] text-gray-600 mt-0.5">
+              Station: <strong className="text-gray-900">{agromet?.mandi.name || 'Karnal APMC'}</strong> • Solar Irradiance: <strong className="text-amber-800">{agromet ? Math.round(agromet.current.shortwave_radiation) : '--'} W/m²</strong> • Topsoil Moisture: <strong className="text-blue-800">{agromet ? (agromet.current.soil_moisture_0_to_1cm * 100).toFixed(1) : '--'}% ({agromet?.current.soil_moisture_0_to_1cm} m³/m³)</strong>
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2 text-xs">
+            <span className="text-gray-500 text-[11px]">Grain Sun-Drying:</span>
+            <span className={`px-2 py-0.5 rounded-full font-black text-[10px] uppercase ${
+              agromet?.dryingIndex.status === 'EXCELLENT' ? 'bg-emerald-100 text-emerald-800' :
+              agromet?.dryingIndex.status === 'GOOD' ? 'bg-blue-100 text-blue-800' :
+              agromet?.dryingIndex.status === 'MODERATE' ? 'bg-amber-100 text-amber-800' :
+              'bg-rose-100 text-rose-800'
+            }`}>
+              {agromet?.dryingIndex.status || 'OPTIMAL'}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1 text-[#0F623D] font-bold text-xs group-hover:translate-x-0.5 transition-transform bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+            <span>Agromet Radar</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </div>
+        </div>
+      </div>
 
       {/* All-India National Procurement Banner */}
       <div className="bg-gradient-to-r from-[#0F623D] to-[#1E8254] text-white p-4 rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-3">

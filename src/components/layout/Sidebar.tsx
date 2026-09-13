@@ -22,7 +22,8 @@ import {
   ShoppingCart,
   ArrowDownUp,
   TrainTrack,
-  Globe
+  Globe,
+  Sun
 } from 'lucide-react';
 import { DecorativeSwoosh } from '../common/FciLogo';
 import { useLanguage } from '../../context/LanguageContext';
@@ -332,8 +333,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={() => onNavigate('/innovation/weatherLogistics')}
               className={itemClass('/innovation/weatherLogistics')}
             >
-              <Truck className="w-4 h-4 text-amber-300" />
-              <span>{t('weatherTransport', 'Weather & Transport')}</span>
+              <Sun className="w-4 h-4 text-amber-300" />
+              <span>{t('weatherTransport', 'Agromet & Solar Radar')}</span>
             </div>
 
             <div 

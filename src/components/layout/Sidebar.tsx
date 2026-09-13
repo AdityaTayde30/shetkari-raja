@@ -83,6 +83,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
 
+        {/* Live Mandi Spot Rates (थेट बाजार भाव) */}
+        <div 
+          onClick={() => onNavigate('/liveMandiPrices')}
+          className={`flex items-center gap-2.5 px-4 py-2 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none my-1 rounded-md mx-2 border ${
+            isActive('/liveMandiPrices')
+              ? 'bg-amber-400 text-emerald-950 border-amber-300 shadow-md font-extrabold'
+              : 'bg-emerald-900/60 text-emerald-200 hover:bg-emerald-800 hover:text-white border-emerald-700/50'
+          }`}
+        >
+          <Scale className="w-4 h-4 text-amber-300 flex-shrink-0" />
+          <div className="flex flex-col leading-tight">
+            <span className="font-extrabold text-[12px]">थेट बाजार भाव (Spot Prices)</span>
+            <span className="text-[9px] opacity-80 font-normal">APMC Mandi API Live Feed</span>
+          </div>
+        </div>
+
         <div 
           onClick={() => onNavigate('/home')}
           className="flex items-center gap-3 px-4 py-2 text-xs font-medium text-emerald-100 hover:bg-white/10 cursor-pointer"

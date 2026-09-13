@@ -12,6 +12,7 @@ import {
   Globe
 } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
+import { MandiPriceTicker } from '../components/common/MandiPriceTicker';
 
 export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { tokens, dispatches, activeMandi, activeState } = useProcurement();
@@ -44,6 +45,9 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           </p>
         </div>
       </div>
+
+      {/* Live Mandi Spot Price Ticker */}
+      <MandiPriceTicker onNavigate={onNavigate} />
 
       {/* All-India National Procurement Banner */}
       <div className="bg-gradient-to-r from-[#0F623D] to-[#1E8254] text-white p-4 rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-3">

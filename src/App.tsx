@@ -27,6 +27,7 @@ import {
 } from './pages/DepotInwardPages';
 
 import { AllIndiaProcurementPage } from './pages/AllIndiaProcurementPage';
+import { LiveMandiPricesPage } from './pages/LiveMandiPricesPage';
 
 // Innovation Pages
 import { AiQualityGradingPage } from './pages/innovation/AiQualityGradingPage';
@@ -128,6 +129,8 @@ export const App: React.FC = () => {
         return <TaMappingPage onNavigate={navigate} />;
       case '/allIndiaProcurement':
         return <AllIndiaProcurementPage onNavigate={navigate} />;
+      case '/liveMandiPrices':
+        return <LiveMandiPricesPage onNavigate={navigate} />;
       case '/innovation/qualityGrading':
         return <AiQualityGradingPage onNavigate={navigate} />;
       case '/innovation/voiceBooking':

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/common/SuccessModal';
 import { ALL_INDIA_FARMERS, OFFICIAL_MSP_COMMODITIES } from '../data/allIndiaData';
-import { MapPin, Globe, TrendingUp, Info, Database, Cloud, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
+import { MapPin, Globe, TrendingUp, Info, Database, Cloud, CheckCircle2, AlertCircle, Copy, Check, Radio } from 'lucide-react';
 import { saveAppointmentBooking, SaveBookingResult } from '../lib/supabaseClient';
+import { getMandiSpotPriceForCrop } from '../lib/mandiPriceApi';
 
 export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { bookToken, activeMandi, activeState, getMspForCommodity } = useProcurement();
@@ -33,6 +34,22 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [supabaseSync, setSupabaseSync] = useState<SaveBookingResult | null>(null);
   const [copiedSql, setCopiedSql] = useState(false);
+
+  // Live Mandi Spot Price state
+  const [spotPriceInfo, setSpotPriceInfo] = useState<{ modalPrice: number; market: string; arrivalDate: string } | null>(null);
+  const [loadingSpot, setLoadingSpot] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    setLoadingSpot(true);
+    getMandiSpotPriceForCrop(commodity, activeState.name).then(res => {
+      if (mounted) {
+        setSpotPriceInfo(res);
+        setLoadingSpot(false);
+      }
+    });
+    return () => { mounted = false; };
+  }, [commodity, activeState.name]);
 
   const currentMsp = getMspForCommodity(commodity);
 
@@ -136,14 +153,40 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
           </div>
         </div>
 
-        <div className="bg-white px-3.5 py-2 rounded-lg border border-emerald-200 text-right shadow-sm">
-          <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold block">
-            Govt Guaranteed MSP
-          </span>
-          <span className="text-base font-extrabold text-[#0F623D] flex items-center justify-end gap-1">
-            <TrendingUp className="w-4 h-4 text-emerald-600" />
-            ₹{currentMsp.toLocaleString()} <span className="text-xs font-normal text-gray-500">/ Quintal</span>
-          </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Govt Guaranteed MSP */}
+          <div className="bg-white px-3.5 py-2 rounded-lg border border-emerald-200 text-right shadow-sm">
+            <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold block">
+              Govt Guaranteed MSP
+            </span>
+            <span className="text-base font-extrabold text-[#0F623D] flex items-center justify-end gap-1">
+              <TrendingUp className="w-4 h-4 text-emerald-600" />
+              ₹{currentMsp.toLocaleString()} <span className="text-xs font-normal text-gray-500">/ Qtl</span>
+            </span>
+          </div>
+
+          {/* Live APMC Spot Rate from API */}
+          {spotPriceInfo ? (
+            <div className="bg-white px-3.5 py-2 rounded-lg border border-amber-300 text-right shadow-sm">
+              <div className="flex items-center justify-end gap-1 text-[10px] text-amber-900 font-bold uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
+                <span>Live APMC Spot ({spotPriceInfo.market})</span>
+              </div>
+              <span className="text-base font-extrabold text-amber-800 flex items-center justify-end gap-1">
+                <Radio className="w-3.5 h-3.5 text-amber-600" />
+                ₹{spotPriceInfo.modalPrice.toLocaleString()} <span className="text-xs font-normal text-gray-500">/ Qtl</span>
+              </span>
+            </div>
+          ) : (
+            <div className="bg-white px-3.5 py-2 rounded-lg border border-gray-200 text-right shadow-sm">
+              <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold block">
+                APMC Mandi API
+              </span>
+              <span className="text-xs font-bold text-gray-600">
+                {loadingSpot ? 'Checking spot rates...' : 'Spot rates active'}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

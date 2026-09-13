@@ -77,23 +77,36 @@
   will-change: transform;
 }
 
-/* Seamless Google Translate Integration */
-.goog-te-banner-frame.skiptranslate,
+/* Seamless Google Translate Integration - Completely Delete & Hide Top Banner */
 .goog-te-banner-frame,
-iframe.goog-te-banner-frame {
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+body > .skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-aZ2wEe-OqtPrd,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+#goog-gt-tt,
+#goog-gt-vt,
+.goog-te-balloon-frame {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;
+  width: 0 !important;
+  opacity: 0 !important;
+  max-height: 0 !important;
+  border: none !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  z-index: -9999 !important;
 }
 
 body {
   top: 0px !important;
   position: static !important;
-}
-
-#goog-gt-tt,
-.goog-te-balloon-frame {
-  display: none !important;
 }
 
 .goog-text-highlight {
@@ -105,11 +118,8 @@ body {
   display: none !important;
 }
 
-.skiptranslate:not(.goog-te-gadget) {
-  display: inline !important;
-}
-
 font {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+

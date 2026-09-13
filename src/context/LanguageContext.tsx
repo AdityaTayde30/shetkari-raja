@@ -44,6 +44,21 @@ function syncGoogleTranslateDOM(langCode: SupportedLanguage) {
       combo.value = langCode;
       combo.dispatchEvent(new Event('change', { bubbles: true }));
     }
+
+    // Completely delete any Google Translate banner/toolbar iframes and lock body.top to 0px
+    const banners = document.querySelectorAll(
+      '.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf'
+    );
+    banners.forEach(b => {
+      try {
+        b.remove();
+      } catch {
+        (b as HTMLElement).style.display = 'none';
+      }
+    });
+    if (document.body && document.body.style.top && document.body.style.top !== '0px') {
+      document.body.style.top = '0px';
+    }
   } catch (e) {
     console.warn('Google translate sync info:', e);
   }

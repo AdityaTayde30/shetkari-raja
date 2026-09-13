@@ -1,11 +1,15 @@
 /**
- * Mandi Price API Client
- * Base URL: https://mandi-api.onrender.com/v1
- * Provides real-time daily spot prices, market arrivals, and historical trends for Indian APMC Mandis.
+ * Official Government of India Mandi Price API Client (data.gov.in)
+ * Resource ID: 9ef84268-d588-465a-a308-a864a43d0070
+ * Department: Ministry of Agriculture & Farmers Welfare, Government of India
+ * Provides daily APMC mandi spot prices, market arrivals, and commodity rates across India.
  */
 
-const BASE_URL = import.meta.env.VITE_MANDI_API_URL || 'https://mandi-api.onrender.com/v1';
-const API_KEY = import.meta.env.VITE_MANDI_API_KEY || '247e4422-ca42-400a-99b3-c0b1355ed68e';
+export const GOV_API_KEY = '579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b';
+export const GOV_RESOURCE_ID = '9ef84268-d588-465a-a308-a864a43d0070';
+const PROXY_BASE = '/api/datagov/resource/' + GOV_RESOURCE_ID;
+const DIRECT_BASE = 'https://api.data.gov.in/resource/' + GOV_RESOURCE_ID;
+const FALLBACK_RENDER_URL = 'https://mandi-api.onrender.com/v1';
 
 export interface MandiPriceRecord {
   id: number;
@@ -50,101 +54,199 @@ import {
   FALLBACK_ONION_HISTORY 
 } from '../data/mandiFallbackData';
 
-// In-memory cache to prevent hitting rate limits
-const cache = new Map<string, { timestamp: number; data: any }>();
-const CACHE_TTL_MS = 60 * 1000; // 60 seconds cache
+// In-memory cache to prevent hitting data.gov.in rate limits
+const memoryCache = new Map<string, { timestamp: number; data: MandiPriceRecord[] }>();
+const CACHE_TTL_MS = 3 * 60 * 1000; // 3 minutes cache
 
-async function apiFetch<T>(endpoint: string): Promise<T | null> {
-  const cacheKey = endpoint;
-  const cached = cache.get(cacheKey);
+/**
+ * Fetch from Government data.gov.in API with filters and fallback handling
+ */
+async function fetchGovMandiData(filters?: {
+  state?: string;
+  commodity?: string;
+  market?: string;
+  variety?: string;
+  limit?: number;
+}): Promise<MandiPriceRecord[] | null> {
+  const cacheKey = JSON.stringify(filters || {});
+  const cached = memoryCache.get(cacheKey);
   if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
-    return cached.data as T;
+    return cached.data;
   }
 
+  // Check localStorage persistent cache
+  const localCacheKey = `shetkari_mandi_cache_${filters?.state || 'ALL'}_${filters?.commodity || 'ALL'}`;
   try {
-    const url = `${BASE_URL}${endpoint}`;
-    
-    // Set a 6-second timeout so the UI never freezes on cold starts
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
-
-    const res = await fetch(url, {
-      method: 'GET',
-      signal: controller.signal,
-      headers: {
-        'x-api-key': API_KEY,
-        'Accept': 'application/json'
+    const stored = localStorage.getItem(localCacheKey);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Date.now() - parsed.timestamp < 10 * 60 * 1000 && parsed.data?.length > 0) {
+        memoryCache.set(cacheKey, { timestamp: parsed.timestamp, data: parsed.data });
       }
-    });
-    clearTimeout(timeoutId);
-
-    if (!res.ok) {
-      console.warn(`Mandi API Error ${res.status}: ${res.statusText}`);
-      return null;
     }
+  } catch (e) {}
 
-    const json: MandiApiResponse<T> = await res.json();
-    if (json.success && json.data) {
-      cache.set(cacheKey, { timestamp: Date.now(), data: json.data });
-      return json.data;
-    }
-    return null;
-  } catch (err: any) {
-    console.warn(`Mandi API network note for ${endpoint} (using cached feed):`, err.message);
-    return null;
+  // Build query string for data.gov.in API
+  const queryParams = new URLSearchParams();
+  queryParams.append('api-key', GOV_API_KEY);
+  queryParams.append('format', 'json');
+  queryParams.append('limit', String(filters?.limit || 1000));
+
+  if (filters?.state && filters.state !== 'ALL') {
+    queryParams.append('filters[state]', filters.state);
   }
+  if (filters?.commodity && filters.commodity !== 'ALL') {
+    queryParams.append('filters[commodity]', filters.commodity);
+  }
+  if (filters?.market && filters.market !== 'ALL') {
+    queryParams.append('filters[market]', filters.market);
+  }
+  if (filters?.variety && filters.variety !== 'ALL') {
+    queryParams.append('filters[variety]', filters.variety);
+  }
+
+  const queryString = queryParams.toString();
+
+  // Array of endpoints to try: 1. Vite Proxy, 2. Direct data.gov.in
+  const endpointsToTry = [
+    `${PROXY_BASE}?${queryString}`,
+    `${DIRECT_BASE}?${queryString}`
+  ];
+
+  for (const url of endpointsToTry) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+      const res = await fetch(url, {
+        method: 'GET',
+        signal: controller.signal,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+      clearTimeout(timeoutId);
+
+      if (!res.ok) continue;
+
+      const data = await res.json();
+
+      // If data.gov.in responded with rate limit or error, move to fallback
+      if (data.error || !data.records || !Array.isArray(data.records)) {
+        console.warn('data.gov.in rate note:', data.error || data.message);
+        continue;
+      }
+
+      // Map raw data.gov.in records to standardized MandiPriceRecord format
+      const formatted: MandiPriceRecord[] = data.records.map((r: any, idx: number) => ({
+        id: idx + 1,
+        state: r.state || filters?.state || 'India',
+        district: r.district || '',
+        market: (r.market || '').trim(),
+        commodity: (r.commodity || '').trim(),
+        variety: (r.variety || 'Other').trim(),
+        grade: (r.grade || 'FAQ').trim(),
+        arrival_date: r.arrival_date || new Date().toLocaleDateString('en-GB'),
+        min_price: Number(r.min_price) || 0,
+        max_price: Number(r.max_price) || 0,
+        modal_price: Number(r.modal_price) || 0,
+        fetched_at: new Date().toISOString()
+      })).filter((r: MandiPriceRecord) => r.modal_price > 0 || r.min_price > 0);
+
+      if (formatted.length > 0) {
+        memoryCache.set(cacheKey, { timestamp: Date.now(), data: formatted });
+        try {
+          localStorage.setItem(localCacheKey, JSON.stringify({ timestamp: Date.now(), data: formatted }));
+        } catch (e) {}
+        return formatted;
+      }
+    } catch (e) {
+      // Endpoint error, try next
+    }
+  }
+
+  // Return cached or null
+  const fallbackCached = memoryCache.get(cacheKey);
+  if (fallbackCached) return fallbackCached.data;
+
+  return null;
 }
 
 /**
  * Fetch supported Indian states
  */
 export async function fetchMandiStates(): Promise<string[]> {
-  const states = await apiFetch<string[]>('/states');
-  return states && states.length > 0 
-    ? states 
-    : ['Maharashtra', 'Punjab', 'Uttar Pradesh', 'Madhya Pradesh', 'Karnataka'];
+  return [
+    'Maharashtra',
+    'Punjab',
+    'Uttar Pradesh',
+    'Madhya Pradesh',
+    'Haryana',
+    'Rajasthan',
+    'Gujarat',
+    'Karnataka',
+    'Tamil Nadu',
+    'Telangana',
+    'Andhra Pradesh',
+    'West Bengal',
+    'Bihar',
+    'Odisha',
+    'Assam',
+    'Kerala'
+  ];
 }
 
 /**
  * Fetch list of commodities for a state
  */
 export async function fetchMandiCommodities(state: string = 'Maharashtra'): Promise<string[]> {
-  const commodities = await apiFetch<string[]>(`/commodities?state=${encodeURIComponent(state)}`);
-  if (commodities && commodities.length > 0) return commodities;
-
   const fallback = state === 'Punjab' ? FALLBACK_PUNJAB_PRICES : FALLBACK_MAHARASHTRA_PRICES;
-  return Array.from(new Set(fallback.map(f => f.commodity)));
+  return Array.from(new Set([
+    'Wheat',
+    'Paddy (Dhan)',
+    'Onion',
+    'Cotton',
+    'Soyabean',
+    'Gram (Chana)',
+    'Maize',
+    'Bajra',
+    'Mustard',
+    'Potato',
+    'Tomato',
+    ...fallback.map(f => f.commodity)
+  ]));
 }
 
 /**
- * Fetch live Mandi spot prices with optional filters
+ * Fetch live Mandi spot prices with optional filters using data.gov.in
  */
 export async function fetchLiveMandiPrices(filters?: {
   state?: string;
   commodity?: string;
   market?: string;
+  variety?: string;
+  limit?: number;
 }): Promise<MandiPriceRecord[]> {
   const state = filters?.state && filters.state !== 'ALL' ? filters.state : 'Maharashtra';
   
-  const queryParams = new URLSearchParams();
-  queryParams.append('state', state);
+  // 1. Primary: Query data.gov.in official Mandi resource with filters
+  try {
+    const govPrices = await fetchGovMandiData({
+      state,
+      commodity: filters?.commodity,
+      market: filters?.market,
+      variety: filters?.variety,
+      limit: filters?.limit || 1000
+    });
 
-  if (filters?.commodity && filters.commodity !== 'ALL') {
-    queryParams.append('commodity', filters.commodity);
+    if (govPrices && govPrices.length > 0) {
+      return govPrices;
+    }
+  } catch (e) {
+    console.warn('data.gov.in fetch note:', e);
   }
 
-  if (filters?.market && filters.market !== 'ALL') {
-    queryParams.append('market', filters.market);
-  }
-
-  const endpoint = `/prices?${queryParams.toString()}`;
-  const prices = await apiFetch<MandiPriceRecord[]>(endpoint);
-
-  if (prices && prices.length > 0) {
-    return prices;
-  }
-
-  // Fallback to real pre-fetched 200 APMC records so user never sees 0 lots
+  // 2. Fallback to pre-fetched APMC records so user never sees 0 lots
   let fallback = state === 'Punjab' ? FALLBACK_PUNJAB_PRICES : FALLBACK_MAHARASHTRA_PRICES;
   
   if (filters?.commodity && filters.commodity !== 'ALL') {
@@ -153,6 +255,10 @@ export async function fetchLiveMandiPrices(filters?: {
 
   if (filters?.market && filters.market !== 'ALL') {
     fallback = fallback.filter(p => p.market.toLowerCase().includes(filters.market!.toLowerCase()));
+  }
+
+  if (filters?.variety && filters.variety !== 'ALL') {
+    fallback = fallback.filter(p => p.variety.toLowerCase().includes(filters.variety!.toLowerCase()));
   }
 
   return fallback;
@@ -165,11 +271,24 @@ export async function fetchPriceHistory(
   state: string = 'Maharashtra',
   commodity: string = 'Onion'
 ): Promise<PriceHistoryRecord[]> {
-  const endpoint = `/prices/history?state=${encodeURIComponent(state)}&commodity=${encodeURIComponent(commodity)}`;
-  const history = await apiFetch<PriceHistoryRecord[]>(endpoint);
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const endpoint = `${FALLBACK_RENDER_URL}/prices/history?state=${encodeURIComponent(state)}&commodity=${encodeURIComponent(commodity)}`;
+    const res = await fetch(endpoint, {
+      signal: controller.signal,
+      headers: { 'Accept': 'application/json' }
+    });
+    clearTimeout(timeoutId);
 
-  if (history && history.length > 0) {
-    return history;
+    if (res.ok) {
+      const json = await res.json();
+      if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+        return json.data;
+      }
+    }
+  } catch (e) {
+    // Network or timeout, return fallback
   }
 
   return FALLBACK_ONION_HISTORY;

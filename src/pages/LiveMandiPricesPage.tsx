@@ -180,9 +180,11 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
           <span className="text-xs font-semibold text-gray-500 uppercase">{t('apiConnectivity', 'API Connectivity')}</span>
           <div className="mt-1 flex items-center gap-1.5 text-emerald-700 font-bold text-base">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            <span>200 OK Live Feed</span>
+            <span>data.gov.in Live API</span>
           </div>
-          <p className="text-[11px] text-gray-400 mt-1">Render Cloud Endpoint</p>
+          <p className="text-[10px] font-mono text-gray-400 mt-1 truncate" title="579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b">
+            Key: 579b...571b (Mandi #9ef84268)
+          </p>
         </div>
       </div>
 

@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useProcurement } from '../context/ProcurementContext';
+import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/common/SuccessModal';
 
 export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { tokens, submitQualityCheck } = useProcurement();
+  const { t } = useLanguage();
 
   const [selectedTokenNo, setSelectedTokenNo] = useState<string>(tokens[0]?.tokenNo || '7');
   const token = tokens.find(t => t.tokenNo === selectedTokenNo) || tokens[0];
 
-  const [specification, setSpecification] = useState('FQA');
+  const [specification, setSpecification] = useState('FAQ');
   const [moisture, setMoisture] = useState('9');
   const [lusterLoss, setLusterLoss] = useState('1');
   const [otherGrains, setOtherGrains] = useState('1');
@@ -22,7 +24,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
   useEffect(() => {
     if (token?.quality) {
       setMoisture(String(token.quality.moisture));
-      setSpecification(token.quality.specification || 'FQA');
+      setSpecification(token.quality.specification || 'FAQ');
       setStatus(token.quality.status);
       setRemarks(token.quality.remarks);
     }
@@ -50,8 +52,8 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Update Quality Details at KarnalMandi01</h1>
-        <p className="text-xs text-gray-500">Mandi Lab Analysis & Fair Average Quality (FAQ) Assessment</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('updateQualityTitle', 'Update Quality Details at Mandi Lab')}</h1>
+        <p className="text-xs text-gray-500">{t('mandiLabAnalysis', 'Mandi Lab Analysis & Fair Average Quality (FAQ) Assessment')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">

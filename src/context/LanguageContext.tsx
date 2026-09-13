@@ -5,6 +5,7 @@ import {
   SUPPORTED_LANGUAGES, 
   TRANSLATIONS 
 } from '../i18n/translations';
+import { AGRI_TRANSLATIONS } from '../i18n/agriTranslations';
 
 interface LanguageContextType {
   currentLanguage: SupportedLanguage;
@@ -26,28 +27,17 @@ declare global {
 }
 
 /**
- * Sync with Google Translate Element script if available
+ * Purge any Google Translate cookies or lingering widgets
  */
-function syncGoogleTranslateDOM(langCode: SupportedLanguage) {
+function clearGoogleTranslateArtifacts() {
   try {
-    const val = langCode === 'en' ? '/auto/en' : `/auto/${langCode}`;
-    
-    // Set standard Google Translate cookie
-    document.cookie = `googtrans=${val}; path=/;`;
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
     if (window.location.hostname) {
-      document.cookie = `googtrans=${val}; domain=${window.location.hostname}; path=/;`;
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=" + window.location.hostname + "; path=/;";
     }
 
-    // Programmatically select and dispatch change event on Google Translate combo
-    const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement | null;
-    if (combo) {
-      combo.value = langCode;
-      combo.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-
-    // Completely delete any Google Translate banner/toolbar iframes and lock body.top to 0px
     const banners = document.querySelectorAll(
-      '.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf'
+      '.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, #google_translate_element'
     );
     banners.forEach(b => {
       try {
@@ -59,9 +49,7 @@ function syncGoogleTranslateDOM(langCode: SupportedLanguage) {
     if (document.body && document.body.style.top && document.body.style.top !== '0px') {
       document.body.style.top = '0px';
     }
-  } catch (e) {
-    console.warn('Google translate sync info:', e);
-  }
+  } catch (e) {}
 }
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -75,30 +63,30 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, currentLanguage);
-    syncGoogleTranslateDOM(currentLanguage);
-
-    // Multiple attempts to ensure late-loading Google Translate widget captures the language
-    const t1 = setTimeout(() => syncGoogleTranslateDOM(currentLanguage), 500);
-    const t2 = setTimeout(() => syncGoogleTranslateDOM(currentLanguage), 1500);
-    const t3 = setTimeout(() => syncGoogleTranslateDOM(currentLanguage), 3000);
-
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
+    document.documentElement.lang = currentLanguage;
+    clearGoogleTranslateArtifacts();
   }, [currentLanguage]);
 
   const setLanguage = (lang: SupportedLanguage) => {
     if (TRANSLATIONS[lang]) {
       setCurrentLanguageState(lang);
-      syncGoogleTranslateDOM(lang);
+      document.documentElement.lang = lang;
+      clearGoogleTranslateArtifacts();
     }
   };
 
   const t = (key: string, fallback?: string): string => {
     if (!key) return fallback || '';
 
+    // 1. Check specialized agricultural dictionary
+    const agriDict = AGRI_TRANSLATIONS[currentLanguage];
+    if (agriDict) {
+      if (agriDict[key]) return agriDict[key];
+      const lower = key.toLowerCase().trim();
+      if (agriDict[lower]) return agriDict[lower];
+    }
+
+    // 2. Check general portal dictionary
     const langDict = TRANSLATIONS[currentLanguage];
     if (langDict) {
       if (langDict[key]) return langDict[key];
@@ -106,7 +94,15 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (langDict[lower]) return langDict[lower];
     }
 
-    // Fallback to English dictionary
+    // 3. Fallback to English specialized agricultural dictionary
+    const enAgriDict = AGRI_TRANSLATIONS['en'];
+    if (enAgriDict) {
+      if (enAgriDict[key]) return enAgriDict[key];
+      const lower = key.toLowerCase().trim();
+      if (enAgriDict[lower]) return enAgriDict[lower];
+    }
+
+    // 4. Fallback to English general portal dictionary
     const enDict = TRANSLATIONS['en'];
     if (enDict) {
       if (enDict[key]) return enDict[key];

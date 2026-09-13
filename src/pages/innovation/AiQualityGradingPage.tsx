@@ -11,6 +11,7 @@ import {
   ArrowRight,
   ShieldAlert
 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface SamplePreset {
   id: string;
@@ -69,9 +70,31 @@ const PRESETS: SamplePreset[] = [
 ];
 
 export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
+  const { t } = useLanguage();
   const [selectedSample, setSelectedSample] = useState<SamplePreset>(PRESETS[0]);
   const [isScanning, setIsScanning] = useState(false);
   const [scanCompleted, setScanCompleted] = useState(true);
+
+  const getPresetName = (preset: SamplePreset) => {
+    if (preset.id === 'sample_1') return t('sample1Name', preset.name);
+    if (preset.id === 'sample_2') return t('sample2Name', preset.name);
+    if (preset.id === 'sample_3') return t('sample3Name', preset.name);
+    return preset.name;
+  };
+
+  const getPresetGrade = (preset: SamplePreset) => {
+    if (preset.id === 'sample_1') return t('sample1Grade', preset.grade);
+    if (preset.id === 'sample_2') return t('sample2Grade', preset.grade);
+    if (preset.id === 'sample_3') return t('sample3Grade', preset.grade);
+    return preset.grade;
+  };
+
+  const getPresetExplanation = (preset: SamplePreset) => {
+    if (preset.id === 'sample_1') return t('sample1Explanation', preset.aiExplanation);
+    if (preset.id === 'sample_2') return t('sample2Explanation', preset.aiExplanation);
+    if (preset.id === 'sample_3') return t('sample3Explanation', preset.aiExplanation);
+    return preset.aiExplanation;
+  };
 
   const handleScan = () => {
     setIsScanning(true);
@@ -98,10 +121,10 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
             </span>
           </div>
           <h1 className="text-xl font-bold text-gray-800 tracking-tight flex items-center gap-2">
-            AI Computer Vision Grain Quality Grader
+            {t('aiQualityGraderTitle', 'AI Computer Vision Grain Quality Grader')}
           </h1>
           <p className="text-xs text-gray-500">
-            Automated image segmentation and CNN model for Fair Average Quality (FAQ) grading to eliminate physical inspection bias
+            {t('aiQualityGraderSubtitle', 'Automated image segmentation and CNN model for Fair Average Quality (FAQ) grading to eliminate physical inspection bias')}
           </p>
         </div>
 
@@ -109,7 +132,7 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
           onClick={() => onNavigate('/mandiProcurement/qualityCheck')}
           className="fci-btn-primary flex items-center gap-2"
         >
-          <span>Return to Official Quality Check</span>
+          <span>{t('returnToQualityCheck', 'Return to Official Quality Check')}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
@@ -120,12 +143,12 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
           <div className="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-bold text-gray-800 text-sm flex items-center gap-1.5">
-                <Camera className="w-4 h-4 text-[#0F623D]" /> Live Grain Sample Scanner
+                <Camera className="w-4 h-4 text-[#0F623D]" /> {t('liveGrainScanner', 'Live Grain Sample Scanner')}
               </h3>
               <div className="flex items-center gap-2">
                 <span className="flex items-center gap-1 text-[11px] text-emerald-700 font-semibold">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  AI Vision Model: v3.2-ResNet50
+                  {t('aiVisionModel', 'AI Vision Model: v3.2-ResNet50')}
                 </span>
               </div>
             </div>
@@ -155,14 +178,14 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
               {!isScanning && scanCompleted && (
                 <>
                   <div className="absolute top-12 left-16 border-2 border-emerald-400 bg-emerald-500/10 rounded px-1.5 py-0.5 text-[9px] font-mono text-white font-bold">
-                    Kernel: FAQ (98%)
+                    {t('kernelFaqTag', 'Kernel: FAQ Grade (98%)')}
                   </div>
                   <div className="absolute top-36 left-48 border-2 border-emerald-400 bg-emerald-500/10 rounded px-1.5 py-0.5 text-[9px] font-mono text-white font-bold">
-                    Luster: Healthy
+                    {t('lusterHealthyTag', 'Luster: Healthy Natural Sheen')}
                   </div>
                   {selectedSample.status === 'Rejected' && (
                     <div className="absolute bottom-16 right-20 border-2 border-red-500 bg-red-500/20 rounded px-1.5 py-0.5 text-[9px] font-mono text-white font-bold animate-pulse">
-                      High Moisture Core: 14.6%
+                      {t('highMoistureCoreTag', 'High Moisture Core: 14.6%')}
                     </div>
                   )}
                 </>
@@ -177,7 +200,7 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
 
             {/* Test Sample Selector Buttons */}
             <div className="mt-4 space-y-2">
-              <p className="text-xs font-bold text-gray-700">Select Test Sample to Simulate:</p>
+              <p className="text-xs font-bold text-gray-700">{t('selectTestSample', 'Select Test Sample to Simulate:')}</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {PRESETS.map(p => (
                   <button
@@ -189,9 +212,9 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
                         : 'border-gray-200 hover:bg-gray-50 text-gray-700'
                     }`}
                   >
-                    <div className="truncate text-[11px]">{p.name.split(':')[0]}</div>
+                    <div className="truncate text-[11px]">{getPresetName(p)}</div>
                     <div className={`text-[10px] ${p.status === 'Accepted' ? 'text-emerald-700' : 'text-red-600'}`}>
-                      {p.grade.split(' ')[0]}
+                      {getPresetGrade(p)}
                     </div>
                   </button>
                 ))}
@@ -205,14 +228,14 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
                 className="fci-btn-primary flex items-center gap-1.5"
               >
                 <Scan className="w-4 h-4" />
-                <span>Re-Run AI Vision Inspection</span>
+                <span>{t('rerunAiInspection', 'Re-Run AI Vision Inspection')}</span>
               </button>
 
               <button
                 onClick={() => alert('Camera access simulation active. Using high-resolution camera sensor.')}
                 className="fci-btn-secondary"
               >
-                <Upload className="w-3.5 h-3.5" /> Upload Custom Photo
+                <Upload className="w-3.5 h-3.5" /> {t('uploadCustomPhoto', 'Upload Custom Photo')}
               </button>
             </div>
           </div>
@@ -233,10 +256,10 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
                 <XCircle className="w-8 h-8 text-red-600 flex-shrink-0" />
               )}
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider opacity-80">AI Classification Verdict</p>
-                <h4 className="text-base font-extrabold">{selectedSample.grade}</h4>
+                <p className="text-[10px] font-bold uppercase tracking-wider opacity-80">{t('aiVerdict', 'AI Classification Verdict')}</p>
+                <h4 className="text-base font-extrabold">{getPresetGrade(selectedSample)}</h4>
                 <p className="text-xs font-semibold">
-                  {selectedSample.status === 'Accepted' ? 'Recommended for Immediate Inward Procurement' : 'Fails Statutory FCI Fair Average Quality Standards'}
+                  {selectedSample.status === 'Accepted' ? t('recommendedInward', 'Recommended for Immediate Inward Procurement') : t('failsFaqStandards', 'Fails Statutory FCI Fair Average Quality Standards')}
                 </p>
               </div>
             </div>
@@ -244,21 +267,21 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
             {/* Parameter Cards */}
             <div className="space-y-3 text-xs">
               <h4 className="font-bold text-gray-800 uppercase tracking-wider text-[11px] border-b pb-1">
-                Objective Parameter Diagnostics
+                {t('objectiveParams', 'Objective Parameter Diagnostics')}
               </h4>
 
               {/* Moisture */}
               <div className="bg-gray-50 p-2.5 rounded border flex justify-between items-center">
                 <div>
-                  <span className="font-medium text-gray-700">Moisture Content:</span>
-                  <p className="text-[10px] text-gray-400">FCI Max Permissible: 12.0%</p>
+                  <span className="font-medium text-gray-700">{t('moistureContent', 'Moisture Content')}:</span>
+                  <p className="text-[10px] text-gray-400">{t('fciMaxPermissible', 'FCI Max Permissible: 12.0%')}</p>
                 </div>
                 <div className="text-right">
                   <span className={`text-base font-bold font-mono ${selectedSample.moisture > 12 ? 'text-red-600' : 'text-emerald-800'}`}>
                     {selectedSample.moisture}%
                   </span>
                   <p className="text-[9px] font-bold uppercase text-gray-500">
-                    {selectedSample.moisture > 12 ? 'FAIL' : 'PASS'}
+                    {selectedSample.moisture > 12 ? t('fail', 'FAIL') : t('pass', 'PASS')}
                   </p>
                 </div>
               </div>
@@ -266,15 +289,15 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
               {/* Damaged Grains */}
               <div className="bg-gray-50 p-2.5 rounded border flex justify-between items-center">
                 <div>
-                  <span className="font-medium text-gray-700">Damaged / Discolored Grains:</span>
-                  <p className="text-[10px] text-gray-400">FCI Max Limit: 2.0%</p>
+                  <span className="font-medium text-gray-700">{t('damagedDiscolored', 'Damaged / Discolored Grains')}:</span>
+                  <p className="text-[10px] text-gray-400">{t('damagedMaxLimit', 'FCI Max Limit: 2.0%')}</p>
                 </div>
                 <div className="text-right">
                   <span className={`text-base font-bold font-mono ${selectedSample.damagedGrains > 2 ? 'text-red-600' : 'text-emerald-800'}`}>
                     {selectedSample.damagedGrains}%
                   </span>
                   <p className="text-[9px] font-bold uppercase text-gray-500">
-                    {selectedSample.damagedGrains > 2 ? 'FAIL' : 'PASS'}
+                    {selectedSample.damagedGrains > 2 ? t('fail', 'FAIL') : t('pass', 'PASS')}
                   </p>
                 </div>
               </div>
@@ -282,15 +305,15 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
               {/* Foreign Matter */}
               <div className="bg-gray-50 p-2.5 rounded border flex justify-between items-center">
                 <div>
-                  <span className="font-medium text-gray-700">Foreign Matter & Trash:</span>
-                  <p className="text-[10px] text-gray-400">FCI Max Limit: 0.75%</p>
+                  <span className="font-medium text-gray-700">{t('foreignMatterTrash', 'Foreign Matter & Trash')}:</span>
+                  <p className="text-[10px] text-gray-400">{t('foreignMatterMaxLimit', 'FCI Max Limit: 0.75%')}</p>
                 </div>
                 <div className="text-right">
                   <span className={`text-base font-bold font-mono ${selectedSample.foreignMatter > 0.75 ? 'text-red-600' : 'text-emerald-800'}`}>
                     {selectedSample.foreignMatter}%
                   </span>
                   <p className="text-[9px] font-bold uppercase text-gray-500">
-                    {selectedSample.foreignMatter > 0.75 ? 'FAIL' : 'PASS'}
+                    {selectedSample.foreignMatter > 0.75 ? t('fail', 'FAIL') : t('pass', 'PASS')}
                   </p>
                 </div>
               </div>
@@ -298,14 +321,14 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
               {/* Luster Score */}
               <div className="bg-gray-50 p-2.5 rounded border flex justify-between items-center">
                 <div>
-                  <span className="font-medium text-gray-700">Luster & Vitreous Sheen:</span>
-                  <p className="text-[10px] text-gray-400">Spectral Reflectance Index</p>
+                  <span className="font-medium text-gray-700">{t('lusterSheen', 'Luster & Vitreous Sheen')}:</span>
+                  <p className="text-[10px] text-gray-400">{t('spectralReflectance', 'Spectral Reflectance Index')}</p>
                 </div>
                 <div className="text-right">
                   <span className="text-base font-bold font-mono text-emerald-800">
                     {selectedSample.lusterScore} / 100
                   </span>
-                  <p className="text-[9px] font-bold text-emerald-700 uppercase">HIGH LUSTER</p>
+                  <p className="text-[9px] font-bold text-emerald-700 uppercase">{t('highLuster', 'HIGH LUSTER')}</p>
                 </div>
               </div>
             </div>
@@ -313,22 +336,22 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
             {/* AI Explanation Box */}
             <div className="p-3 bg-indigo-50 border border-indigo-200 rounded text-xs text-indigo-950 space-y-1">
               <p className="font-bold flex items-center gap-1 text-[11px] text-indigo-900">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600" /> Model Diagnostic Rationale:
+                <Sparkles className="w-3.5 h-3.5 text-indigo-600" /> {t('modelRationale', 'Model Diagnostic Rationale')}:
               </p>
               <p className="leading-relaxed text-[11px]">
-                {selectedSample.aiExplanation}
+                {getPresetExplanation(selectedSample)}
               </p>
             </div>
 
             {/* Auto Populate Button */}
             <button
               onClick={() => {
-                alert(`AI Quality metrics for ${selectedSample.name.split(':')[0]} recorded! Returning to Mandi Flow.`);
+                alert(`AI Quality metrics recorded! Returning to Mandi Flow.`);
                 onNavigate('/mandiProcurement/qualityCheck');
               }}
               className="w-full py-2.5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-bold rounded text-xs transition-all shadow flex items-center justify-center gap-1.5"
             >
-              <span>Sync Results to Mandi Quality Record</span>
+              <span>{t('syncToMandiRecord', 'Sync Results to Mandi Quality Record')}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

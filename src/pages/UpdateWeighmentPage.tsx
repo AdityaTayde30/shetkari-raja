@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useProcurement } from '../context/ProcurementContext';
+import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/common/SuccessModal';
 
 export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { tokens, submitWeighment } = useProcurement();
+  const { t } = useLanguage();
 
   const [selectedTokenNo, setSelectedTokenNo] = useState<string>(tokens[0]?.tokenNo || '7');
   const token = tokens.find(t => t.tokenNo === selectedTokenNo) || tokens[0];
@@ -45,8 +47,8 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Update Weighment</h1>
-        <p className="text-xs text-gray-500">Gross Procurement Scale Weight and Bag Tare Registration</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('weighmentTitle', 'Electronic Weighbridge - Update Weighment')}</h1>
+        <p className="text-xs text-gray-500">{t('weighmentSubtitle', 'Gross Procurement Scale Weight and Bag Tare Registration')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">

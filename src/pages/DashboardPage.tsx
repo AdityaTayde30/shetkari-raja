@@ -15,11 +15,13 @@ import {
   Activity
 } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
+import { useLanguage } from '../context/LanguageContext';
 import { MandiPriceTicker } from '../components/common/MandiPriceTicker';
 import { fetchAgrometData, AgrometData } from '../lib/agrometApi';
 
 export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { tokens, dispatches, activeMandi, activeState } = useProcurement();
+  const { t } = useLanguage();
   const [startDate, setStartDate] = useState('03-10-2025');
   const [endDate, setEndDate] = useState('02-11-2025');
   const [agromet, setAgromet] = useState<AgrometData | null>(null);
@@ -44,13 +46,13 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
       >
         <div className="max-w-2xl z-10">
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-gray-950 uppercase tracking-wide mb-2 shadow-sm">
-            🌾 अन्नदाता सुखी भव • शेतकरी राजा
+            {t('heroBadge', '🌾 अन्नदाता सुखी भव • शेतकरी राजा')}
           </div>
           <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-            शेतकरी राजा – समृद्ध शेती, सुरक्षित भारत
+            {t('heroTitle', 'शेतकरी राजा – समृद्ध शेती, सुरक्षित भारत')}
           </h2>
           <p className="text-xs text-emerald-100/90 mt-1 max-w-xl leading-relaxed">
-            Transparent Mandi procurement, direct CCEA Minimum Support Price (MSP) grain intake, electronic weighbridge verification, and instant DBT settlements.
+            {t('heroSubtitle', 'Transparent Mandi procurement, direct CCEA Minimum Support Price (MSP) grain intake, electronic weighbridge verification, and instant DBT settlements.')}
           </p>
         </div>
       </div>
@@ -73,18 +75,18 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
                 ECMWF Agromet Feed
               </span>
               <span className="text-xs font-bold text-gray-900">
-                Mandi Solar Irradiance & Soil Moisture Radar
+                {t('mandiSolarRadar', 'Mandi Solar Irradiance & Soil Moisture Radar')}
               </span>
             </div>
             <p className="text-[11px] text-gray-600 mt-0.5">
-              Station: <strong className="text-gray-900">{agromet?.mandi.name || 'Karnal APMC'}</strong> • Solar Irradiance: <strong className="text-amber-800">{agromet ? Math.round(agromet.current.shortwave_radiation) : '--'} W/m²</strong> • Topsoil Moisture: <strong className="text-blue-800">{agromet ? (agromet.current.soil_moisture_0_to_1cm * 100).toFixed(1) : '--'}% ({agromet?.current.soil_moisture_0_to_1cm} m³/m³)</strong>
+              {t('currentStation', 'Current Station')}: <strong className="text-gray-900">{agromet?.mandi.name || 'Karnal APMC'}</strong> • Solar Irradiance: <strong className="text-amber-800">{agromet ? Math.round(agromet.current.shortwave_radiation) : '--'} W/m²</strong> • Topsoil Moisture: <strong className="text-blue-800">{agromet ? (agromet.current.soil_moisture_0_to_1cm * 100).toFixed(1) : '--'}% ({agromet?.current.soil_moisture_0_to_1cm} m³/m³)</strong>
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="hidden sm:flex items-center gap-2 text-xs">
-            <span className="text-gray-500 text-[11px]">Grain Sun-Drying:</span>
+            <span className="text-gray-500 text-[11px]">{t('grainSunDrying', 'Grain Sun-Drying')}:</span>
             <span className={`px-2 py-0.5 rounded-full font-black text-[10px] uppercase ${
               agromet?.dryingIndex.status === 'EXCELLENT' ? 'bg-emerald-100 text-emerald-800' :
               agromet?.dryingIndex.status === 'GOOD' ? 'bg-blue-100 text-blue-800' :
@@ -96,7 +98,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           </div>
 
           <div className="flex items-center gap-1 text-[#0F623D] font-bold text-xs group-hover:translate-x-0.5 transition-transform bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
-            <span>Agromet Radar</span>
+            <span>{t('agrometRadar', 'Agromet Radar')}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -111,14 +113,14 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           <div>
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-sm tracking-wide">
-                अखिल भारतीय शेतकरी खरेदी मंच (All-India Procurement Network)
+                {t('nationalHubTitle', 'अखिल भारतीय शेतकरी खरेदी मंच (All-India Procurement Network)')}
               </span>
               <span className="bg-amber-400 text-gray-950 font-extrabold text-[10px] px-2 py-0.5 rounded">
                 15 STATES • 16 MSP CROPS
               </span>
             </div>
             <p className="text-xs text-emerald-100 mt-0.5">
-              Current Station: <strong>{activeMandi.name}</strong> ({activeMandi.district}, {activeState.name}) • Assigned Depot: <strong>{activeMandi.fciDepot}</strong>
+              {t('currentStation', 'Current Station')}: <strong>{activeMandi.name}</strong> ({activeMandi.district}, {activeState.name}) • {t('assignedDepot', 'Assigned Depot')}: <strong>{activeMandi.fciDepot}</strong>
             </p>
           </div>
         </div>
@@ -127,7 +129,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           onClick={() => onNavigate('/allIndiaProcurement')}
           className="px-3.5 py-1.5 bg-white hover:bg-emerald-50 text-[#0F623D] rounded-md text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
         >
-          <span>Open National Hub</span>
+          <span>{t('openNationalHub', 'Open National Hub')}</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -135,20 +137,20 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
       {/* Top Filter Bar (matching frame_030s.jpg) */}
       <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-800 tracking-tight">Executive Procurement & Depot Dashboard</h1>
-          <p className="text-xs text-gray-500">Real-time surveillance of Mandi inwards, storage utilization & quality analysis</p>
+          <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('execDashboardTitle', 'Executive Procurement & Depot Dashboard')}</h1>
+          <p className="text-xs text-gray-500">{t('execDashboardSubtitle', 'Real-time surveillance of Mandi inwards, storage utilization & quality analysis')}</p>
         </div>
 
         <div className="flex items-center gap-3 bg-gray-50 px-4 py-2 rounded-md border border-gray-200 text-xs font-semibold text-gray-700">
           <Calendar className="w-4 h-4 text-[#0F623D]" />
           <div className="flex items-center gap-2">
-            <span>Start Date: <strong className="text-gray-900">{startDate}</strong></span>
+            <span>{t('startDate', 'Start Date')}: <strong className="text-gray-900">{startDate}</strong></span>
             <span className="text-gray-400">|</span>
-            <span>End Date: <strong className="text-gray-900">{endDate}</strong></span>
+            <span>{t('endDate', 'End Date')}: <strong className="text-gray-900">{endDate}</strong></span>
           </div>
           <button 
             className="p-1 hover:bg-gray-200 rounded text-gray-600 transition-colors"
-            title="Filter Date Range"
+            title={t('filterDateRange', 'Filter Date Range')}
             onClick={() => {
               const newStart = prompt('Enter start date (DD-MM-YYYY):', startDate);
               if (newStart) setStartDate(newStart);
@@ -164,9 +166,9 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-xs font-bold text-[#0F623D] uppercase tracking-wider flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#0F623D]"></span>
-            Active Mandi Procurement & Depot Dispatch Workflow Pipeline
+            {t('pipelineTitle', 'Active Mandi Procurement & Depot Dispatch Workflow Pipeline')}
           </h2>
-          <span className="text-[11px] text-emerald-800 font-medium">Click any step to launch screen</span>
+          <span className="text-[11px] text-emerald-800 font-medium">{t('clickStepToLaunch', 'Click any step to launch screen')}</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
@@ -176,10 +178,10 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           >
             <div className="text-[10px] text-gray-400 font-mono">STEP 1</div>
             <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              Token Booking
+              {t('tokenBooking', 'Token Booking')}
               <Bookmark className="w-3.5 h-3.5 text-emerald-600" />
             </div>
-            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalTokens} Booked</div>
+            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalTokens} {t('booked', 'Booked')}</div>
           </button>
 
           <button
@@ -188,7 +190,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           >
             <div className="text-[10px] text-gray-400 font-mono">STEP 2</div>
             <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              Quality Check
+              {t('qualityCheck', 'Quality Check')}
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             </div>
             <div className="text-[10px] text-gray-500 mt-1">FAQ Analysis</div>
@@ -200,7 +202,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           >
             <div className="text-[10px] text-gray-400 font-mono">STEP 3</div>
             <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              Weighment
+              {t('updateWeighment', 'Weighment')}
               <Package className="w-3.5 h-3.5 text-emerald-600" />
             </div>
             <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalProcuredQtls} Qtls</div>
@@ -212,7 +214,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           >
             <div className="text-[10px] text-gray-400 font-mono">STEP 4</div>
             <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              Farmer Pay & Slip
+              {t('paymentDetails', 'Farmer Pay & Slip')}
               <ArrowUpRight className="w-3.5 h-3.5 text-emerald-600" />
             </div>
             <div className="text-[10px] text-gray-500 mt-1">DBT / MSP</div>
@@ -224,7 +226,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           >
             <div className="text-[10px] text-gray-400 font-mono">STEP 5</div>
             <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              Mandi Stock
+              {t('viewMandiBalance', 'Mandi Stock')}
               <Building2 className="w-3.5 h-3.5 text-emerald-600" />
             </div>
             <div className="text-[10px] text-emerald-700 mt-1 font-semibold">10 Bags (5 Qtl)</div>
@@ -236,10 +238,10 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           >
             <div className="text-[10px] text-gray-400 font-mono">STEP 6</div>
             <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              Truck Chit
+              {t('dispatchChit', 'Truck Chit')}
               <Truck className="w-3.5 h-3.5 text-emerald-600" />
             </div>
-            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalDispatches} Dispatched</div>
+            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalDispatches} {t('dispatched', 'Dispatched')}</div>
           </button>
 
           <button
@@ -248,7 +250,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           >
             <div className="text-[10px] text-gray-400 font-mono">STEP 7</div>
             <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              Depot In-Weight
+              {t('inWeight', 'Depot In-Weight')}
               <Package className="w-3.5 h-3.5 text-emerald-600" />
             </div>
             <div className="text-[10px] text-gray-500 mt-1">1000 Qtls Gross</div>
@@ -260,7 +262,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           >
             <div className="text-[10px] text-gray-400 font-mono">STEP 8</div>
             <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              DSR Report
+              {t('dsrReport', 'DSR Report')}
               <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
             </div>
             <div className="text-[10px] text-emerald-700 mt-1 font-semibold">Shed 3 Stacks</div>

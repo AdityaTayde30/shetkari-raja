@@ -29,7 +29,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) => {
   const { currentUser, logout, switchRole, resetDemoData, activeMandi } = useProcurement();
-  const { currentLanguage, setLanguage, supportedLanguages, currentLanguageMeta } = useLanguage();
+  const { currentLanguage, setLanguage, t, supportedLanguages, currentLanguageMeta } = useLanguage();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
 
@@ -52,10 +52,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           <FciLogo size="sm" variant="white" />
           <div className="flex flex-col leading-tight">
             <span className="font-bold text-base tracking-wide text-white">
-              शेतकरी राजा
+              {t('appName', 'शेतकरी राजा')}
             </span>
             <span className="text-[9px] text-emerald-200 tracking-wider font-semibold uppercase">
-              Shetkari Raja Portal
+              {t('appSubtitle', 'Shetkari Raja Portal')}
             </span>
           </div>
         </div>
@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           </div>
           <input
             type="text"
-            placeholder="Search tokens, mandi, trucks, reports..."
+            placeholder={t('searchMandiFarmer', 'Search tokens, mandi, trucks, reports...')}
             className="w-full pl-9 pr-4 py-1.5 bg-white text-gray-800 placeholder-gray-400 text-xs rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-400 shadow-inner"
           />
         </div>
@@ -137,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
               <div className="px-3 py-1.5 border-b border-gray-100 bg-gray-50 flex items-center justify-between">
                 <span className="font-bold text-gray-700 text-[11px] uppercase tracking-wider flex items-center gap-1">
                   <Globe className="w-3.5 h-3.5 text-[#0F623D]" />
-                  भारतीय भाषा निवडा (Languages)
+                  {t('selectLanguage', 'भारतीय भाषा निवडा (Languages)')}
                 </span>
                 <span className="text-[10px] text-gray-400 font-semibold">12 Languages</span>
               </div>
@@ -274,7 +274,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
                   }}
                   className="w-full text-left px-3 py-1.5 hover:bg-red-50 text-red-600 rounded flex items-center gap-2 font-medium"
                 >
-                  <LogOut className="w-3.5 h-3.5" /> Sign Out
+                  <LogOut className="w-3.5 h-3.5" /> {t('signOut', 'Sign Out')}
                 </button>
               </div>
             </div>

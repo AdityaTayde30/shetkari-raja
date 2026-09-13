@@ -95,7 +95,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           <Scale className="w-4 h-4 text-amber-300 flex-shrink-0" />
           <div className="flex flex-col leading-tight">
-            <span className="font-extrabold text-[12px]">थेट बाजार भाव (Spot Prices)</span>
+            <span className="font-extrabold text-[12px]">{t('spotPrices', 'थेट बाजार भाव (Spot Prices)')}</span>
             <span className="text-[9px] opacity-80 font-normal">APMC Mandi API Live Feed</span>
           </div>
         </div>
@@ -105,7 +105,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           className="flex items-center gap-3 px-4 py-2 text-xs font-medium text-emerald-100 hover:bg-white/10 cursor-pointer"
         >
           <Warehouse className="w-4 h-4 text-emerald-200" />
-          <span>Sheds and Stacks</span>
+          <span>{t('shedsAndStacks', 'Sheds and Stacks')}</span>
         </div>
 
         <div 
@@ -113,7 +113,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           className="flex items-center gap-3 px-4 py-2 text-xs font-medium text-emerald-100 hover:bg-white/10 cursor-pointer"
         >
           <Clock className="w-4 h-4 text-emerald-200" />
-          <span>Pending Approval List</span>
+          <span>{t('pendingApprovalList', 'Pending Approval List')}</span>
         </div>
 
         {/* SECTION: Mandi Procurement */}
@@ -274,7 +274,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 className={itemClass('/mandiProcurement/taToMandiMapping')}
               >
                 <Users className="w-4 h-4" />
-                <span>TA - Mandi Association</span>
+                <span>{t('taMandiMapping', 'TA - Mandi Association')}</span>
               </div>
             </div>
           )}
@@ -350,13 +350,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Supporting FCI Links */}
         <div className="mt-3 pt-2 border-t border-[#0A4A2D]/60 text-emerald-200/70 text-[11px] px-4 space-y-2">
           <div className="flex items-center gap-2">
-            <ShoppingCart className="w-3.5 h-3.5" /> CMR Procurement
+            <ShoppingCart className="w-3.5 h-3.5" /> {t('cmrProcurement', 'CMR Procurement')}
           </div>
           <div className="flex items-center gap-2">
-            <ArrowDownUp className="w-3.5 h-3.5" /> Movement By Road
+            <ArrowDownUp className="w-3.5 h-3.5" /> {t('movementByRoad', 'Movement By Road')}
           </div>
           <div className="flex items-center gap-2">
-            <TrainTrack className="w-3.5 h-3.5" /> Movement By Rail
+            <TrainTrack className="w-3.5 h-3.5" /> {t('movementByRail', 'Movement By Rail')}
           </div>
         </div>
       </div>

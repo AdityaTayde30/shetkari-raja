@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Lock } from 'lucide-react';
 import { isSingleAdminRegistered } from '../../lib/adminAuth';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface FooterProps {
   onNavigate?: (route: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const { t } = useLanguage();
   const [adminExists, setAdminExists] = useState<boolean>(false);
 
   useEffect(() => {
@@ -31,13 +33,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             श
           </div>
           <span>
-            © {new Date().getFullYear()} <strong className="text-white">शेतकरी राजा Portal</strong>. Designed & Maintained by National Informatics Centre (NIC).
+            {t('footerCopyright', `© ${new Date().getFullYear()} शेतकरी राजा Portal. Designed & Maintained by National Informatics Centre (NIC).`)}
           </span>
         </div>
 
         {/* Right: Discrete Admin Portal Link (Strictly in Footer) */}
         <div className="flex items-center gap-3">
-          <span className="text-[10px] text-emerald-400/50 hidden sm:inline">Government E-Governance Portal</span>
+          <span className="text-[10px] text-emerald-400/50 hidden sm:inline">
+            {t('govtEgovPortal', 'Government E-Governance Portal')}
+          </span>
           <span className="text-emerald-700 hidden sm:inline">|</span>
           <a
             href="#/admin/login"
@@ -47,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           >
             <Lock className="w-3 h-3 text-amber-400" />
             <span>
-              {adminExists ? 'Admin Portal Login' : 'Admin Setup (Single Slot)'}
+              {adminExists ? t('adminPortalLogin', 'Admin Portal Login') : t('adminSetup', 'Admin Setup (Single Slot)')}
             </span>
           </a>
         </div>

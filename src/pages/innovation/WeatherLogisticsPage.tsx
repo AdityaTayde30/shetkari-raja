@@ -27,8 +27,10 @@ import {
   AgrometData, 
   MandiLocation 
 } from '../../lib/agrometApi';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const WeatherLogisticsPage: React.FC = () => {
+  const { t } = useLanguage();
   const [selectedMandiId, setSelectedMandiId] = useState<string>('karnal');
   const [agromet, setAgromet] = useState<AgrometData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -100,10 +102,10 @@ export const WeatherLogisticsPage: React.FC = () => {
             </span>
           </div>
           <h1 className="text-2xl font-black tracking-tight text-white flex items-center gap-2 pt-1">
-            हवामान, सौर ऊर्जा आणि वाहतूक रडार (Agromet, Solar & Logistics Radar)
+            {t('weatherRadarTitle', 'हवामान, सौर ऊर्जा आणि वाहतूक रडार (Agromet, Solar & Logistics Radar)')}
           </h1>
           <p className="text-xs text-emerald-100/80 leading-relaxed">
-            Highly granular predictive agrometeorology, surface solar irradiance ($W/m^2$), dual-depth soil moisture ($m^3/m^3$), grain sun-drying suitability, and verified local tractor/truck haulage.
+            {t('weatherRadarSubtitle', 'Highly granular predictive agrometeorology, surface solar irradiance (W/m²), dual-depth soil moisture (m³/m³), grain sun-drying suitability, and verified local tractor/truck haulage.')}
           </p>
         </div>
 
@@ -111,7 +113,7 @@ export const WeatherLogisticsPage: React.FC = () => {
         <div className="flex items-center gap-3 bg-white/10 p-2 rounded-xl backdrop-blur-sm border border-white/20">
           <MapPin className="w-4 h-4 text-amber-300" />
           <div>
-            <span className="block text-[9px] uppercase tracking-wider text-emerald-200 font-bold">Select Mandi Yard:</span>
+            <span className="block text-[9px] uppercase tracking-wider text-emerald-200 font-bold">{t('selectMandiYard', 'Select Mandi Yard')}:</span>
             <select
               value={selectedMandiId}
               onChange={e => setSelectedMandiId(e.target.value)}
@@ -162,7 +164,7 @@ export const WeatherLogisticsPage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="text-[10px] uppercase font-black tracking-wider text-amber-700 flex items-center gap-1">
-                <Sun className="w-3.5 h-3.5 text-amber-500" /> Solar Radiation
+                <Sun className="w-3.5 h-3.5 text-amber-500" /> {t('solarRadiation', 'Solar Radiation')}
               </span>
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
                 agromet?.dryingIndex.status === 'EXCELLENT' ? 'bg-emerald-100 text-emerald-800' :
@@ -203,7 +205,7 @@ export const WeatherLogisticsPage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="text-[10px] uppercase font-black tracking-wider text-blue-700 flex items-center gap-1">
-                <Droplets className="w-3.5 h-3.5 text-blue-500" /> Granular Soil Moisture
+                <Droplets className="w-3.5 h-3.5 text-blue-500" /> {t('granularSoilMoisture', 'Granular Soil Moisture')}
               </span>
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
                 agromet?.trafficability.status === 'OPTIMAL' ? 'bg-emerald-100 text-emerald-800' :
@@ -247,7 +249,7 @@ export const WeatherLogisticsPage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="text-[10px] uppercase font-black tracking-wider text-emerald-700 flex items-center gap-1">
-                <Thermometer className="w-3.5 h-3.5 text-emerald-600" /> Soil Temperature
+                <Thermometer className="w-3.5 h-3.5 text-emerald-600" /> {t('soilTemperature', 'Soil Temperature')}
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-emerald-800">
                 Dual Probe
@@ -285,7 +287,7 @@ export const WeatherLogisticsPage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="text-[10px] uppercase font-black tracking-wider text-purple-700 flex items-center gap-1">
-                <Wind className="w-3.5 h-3.5 text-purple-600" /> Crop ET0 & Atmosphere
+                <Wind className="w-3.5 h-3.5 text-purple-600" /> {t('faoEvapotranspiration', 'Crop ET0 & Atmosphere')}
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-purple-100 text-purple-800">
                 FAO-56 Standard
@@ -325,7 +327,7 @@ export const WeatherLogisticsPage: React.FC = () => {
           <div>
             <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
               <Layers className="w-4 h-4 text-[#0F623D]" />
-              24-Hour Predictive Agrometeorological & Solar Timeline
+              {t('timeline24Hr', '24-Hour Predictive Agrometeorological & Solar Timeline')}
             </h3>
             <p className="text-xs text-gray-500">Hourly ECMWF forecast to plan optimal threshing, open-air sun drying, and dispatch times</p>
           </div>

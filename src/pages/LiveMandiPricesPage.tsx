@@ -26,12 +26,14 @@ import {
   MandiPriceRecord, 
   PriceHistoryRecord 
 } from '../lib/mandiPriceApi';
+import { useLanguage } from '../context/LanguageContext';
 
 interface LiveMandiPricesPageProps {
   onNavigate: (route: string) => void;
 }
 
 export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavigate }) => {
+  const { t } = useLanguage();
   const [states, setStates] = useState<string[]>(['Maharashtra', 'Punjab', 'Uttar Pradesh', 'Madhya Pradesh', 'Karnataka']);
   const [selectedState, setSelectedState] = useState<string>('Maharashtra');
   const [prices, setPrices] = useState<MandiPriceRecord[]>([]);
@@ -116,10 +118,10 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
             Live Mandi Price API v1 Active
           </div>
           <h1 className="text-2xl font-black tracking-tight">
-            थेट कृषी उत्पन्न बाजार भाव (Live APMC Spot Rates)
+            {t('liveMandiPricesTitle', 'थेट कृषी उत्पन्न बाजार भाव (Live APMC Spot Rates)')}
           </h1>
           <p className="text-xs text-emerald-100/90 max-w-2xl">
-            Real-time daily arrivals, Min/Max price spreads, and modal rates directly from APMC Mandis across India, updated daily via official Mandi API.
+            {t('liveMandiPricesSubtitle', 'Real-time daily arrivals, Min/Max price spreads, and modal rates directly from APMC Mandis across India, updated daily via official Mandi API.')}
           </p>
         </div>
 
@@ -131,14 +133,14 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
             title="Refresh current prices"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>{loading ? 'Refreshing...' : 'Refresh Rates'}</span>
+            <span>{loading ? t('loading', 'Refreshing...') : t('refreshRates', 'Refresh Rates')}</span>
           </button>
 
           <button
             onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
             className="fci-btn-cancel text-xs font-bold flex items-center gap-1.5 py-2 px-3.5"
           >
-            <span>Book MSP Token</span>
+            <span>{t('tokenBooking', 'Book MSP Token')}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -147,7 +149,7 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
-          <span className="text-xs font-semibold text-gray-500 uppercase">Selected State</span>
+          <span className="text-xs font-semibold text-gray-500 uppercase">{t('selectedStateLabel', 'Selected State')}</span>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-xl font-bold text-gray-900">{selectedState}</span>
             <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Active APMCs</span>
@@ -156,7 +158,7 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
-          <span className="text-xs font-semibold text-gray-500 uppercase">Arrivals Tracked</span>
+          <span className="text-xs font-semibold text-gray-500 uppercase">{t('arrivalsTracked', 'Arrivals Tracked')}</span>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-xl font-bold text-gray-900">{totalEntries}</span>
             <span className="text-xs text-gray-500">Mandi lots</span>
@@ -165,7 +167,7 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
-          <span className="text-xs font-semibold text-gray-500 uppercase">Average State Spot Rate</span>
+          <span className="text-xs font-semibold text-gray-500 uppercase">{t('avgStateSpotRate', 'Average State Spot Rate')}</span>
           <div className="mt-1 flex items-baseline gap-1">
             <span className="text-xs font-bold text-gray-500">₹</span>
             <span className="text-xl font-bold text-gray-900">{avgModalPrice.toLocaleString('en-IN')}</span>
@@ -175,7 +177,7 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
-          <span className="text-xs font-semibold text-gray-500 uppercase">API Connectivity</span>
+          <span className="text-xs font-semibold text-gray-500 uppercase">{t('apiConnectivity', 'API Connectivity')}</span>
           <div className="mt-1 flex items-center gap-1.5 text-emerald-700 font-bold text-base">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>200 OK Live Feed</span>
@@ -195,7 +197,7 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
           }`}
         >
           <Scale className="w-4 h-4" />
-          <span>Live Spot Price Board ({filteredPrices.length})</span>
+          <span>{t('spotRatesTab', 'Live APMC Spot Rates')} ({filteredPrices.length})</span>
         </button>
 
         <button
@@ -207,7 +209,7 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
           }`}
         >
           <LineChart className="w-4 h-4" />
-          <span>30-Day Historical Trend & AI Forecast</span>
+          <span>{t('trendsForecastTab', '30-Day Trends & AI Forecast')}</span>
         </button>
       </div>
 
@@ -241,7 +243,7 @@ export const LiveMandiPricesPage: React.FC<LiveMandiPricesPageProps> = ({ onNavi
               <Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
               <input
                 type="text"
-                placeholder="Search commodity (e.g. Onion, Maize, Wheat)..."
+                placeholder={t('searchCommodityMarket', 'Search commodity (e.g. Onion, Maize, Wheat)...')}
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 className="fci-input pl-9"

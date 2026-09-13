@@ -1,0 +1,104 @@
+import React from 'react';
+import { Building2, MapPin, Phone, Mail, CheckCircle, ArrowRight } from 'lucide-react';
+
+export const MandiProfilePage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
+  return (
+    <div className="space-y-6 max-w-5xl mx-auto">
+      {/* Title */}
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-xl font-bold text-gray-800 tracking-tight">Welcome to KarnalMandi01</h1>
+          <p className="text-xs text-gray-500">Mandi Profile & Depot Linkage Specification</p>
+        </div>
+        <button
+          onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
+          className="fci-btn-primary flex items-center gap-1.5"
+        >
+          <span>Start Token Booking</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Main Profile Card (matching frame_075s.jpg) */}
+      <div className="bg-[#B9C9C2] p-8 rounded-lg shadow-sm border border-[#9BB2A8] text-gray-900 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8">
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Name:</span>
+            <span className="font-bold text-gray-900">KarnalMandi01</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Address 1:</span>
+            <span>a1</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Address 2:</span>
+            <span className="text-gray-600">Not Available</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Address 3:</span>
+            <span className="text-gray-600">Not Available</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">City:</span>
+            <span>a2</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">State:</span>
+            <span className="font-bold">HARYANA</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Revenue District:</span>
+            <span>Karnal</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">PIN Code:</span>
+            <span className="font-mono">455555</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Associated Pincode:</span>
+            <span className="font-mono">565656</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Email Id:</span>
+            <span className="font-mono">abc@company.com</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Is Purchasing Center ?:</span>
+            <span className="font-bold text-emerald-900 uppercase">yes</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">PhoneNumber:</span>
+            <span className="font-mono">0343243434</span>
+          </div>
+
+          <div className="flex justify-between items-center py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Status:</span>
+            <span className="px-2.5 py-0.5 bg-emerald-800 text-white rounded text-xs font-bold uppercase">
+              ACTIVE
+            </span>
+          </div>
+
+          <div className="flex justify-between items-start py-1 border-b border-black/10">
+            <span className="font-semibold text-gray-800">Depots Associated:</span>
+            <div className="text-right font-medium">
+              <p>Karnal</p>
+              <p className="font-bold text-emerald-900">FSD_KARNAL</p>
+              <p>BG Panipat</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

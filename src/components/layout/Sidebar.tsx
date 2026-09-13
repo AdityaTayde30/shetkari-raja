@@ -1,0 +1,353 @@
+import React, { useState } from 'react';
+import { 
+  Home, 
+  Warehouse, 
+  Clock, 
+  ChevronDown, 
+  ChevronRight, 
+  Bookmark, 
+  CheckCircle2, 
+  Scale, 
+  CreditCard, 
+  Truck, 
+  ListOrdered, 
+  Building2, 
+  PackageCheck, 
+  Droplet, 
+  Layers, 
+  FileText, 
+  LogOut,
+  Users,
+  Store,
+  ShoppingCart,
+  ArrowDownUp,
+  TrainTrack,
+  Globe
+} from 'lucide-react';
+import { DecorativeSwoosh } from '../common/FciLogo';
+import { useLanguage } from '../../context/LanguageContext';
+
+interface SidebarProps {
+  currentRoute: string;
+  isOpen: boolean;
+  onNavigate: (route: string) => void;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({
+  currentRoute,
+  isOpen,
+  onNavigate
+}) => {
+  const { t } = useLanguage();
+  const [mandiProcOpen, setMandiProcOpen] = useState(true);
+  const [depotReceiptOpen, setDepotReceiptOpen] = useState(true);
+  const [reportsOpen, setReportsOpen] = useState(true);
+
+  if (!isOpen) return null;
+
+  const isActive = (route: string) => currentRoute === route;
+
+  const itemClass = (route: string) => `
+    flex items-center gap-3 px-4 py-2.5 text-xs font-medium transition-all duration-150 relative cursor-pointer select-none
+    ${isActive(route) 
+      ? 'bg-[#38A169] text-white rounded-r-full font-bold shadow-sm' 
+      : 'text-emerald-100 hover:bg-white/10 hover:text-white'
+    }
+  `;
+
+  return (
+    <aside className="w-64 bg-[#0F623D] text-white fixed top-14 bottom-0 left-0 overflow-y-auto z-30 flex flex-col justify-between select-none border-r border-[#0A4A2D] shadow-xl">
+      <div className="py-2 z-10">
+        {/* Top Direct Items */}
+        <div 
+          onClick={() => onNavigate('/home')}
+          className={itemClass('/home')}
+        >
+          <Home className="w-4 h-4 text-white" />
+          <span>{t('home', 'Home')}</span>
+        </div>
+
+        {/* All-India Procurement Hub (Nationwide Command Center) */}
+        <div 
+          onClick={() => onNavigate('/allIndiaProcurement')}
+          className={`flex items-center gap-2.5 px-4 py-2 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none my-1 rounded-md mx-2 border ${
+            isActive('/allIndiaProcurement')
+              ? 'bg-amber-400 text-gray-900 border-amber-300 shadow-md font-extrabold'
+              : 'bg-emerald-800/70 text-amber-300 hover:bg-emerald-800 hover:text-white border-emerald-600/40'
+          }`}
+        >
+          <Globe className="w-4 h-4 text-amber-300 flex-shrink-0" />
+          <div className="flex flex-col leading-tight">
+            <span className="font-extrabold text-[12px]">{t('allIndiaHub', 'All-India Hub')}</span>
+            <span className="text-[9px] opacity-80 font-normal">15 States • 50 Mandis</span>
+          </div>
+        </div>
+
+        <div 
+          onClick={() => onNavigate('/home')}
+          className="flex items-center gap-3 px-4 py-2 text-xs font-medium text-emerald-100 hover:bg-white/10 cursor-pointer"
+        >
+          <Warehouse className="w-4 h-4 text-emerald-200" />
+          <span>Sheds and Stacks</span>
+        </div>
+
+        <div 
+          onClick={() => onNavigate('/mandiProcurement/tokenList')}
+          className="flex items-center gap-3 px-4 py-2 text-xs font-medium text-emerald-100 hover:bg-white/10 cursor-pointer"
+        >
+          <Clock className="w-4 h-4 text-emerald-200" />
+          <span>Pending Approval List</span>
+        </div>
+
+        {/* SECTION: Mandi Procurement */}
+        <div className="mt-2">
+          <div 
+            onClick={() => setMandiProcOpen(!mandiProcOpen)}
+            className="flex items-center justify-between px-4 py-2 text-xs font-bold text-white uppercase tracking-wider hover:bg-white/5 cursor-pointer"
+          >
+            <div className="flex items-center gap-2">
+              <Store className="w-4 h-4 text-emerald-300" />
+              <span>{t('mandiProcurement', 'Mandi Procurement')}</span>
+            </div>
+            {mandiProcOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+          </div>
+
+          {mandiProcOpen && (
+            <div className="flex flex-col space-y-0.5">
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
+                className={itemClass('/mandiProcurement/tokenBooking')}
+              >
+                <Bookmark className="w-4 h-4" />
+                <span>{t('tokenBooking', 'Token Booking')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/qualityCheck')}
+                className={itemClass('/mandiProcurement/qualityCheck')}
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>{t('qualityCheck', 'Quality Check')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/updateWeighment')}
+                className={itemClass('/mandiProcurement/updateWeighment')}
+              >
+                <Scale className="w-4 h-4" />
+                <span>{t('updateWeighment', 'Update Weighment')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/paymentDetails')}
+                className={itemClass('/mandiProcurement/paymentDetails')}
+              >
+                <CreditCard className="w-4 h-4" />
+                <span>{t('paymentDetails', 'Payment Details')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/dispatchToDepot')}
+                className={itemClass('/mandiProcurement/dispatchToDepot')}
+              >
+                <Truck className="w-4 h-4" />
+                <span>{t('dispatchChit', 'Generate Dispatch Truck Chit')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/dispatchToDepot')}
+                className="flex items-center gap-3 px-4 py-2 text-xs font-medium text-emerald-100/70 hover:bg-white/5 cursor-pointer"
+              >
+                <Truck className="w-4 h-4 opacity-60" />
+                <span>Dispatch To Miller</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/tokenList')}
+                className={itemClass('/mandiProcurement/tokenList')}
+              >
+                <ListOrdered className="w-4 h-4" />
+                <span>{t('tokenList', 'Token List')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/viewMandiBalance')}
+                className={itemClass('/mandiProcurement/viewMandiBalance')}
+              >
+                <Building2 className="w-4 h-4" />
+                <span>{t('viewMandiBalance', 'View Mandi Balance')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/switchtomandiuser/284')}
+                className={itemClass('/mandiProcurement/switchtomandiuser/284')}
+              >
+                <Store className="w-4 h-4" />
+                <span>{t('mandiProfile', 'Mandi Profile Details')}</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* SECTION: Mandi / Agency Receipt (Depot Side) */}
+        <div className="mt-2">
+          <div 
+            onClick={() => setDepotReceiptOpen(!depotReceiptOpen)}
+            className="flex items-center justify-between px-4 py-2 text-xs font-bold text-white uppercase tracking-wider hover:bg-white/5 cursor-pointer"
+          >
+            <div className="flex items-center gap-2">
+              <PackageCheck className="w-4 h-4 text-emerald-300" />
+              <span>{t('depotReceipt', 'Mandi / Agency Receipt')}</span>
+            </div>
+            {depotReceiptOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+          </div>
+
+          {depotReceiptOpen && (
+            <div className="flex flex-col space-y-0.5">
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/createToken')}
+                className={itemClass('/mandiProcurement/createToken')}
+              >
+                <Bookmark className="w-4 h-4" />
+                <span>{t('createToken', 'Create Token')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/inWeight')}
+                className={itemClass('/mandiProcurement/inWeight')}
+              >
+                <Scale className="w-4 h-4" />
+                <span>{t('inWeight', 'In Weight')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/recordQuality')}
+                className={itemClass('/mandiProcurement/recordQuality')}
+              >
+                <Droplet className="w-4 h-4" />
+                <span>{t('recordQuality', 'Record Quality')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/stacking')}
+                className={itemClass('/mandiProcurement/stacking')}
+              >
+                <Layers className="w-4 h-4" />
+                <span>{t('stacking', 'Stacking')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/outWeight')}
+                className={itemClass('/mandiProcurement/outWeight')}
+              >
+                <Scale className="w-4 h-4" />
+                <span>{t('outWeight', 'Out Weight')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/gatePassExit')}
+                className={itemClass('/mandiProcurement/gatePassExit')}
+              >
+                <LogOut className="w-4 h-4" />
+                <span>{t('exitGatepass', 'Exit Gatepass')}</span>
+              </div>
+
+              <div 
+                onClick={() => onNavigate('/mandiProcurement/taToMandiMapping')}
+                className={itemClass('/mandiProcurement/taToMandiMapping')}
+              >
+                <Users className="w-4 h-4" />
+                <span>TA - Mandi Association</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* SECTION: Reports */}
+        <div className="mt-2">
+          <div 
+            onClick={() => setReportsOpen(!reportsOpen)}
+            className="flex items-center justify-between px-4 py-2 text-xs font-bold text-white uppercase tracking-wider hover:bg-white/5 cursor-pointer"
+          >
+            <div className="flex items-center gap-2">
+              <FileText className="w-4 h-4 text-emerald-300" />
+              <span>{t('reports', 'Reports')}</span>
+            </div>
+            {reportsOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+          </div>
+
+          {reportsOpen && (
+            <div className="flex flex-col space-y-0.5">
+              <div 
+                onClick={() => onNavigate('/reports/depotDSRReport')}
+                className={itemClass('/reports/depotDSRReport')}
+              >
+                <FileText className="w-4 h-4" />
+                <span>{t('dsrReport', 'Daily Statement of Receipt (DSR)')}</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* SECTION: SIH Innovation & Future Enhancements */}
+        <div className="mt-2 border-t border-[#0A4A2D] pt-2">
+          <div className="px-4 py-1.5 text-[10px] font-extrabold text-amber-300 uppercase tracking-widest flex items-center gap-1.5">
+            <span>✨ {t('innovationHub', 'SIH INNOVATION HUB')}</span>
+          </div>
+
+          <div className="flex flex-col space-y-0.5 mt-1">
+            <div 
+              onClick={() => onNavigate('/innovation/qualityGrading')}
+              className={itemClass('/innovation/qualityGrading')}
+            >
+              <CheckCircle2 className="w-4 h-4 text-amber-300" />
+              <span>{t('aiQualityGrader', 'AI Quality Grader')}</span>
+            </div>
+
+            <div 
+              onClick={() => onNavigate('/innovation/voiceBooking')}
+              className={itemClass('/innovation/voiceBooking')}
+            >
+              <Users className="w-4 h-4 text-amber-300" />
+              <span>{t('voiceBooking', 'Multilingual Voice Booking')}</span>
+            </div>
+
+            <div 
+              onClick={() => onNavigate('/innovation/weatherLogistics')}
+              className={itemClass('/innovation/weatherLogistics')}
+            >
+              <Truck className="w-4 h-4 text-amber-300" />
+              <span>{t('weatherTransport', 'Weather & Transport')}</span>
+            </div>
+
+            <div 
+              onClick={() => onNavigate('/innovation/govtAnalytics')}
+              className={itemClass('/innovation/govtAnalytics')}
+            >
+              <Building2 className="w-4 h-4 text-amber-300" />
+              <span>{t('govtAnalytics', 'Govt Policy Analytics')}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Supporting FCI Links */}
+        <div className="mt-3 pt-2 border-t border-[#0A4A2D]/60 text-emerald-200/70 text-[11px] px-4 space-y-2">
+          <div className="flex items-center gap-2">
+            <ShoppingCart className="w-3.5 h-3.5" /> CMR Procurement
+          </div>
+          <div className="flex items-center gap-2">
+            <ArrowDownUp className="w-3.5 h-3.5" /> Movement By Road
+          </div>
+          <div className="flex items-center gap-2">
+            <TrainTrack className="w-3.5 h-3.5" /> Movement By Rail
+          </div>
+        </div>
+      </div>
+
+      {/* Decorative Bottom Left Leaf Element */}
+      <div className="relative h-24 w-full">
+        <DecorativeSwoosh position="bottom-left" />
+      </div>
+    </aside>
+  );
+};

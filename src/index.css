@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#F5F7F6] text-gray-800 font-sans;
+  }
+}
+
+/* Custom styles for official Anna Darpan look */
+.fci-input {
+  @apply w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded focus:outline-none focus:border-[#0F623D] focus:ring-1 focus:ring-[#0F623D] transition-all;
+}
+
+.fci-input-disabled {
+  @apply w-full px-3 py-2 text-sm bg-[#E9ECEF] border border-gray-300 text-gray-700 rounded cursor-not-allowed font-medium;
+}
+
+.fci-select {
+  @apply w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded focus:outline-none focus:border-[#0F623D] focus:ring-1 focus:ring-[#0F623D] transition-all;
+}
+
+.fci-btn-primary {
+  @apply px-6 py-2 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-medium rounded text-sm transition-all shadow-sm active:scale-[0.99] disabled:bg-gray-300 disabled:cursor-not-allowed;
+}
+
+.fci-btn-cancel {
+  @apply px-6 py-2 bg-[#E75B26] hover:bg-[#D34D1A] text-white font-medium rounded text-sm transition-all shadow-sm active:scale-[0.99];
+}
+
+.fci-btn-secondary {
+  @apply px-3 py-1.5 bg-[#E8F1EC] text-[#0F623D] hover:bg-[#D4E7DC] font-medium rounded text-xs transition-all flex items-center gap-1.5 shadow-sm;
+}
+
+/* Print specific styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

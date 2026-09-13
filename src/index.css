@@ -42,3 +42,23 @@
     display: block !important;
   }
 }
+
+/* Farmer & Nature Background Styles */
+.nature-farm-bg {
+  background-image: 
+    linear-gradient(rgba(245, 247, 246, 0.93), rgba(245, 247, 246, 0.93)), 
+    url('/images/farmer_nature_bg.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.login-hero-bg {
+  background-image: 
+    linear-gradient(135deg, rgba(8, 48, 29, 0.86) 0%, rgba(15, 98, 61, 0.76) 50%, rgba(5, 33, 20, 0.92) 100%), 
+    url('/images/farmer_nature_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

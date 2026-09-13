@@ -66,7 +66,7 @@ export const App: React.FC = () => {
   // Dedicated Admin Portal Routes (Independent of Mandi Operator Login)
   if (currentRoute === '/admin/login' || currentRoute === '/admin/setup') {
     return (
-      <div className="min-h-screen bg-[#F5F7F6] flex flex-col font-sans antialiased text-gray-800">
+      <div className="min-h-screen nature-farm-bg flex flex-col font-sans antialiased text-gray-800">
         <main className="flex-1 p-4 sm:p-8 flex flex-col justify-center">
           <AdminAuthPage onNavigate={navigate} />
         </main>
@@ -77,7 +77,7 @@ export const App: React.FC = () => {
 
   if (currentRoute === '/admin/dashboard' || currentRoute.startsWith('/admin')) {
     return (
-      <div className="min-h-screen bg-[#F5F7F6] flex flex-col font-sans antialiased text-gray-800">
+      <div className="min-h-screen nature-farm-bg flex flex-col font-sans antialiased text-gray-800">
         <main className="flex-1 p-4 sm:p-8">
           <AdminDashboardPage onNavigate={navigate} />
         </main>
@@ -142,7 +142,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7F6] flex flex-col font-sans antialiased text-gray-800">
+    <div className="min-h-screen nature-farm-bg flex flex-col font-sans antialiased text-gray-800">
       <Navbar 
         onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
         onNavigate={navigate} 

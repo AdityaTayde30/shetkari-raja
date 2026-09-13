@@ -25,6 +25,26 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
 
   return (
     <div className="space-y-6 pb-12">
+      {/* Shetkari Raja Nature & Farmer Hero Banner */}
+      <div 
+        className="rounded-xl overflow-hidden shadow-sm text-white relative p-6 sm:p-8 flex flex-col justify-end min-h-[160px] bg-cover bg-center border border-emerald-900/40"
+        style={{
+          backgroundImage: `linear-gradient(to right, rgba(8, 48, 29, 0.92) 0%, rgba(15, 98, 61, 0.78) 55%, rgba(0, 0, 0, 0.35) 100%), url('/images/farmer_nature_bg.jpg')`
+        }}
+      >
+        <div className="max-w-2xl z-10">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-gray-950 uppercase tracking-wide mb-2 shadow-sm">
+            🌾 अन्नदाता सुखी भव • शेतकरी राजा
+          </div>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            शेतकरी राजा – समृद्ध शेती, सुरक्षित भारत
+          </h2>
+          <p className="text-xs text-emerald-100/90 mt-1 max-w-xl leading-relaxed">
+            Transparent Mandi procurement, direct CCEA Minimum Support Price (MSP) grain intake, electronic weighbridge verification, and instant DBT settlements.
+          </p>
+        </div>
+      </div>
+
       {/* All-India National Procurement Banner */}
       <div className="bg-gradient-to-r from-[#0F623D] to-[#1E8254] text-white p-4 rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">

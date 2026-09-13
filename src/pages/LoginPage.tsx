@@ -62,8 +62,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
   return (
     <div className="min-h-screen w-full flex flex-col bg-[#0F623D] font-sans">
       <div className="flex-1 w-full flex flex-col md:flex-row">
-        {/* Left Branding Hero Section (matching frame_360s.jpg) */}
-        <div className="md:w-7/12 bg-[#0F623D] text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+        {/* Left Branding Hero Section with Farmer & Nature Background */}
+        <div className="md:w-7/12 login-hero-bg text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
         {/* Top utilities */}
         <div className="flex items-center gap-3 z-10">
           <button className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-colors" title="Change Language">

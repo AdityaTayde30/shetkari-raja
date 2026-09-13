@@ -12,7 +12,10 @@ import {
   Globe,
   Sun,
   Droplets,
-  Activity
+  Activity,
+  Sparkles,
+  Maximize2,
+  X
 } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -25,10 +28,32 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
   const [startDate, setStartDate] = useState('03-10-2025');
   const [endDate, setEndDate] = useState('02-11-2025');
   const [agromet, setAgromet] = useState<AgrometData | null>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0, glareX: 50, glareY: 50, isHovered: false });
+  const [showFull3DModal, setShowFull3DModal] = useState(false);
 
   useEffect(() => {
     fetchAgrometData('karnal').then(data => setAgromet(data));
   }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    // Smooth 3D tilt calculation
+    const rotateY = ((x - centerX) / centerX) * 5;
+    const rotateX = -((y - centerY) / centerY) * 5;
+    const glareX = (x / rect.width) * 100;
+    const glareY = (y / rect.height) * 100;
+
+    setTilt({ x: rotateX, y: rotateY, glareX, glareY, isHovered: true });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0, glareX: 50, glareY: 50, isHovered: false });
+  };
 
   // Metrics from current state
   const totalTokens = tokens.length;
@@ -37,25 +62,100 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
 
   return (
     <div className="space-y-6 pb-12">
-      {/* Shetkari Raja Nature & Farmer Hero Banner */}
+      {/* Shetkari Raja Nature & Farmer 3D Interactive Hero Banner */}
       <div 
-        className="rounded-xl overflow-hidden shadow-sm text-white relative p-6 sm:p-8 flex flex-col justify-end min-h-[160px] bg-cover bg-center border border-emerald-900/40"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="rounded-2xl overflow-hidden shadow-xl text-white relative p-6 sm:p-10 flex flex-col justify-end min-h-[220px] transition-all duration-200 ease-out border border-emerald-500/40 group select-none"
         style={{
-          backgroundImage: `linear-gradient(to right, rgba(8, 48, 29, 0.92) 0%, rgba(15, 98, 61, 0.78) 55%, rgba(0, 0, 0, 0.35) 100%), url('/images/farmer_nature_bg.jpg')`
+          transform: tilt.isHovered 
+            ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.012, 1.012, 1.012)`
+            : 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
+          transformStyle: 'preserve-3d',
+          backgroundImage: `linear-gradient(to right, rgba(8, 48, 29, 0.90) 0%, rgba(15, 98, 61, 0.65) 50%, rgba(0, 0, 0, 0.25) 100%), url('/images/farmer_nature_3d_bg.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center 40%'
         }}
       >
-        <div className="max-w-2xl z-10">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-gray-950 uppercase tracking-wide mb-2 shadow-sm">
+        {/* Dynamic Sunlight 3D Glare */}
+        {tilt.isHovered && (
+          <div 
+            className="absolute inset-0 pointer-events-none transition-opacity duration-300 rounded-2xl"
+            style={{
+              background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255, 235, 160, 0.28) 0%, transparent 60%)`,
+              mixBlendMode: 'screen'
+            }}
+          />
+        )}
+
+        {/* Top 3D Floating Controls */}
+        <div className="absolute top-4 right-4 z-20 flex items-center gap-2" style={{ transform: 'translateZ(40px)' }}>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowFull3DModal(true);
+            }}
+            className="px-3 py-1.5 bg-black/40 hover:bg-black/60 text-amber-300 hover:text-amber-200 rounded-full text-xs font-bold transition-all backdrop-blur-md border border-amber-300/40 shadow-lg flex items-center gap-1.5 active:scale-95"
+            title="Open Full 3D Panoramic Landscape View"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <span>3D Panoramic View</span>
+            <Maximize2 className="w-3 h-3 ml-0.5" />
+          </button>
+        </div>
+
+        {/* Content with 3D Depth Layer */}
+        <div className="max-w-2xl z-10 transition-transform duration-200" style={{ transform: 'translateZ(30px)' }}>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-gray-950 uppercase tracking-wide mb-2.5 shadow-md">
+            <span className="w-2 h-2 rounded-full bg-emerald-700 animate-ping"></span>
             {t('heroBadge', '🌾 अन्नदाता सुखी भव • शेतकरी राजा')}
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight drop-shadow-md">
             {t('heroTitle', 'शेतकरी राजा – समृद्ध शेती, सुरक्षित भारत')}
           </h2>
-          <p className="text-xs text-emerald-100/90 mt-1 max-w-xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-emerald-50/95 mt-1.5 max-w-xl leading-relaxed drop-shadow-sm font-medium">
             {t('heroSubtitle', 'Transparent Mandi procurement, direct CCEA Minimum Support Price (MSP) grain intake, electronic weighbridge verification, and instant DBT settlements.')}
           </p>
         </div>
       </div>
+
+      {/* Full-Screen 3D Panoramic Landscape Modal */}
+      {showFull3DModal && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-gray-900 border border-emerald-500/50 rounded-2xl overflow-hidden max-w-5xl w-full shadow-2xl relative">
+            <div className="p-4 bg-gradient-to-r from-[#0F623D] to-[#072B1A] text-white flex items-center justify-between border-b border-emerald-700/50">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-amber-300" />
+                <h3 className="font-extrabold text-sm sm:text-base">
+                  3D Cinematic Indian Agriculture & Nature Landscape (शेतकरी राजा 3D निसर्ग दृश्य)
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowFull3DModal(false)}
+                className="p-1.5 hover:bg-white/20 rounded-full text-white transition-colors"
+                title="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="relative overflow-hidden group">
+              <img 
+                src="/images/farmer_nature_3d_bg.jpg" 
+                alt="3D Cinematic Indian Agriculture Landscape" 
+                className="w-full h-auto max-h-[70vh] object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6 text-white">
+                <p className="text-xs sm:text-sm text-amber-300 font-bold mb-1">
+                  🌅 3D Ultra-Realistic Procedural Terraced Paddies, Golden Wheat Canopy & Morning Sunbeams
+                </p>
+                <p className="text-[11px] sm:text-xs text-gray-200 max-w-2xl leading-relaxed">
+                  Crafted for Shetkari Raja representing the dignity, resilience, and beauty of Indian agriculture across Western Ghats, Punjab-Haryana plains, and rural APMC Mandi communities.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Live Mandi Spot Price Ticker */}
       <MandiPriceTicker onNavigate={onNavigate} />

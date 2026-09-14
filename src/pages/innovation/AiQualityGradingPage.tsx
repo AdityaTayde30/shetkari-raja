@@ -260,7 +260,7 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
         <div>
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
             <span className="px-2.5 py-0.5 bg-emerald-100 text-[#0F623D] text-[10px] font-extrabold rounded-full flex items-center gap-1 uppercase tracking-wider">
-              <Sparkles className="w-3 h-3" /> SIH AI Vision Feature #4
+              <Sparkles className="w-3 h-3" /> AI Vision Feature #4
             </span>
             <span className="px-2.5 py-0.5 bg-indigo-100 text-indigo-800 text-[10px] font-extrabold rounded-full flex items-center gap-1 uppercase tracking-wider">
               <Zap className="w-3 h-3 text-indigo-600" /> Roboflow Universe Integrated
@@ -305,7 +305,7 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
               <h3 className="font-bold text-sm text-white">Roboflow Universe API & Model Configuration</h3>
             </div>
             <span className="text-[11px] text-emerald-400 font-mono bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-500/40">
-              Active Key: {apiKey === DEFAULT_ROBOFLOW_API_KEY ? 'Official SIH Key (Default)' : 'Custom Key'}
+              Active Key: {apiKey === DEFAULT_ROBOFLOW_API_KEY ? 'Official Key (Default)' : 'Custom Key'}
             </span>
           </div>
 

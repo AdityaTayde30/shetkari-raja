@@ -306,12 +306,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {/* SECTION: SIH Innovation & Future Enhancements */}
+        {/* SECTION: Innovation & Smart Features */}
         <div className="mt-2 border-t border-[#0A4A2D] pt-2">
-          <div className="px-4 py-1.5 text-[10px] font-extrabold text-amber-300 uppercase tracking-widest flex items-center gap-1.5">
-            <span>✨ {t('innovationHub', 'SIH INNOVATION HUB')}</span>
-          </div>
-
           <div className="flex flex-col space-y-0.5 mt-1">
             <div 
               onClick={() => onNavigate('/innovation/qualityGrading')}

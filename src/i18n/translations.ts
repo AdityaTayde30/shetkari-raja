@@ -60,7 +60,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     dsrReport: 'Daily Statement of Receipt (DSR)',
     allIndiaHub: 'All-India Hub',
     allIndiaOverview: 'All-India Procurement',
-    innovationHub: 'SIH Innovation Hub',
+    innovationHub: 'Innovation Hub',
     aiQualityGrader: 'AI Quality Grader',
     voiceBooking: 'Multilingual Voice Booking',
     weatherTransport: 'Agromet & Solar Radar',

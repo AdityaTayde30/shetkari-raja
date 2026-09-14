@@ -31,7 +31,7 @@ export const GovtAnalyticsPage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 bg-emerald-100 text-[#0F623D] text-[10px] font-extrabold rounded-full flex items-center gap-1 uppercase tracking-wider">
-              <Sparkles className="w-3 h-3" /> SIH Policy & Governance Feature #10
+              <Sparkles className="w-3 h-3" /> Policy & Governance Analytics #10
             </span>
           </div>
           <h1 className="text-xl font-bold text-gray-800 tracking-tight flex items-center gap-2">

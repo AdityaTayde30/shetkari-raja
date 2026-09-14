@@ -13,6 +13,12 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path.replace(/^\/api\/datagov/, '')
+      },
+      '/api/roboflow': {
+        target: 'https://detect.roboflow.com',
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/api\/roboflow/, '')
       }
     }
   }

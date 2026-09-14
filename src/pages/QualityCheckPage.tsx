@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Sparkles, Camera } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/common/SuccessModal';
@@ -27,6 +28,14 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
       setSpecification(token.quality.specification || 'FAQ');
       setStatus(token.quality.status);
       setRemarks(token.quality.remarks);
+      if (token.quality.parameters) {
+        const dmg = token.quality.parameters.find(p => p.name === 'Damaged grains');
+        if (dmg) setDamagedGrains(String(dmg.result));
+        const slight = token.quality.parameters.find(p => p.name === 'Slightly damaged grains');
+        if (slight) setSlightlyDamaged(String(slight.result));
+        const lust = token.quality.parameters.find(p => p.name === 'Luster Loss');
+        if (lust) setLusterLoss(String(lust.result));
+      }
     }
   }, [selectedTokenNo, token]);
 
@@ -51,9 +60,19 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
-      <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('updateQualityTitle', 'Update Quality Details at Mandi Lab')}</h1>
-        <p className="text-xs text-gray-500">{t('mandiLabAnalysis', 'Mandi Lab Analysis & Fair Average Quality (FAQ) Assessment')}</p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('updateQualityTitle', 'Update Quality Details at Mandi Lab')}</h1>
+          <p className="text-xs text-gray-500">{t('mandiLabAnalysis', 'Mandi Lab Analysis & Fair Average Quality (FAQ) Assessment')}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('/innovation/qualityGrading')}
+          className="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-bold text-xs rounded-lg shadow flex items-center gap-2 transition"
+        >
+          <Sparkles className="w-4 h-4 text-yellow-300" />
+          <span>Launch AI Grain Grader (Roboflow)</span>
+        </button>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">

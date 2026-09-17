@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useProcurement } from '../context/ProcurementContext';
+import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/common/SuccessModal';
 import { DispatchTruckChitModal } from '../components/slips/DispatchTruckChitModal';
 import { DispatchChit } from '../types';
 
 export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { generateDispatchChit, currentUser } = useProcurement();
+  const { t } = useLanguage();
 
   const [mandiName] = useState('KarnalMandi01');
   const [mandiDistrict] = useState('Karnal');
@@ -56,8 +58,8 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Generate Dispatch Truck Chit</h1>
-        <p className="text-xs text-gray-500">Mandi Outward Movement & Depot Delivery Challan Generation</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('dispatchChit', 'Generate Dispatch Truck Chit')}</h1>
+        <p className="text-xs text-gray-500">{t('dispatchChitSubtitle', 'Mandi Outward Movement & Depot Delivery Challan Generation')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">

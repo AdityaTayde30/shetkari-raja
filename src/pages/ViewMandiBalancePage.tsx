@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Search, Filter, AlignJustify, Download, ArrowRight } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { tokens, dispatches } = useProcurement();
+  const { t } = useLanguage();
   const [farmerSearch, setFarmerSearch] = useState('');
   const [dispatchSearch, setDispatchSearch] = useState('');
 
@@ -29,14 +31,14 @@ export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => voi
     <div className="space-y-8 max-w-6xl mx-auto">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-xl font-bold text-gray-800 tracking-tight">View Mandi Balance</h1>
-          <p className="text-xs text-gray-500">Live Inventory Audit of Procured Farmer Stocks & Dispatched Depot Inwards</p>
+          <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('viewMandiBalance', 'View Mandi Balance')}</h1>
+          <p className="text-xs text-gray-500">{t('viewMandiBalanceSubtitle', 'Live Inventory Audit of Procured Farmer Stocks & Dispatched Depot Inwards')}</p>
         </div>
         <button
           onClick={() => onNavigate('/mandiProcurement/dispatchToDepot')}
           className="fci-btn-primary flex items-center gap-2"
         >
-          <span>Generate Dispatch Truck Chit</span>
+          <span>{t('dispatchChit', 'Generate Dispatch Truck Chit')}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

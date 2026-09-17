@@ -18,6 +18,7 @@ import {
   Check
 } from 'lucide-react';
 import { FciLogo } from '../common/FciLogo';
+import { NotificationsDropdown } from './NotificationsDropdown';
 import { useProcurement } from '../../context/ProcurementContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { SupportedLanguage } from '../../i18n/translations';
@@ -32,6 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
   const { currentLanguage, setLanguage, t, supportedLanguages, currentLanguageMeta } = useLanguage();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(47);
 
   return (
     <header className="bg-[#0F623D] text-white h-14 fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 shadow-md select-none">
@@ -183,14 +186,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
         {/* Notifications with Live Badge */}
         <div className="relative">
           <button 
+            onClick={() => setShowNotifications(!showNotifications)}
             className="p-1.5 hover:bg-white/10 rounded-md transition-colors relative"
-            title="Notifications"
+            title="Procurement Notifications (सूचना)"
           >
             <Bell className="w-4 h-4 opacity-90" />
-            <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[9px] font-bold px-1 rounded-full border-2 border-[#0F623D]">
-              47
-            </span>
+            {unreadNotificationsCount > 0 && (
+              <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[9px] font-bold px-1 rounded-full border-2 border-[#0F623D] animate-pulse">
+                {unreadNotificationsCount}
+              </span>
+            )}
           </button>
+
+          <NotificationsDropdown
+            isOpen={showNotifications}
+            onClose={() => setShowNotifications(false)}
+            onNavigate={onNavigate}
+            unreadCount={unreadNotificationsCount}
+            setUnreadCount={setUnreadNotificationsCount}
+          />
         </div>
 
         {/* Reset Demo State quick button */}

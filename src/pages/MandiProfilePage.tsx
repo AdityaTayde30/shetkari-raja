@@ -1,20 +1,22 @@
 import React from 'react';
 import { Building2, MapPin, Phone, Mail, CheckCircle, ArrowRight } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const MandiProfilePage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
+  const { t } = useLanguage();
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Title */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-xl font-bold text-gray-800 tracking-tight">Welcome to KarnalMandi01</h1>
-          <p className="text-xs text-gray-500">Mandi Profile & Depot Linkage Specification</p>
+          <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('welcomeMandi', 'Welcome to KarnalMandi01')}</h1>
+          <p className="text-xs text-gray-500">{t('mandiProfile', 'Mandi Profile & Depot Linkage Specification')}</p>
         </div>
         <button
           onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
           className="fci-btn-primary flex items-center gap-1.5"
         >
-          <span>Start Token Booking</span>
+          <span>{t('startTokenBooking', 'Start Token Booking')}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

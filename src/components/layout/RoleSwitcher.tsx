@@ -1,17 +1,19 @@
 import React from 'react';
 import { useProcurement } from '../../context/ProcurementContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { UserRole } from '../../types';
 import { Shield, ArrowRightLeft } from 'lucide-react';
 
 export const RoleSwitcher: React.FC = () => {
   const { currentUser, switchRole } = useProcurement();
+  const { t } = useLanguage();
 
   if (!currentUser) return null;
 
   const roles: { role: UserRole; label: string; desc: string }[] = [
-    { role: 'mandi_ta', label: 'Mandi TA Officer', desc: 'Book Token, Quality, Weigh, Pay, Dispatch Chit' },
-    { role: 'weighbridge_incharge', label: 'Weighbridge In-charge', desc: 'In-Weight Gross & Out-Weight Tare' },
-    { role: 'depot_manager', label: 'Depot Manager', desc: 'Depot Receipts, Stacking, Gatepass, DSR Report' }
+    { role: 'mandi_ta', label: t('mandiTa', 'Mandi TA Officer'), desc: 'Book Token, Quality, Weigh, Pay, Dispatch Chit' },
+    { role: 'weighbridge_incharge', label: t('weighbridgeIncharge', 'Weighbridge In-charge'), desc: 'In-Weight Gross & Out-Weight Tare' },
+    { role: 'depot_manager', label: t('depotManager', 'Depot Manager'), desc: 'Depot Receipts, Stacking, Gatepass, DSR Report' }
   ];
 
   return (
@@ -19,8 +21,8 @@ export const RoleSwitcher: React.FC = () => {
       <div className="flex items-center gap-1.5 text-emerald-800 font-semibold border-r border-gray-200 pr-2.5">
         <Shield className="w-4 h-4 text-[#0F623D]" />
         <div>
-          <p className="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Acting Role</p>
-          <p className="font-bold text-[#0F623D]">{currentUser.roleName}</p>
+          <p className="text-[10px] text-gray-500 uppercase tracking-wider font-bold">{t('actingRole', 'Acting Role')}</p>
+          <p className="font-bold text-[#0F623D]">{t(currentUser.roleName, currentUser.roleName)}</p>
         </div>
       </div>
 

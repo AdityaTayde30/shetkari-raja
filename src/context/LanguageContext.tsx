@@ -6,6 +6,7 @@ import {
   TRANSLATIONS 
 } from '../i18n/translations';
 import { AGRI_TRANSLATIONS } from '../i18n/agriTranslations';
+import { translatePhrase, runUniversalDomTranslation } from '../i18n/universalTranslator';
 
 interface LanguageContextType {
   currentLanguage: SupportedLanguage;
@@ -65,6 +66,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     localStorage.setItem(STORAGE_KEY, currentLanguage);
     document.documentElement.lang = currentLanguage;
     clearGoogleTranslateArtifacts();
+    runUniversalDomTranslation(currentLanguage);
   }, [currentLanguage]);
 
   const setLanguage = (lang: SupportedLanguage) => {
@@ -72,6 +74,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setCurrentLanguageState(lang);
       document.documentElement.lang = lang;
       clearGoogleTranslateArtifacts();
+      runUniversalDomTranslation(lang);
     }
   };
 
@@ -94,7 +97,20 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (langDict[lower]) return langDict[lower];
     }
 
-    // 3. Fallback to English specialized agricultural dictionary
+    // 3. Check Universal dynamic dictionary
+    const universalMatch = translatePhrase(key, currentLanguage);
+    if (universalMatch !== key) {
+      return universalMatch;
+    }
+
+    if (fallback) {
+      const fallbackMatch = translatePhrase(fallback, currentLanguage);
+      if (fallbackMatch !== fallback) {
+        return fallbackMatch;
+      }
+    }
+
+    // 4. Fallback to English specialized agricultural dictionary
     const enAgriDict = AGRI_TRANSLATIONS['en'];
     if (enAgriDict) {
       if (enAgriDict[key]) return enAgriDict[key];
@@ -102,7 +118,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (enAgriDict[lower]) return enAgriDict[lower];
     }
 
-    // 4. Fallback to English general portal dictionary
+    // 5. Fallback to English general portal dictionary
     const enDict = TRANSLATIONS['en'];
     if (enDict) {
       if (enDict[key]) return enDict[key];

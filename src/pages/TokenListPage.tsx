@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useProcurement } from '../context/ProcurementContext';
+import { useLanguage } from '../context/LanguageContext';
 import { Search, PlusCircle, CheckCircle, Scale, CreditCard, RefreshCw, Database, Cloud } from 'lucide-react';
 import { FarmerPaymentSlipModal } from '../components/slips/FarmerPaymentSlipModal';
 import { MandiToken } from '../types';
@@ -7,6 +8,7 @@ import { fetchAppointmentBookings } from '../lib/supabaseClient';
 
 export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { tokens, bookToken } = useProcurement();
+  const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSlipToken, setSelectedSlipToken] = useState<MandiToken | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -80,13 +82,13 @@ export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold text-gray-800 tracking-tight">Token Management List</h1>
+            <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('tokenList', 'Token Management List')}</h1>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
               <Cloud className="w-3 h-3 text-emerald-600" />
               Supabase Connected
             </span>
           </div>
-          <p className="text-xs text-gray-500">Mandi Procurement Schedule & Farmer Verification Queue</p>
+          <p className="text-xs text-gray-500">{t('tokenListSubtitle', 'Mandi Procurement Schedule & Farmer Verification Queue')}</p>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -96,14 +98,14 @@ export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = 
             title="Fetch and sync records from Supabase backend"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-emerald-600' : 'text-gray-500'}`} />
-            <span>{isSyncing ? 'Syncing...' : 'Sync from Supabase'}</span>
+            <span>{isSyncing ? t('syncing', 'Syncing...') : t('syncFromCloud', 'Sync from Supabase')}</span>
           </button>
           <button
             onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
             className="fci-btn-primary flex items-center gap-1.5"
           >
             <PlusCircle className="w-4 h-4" />
-            <span>Book New Token</span>
+            <span>{t('bookNewToken', 'Book New Token')}</span>
           </button>
         </div>
       </div>
@@ -121,7 +123,7 @@ export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = 
           <Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
           <input
             type="text"
-            placeholder="Search token #, farmer name, reg no..."
+            placeholder={t('searchTokenPlaceholder', 'Search token #, farmer name, reg no...')}
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             className="fci-input pl-9"
@@ -133,13 +135,13 @@ export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = 
           <table className="w-full text-xs">
             <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
               <tr>
-                <th className="p-3 text-left">Token #</th>
-                <th className="p-3 text-left">Farmer Name</th>
-                <th className="p-3 text-left">Reg No</th>
-                <th className="p-3 text-left">Commodity</th>
-                <th className="p-3 text-center">Bags / Qtls</th>
-                <th className="p-3 text-center">Status</th>
-                <th className="p-3 text-right">Actions</th>
+                <th className="p-3 text-left">{t('tokenNo', 'Token #')}</th>
+                <th className="p-3 text-left">{t('farmerName', 'Farmer Name')}</th>
+                <th className="p-3 text-left">{t('regNo', 'Reg No')}</th>
+                <th className="p-3 text-left">{t('commodity', 'Commodity')}</th>
+                <th className="p-3 text-center">{t('bagsQtls', 'Bags / Qtls')}</th>
+                <th className="p-3 text-center">{t('status', 'Status')}</th>
+                <th className="p-3 text-right">{t('actions', 'Actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">

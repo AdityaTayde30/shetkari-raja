@@ -171,6 +171,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <LogOut className="w-4 h-4 text-emerald-200" />
               <span>{t('exitGatepass', 'Gate Pass & Exit Log')}</span>
             </div>
+
+            {/* Freight & Fleet Hub (Transport for Merchant) */}
+            <div 
+              onClick={() => onNavigate('/transport')}
+              className={`flex items-center gap-2.5 px-4 py-2 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none my-1 rounded-md mx-2 border ${
+                isActive('/transport')
+                  ? 'bg-amber-400 text-gray-950 border-amber-300 shadow-md font-extrabold'
+                  : 'bg-emerald-800/80 text-amber-200 hover:bg-emerald-700 hover:text-white border-emerald-600/50'
+              }`}
+            >
+              <Truck className="w-4 h-4 text-amber-300 flex-shrink-0" />
+              <div className="flex flex-col leading-tight">
+                <span className="font-extrabold text-[12px]">{t('merchantFreightHub', 'Freight & Fleet Logistics')}</span>
+                <span className="text-[9px] opacity-80 font-normal">घाऊक मालवाहतूक • All-India Transport</span>
+              </div>
+            </div>
           </div>
         ) : (
           /* ========================================================= */
@@ -352,6 +368,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <Sprout className="w-4 h-4 text-amber-300" />
               <span>{t('agriAdvisorMenu', 'AI Krishi Advisory (बियाणे व खते)')}</span>
+            </div>
+
+            {/* 8. Transport & Logistics (कृषी वाहतूक) */}
+            <div 
+              onClick={() => onNavigate('/transport')}
+              className={`flex items-center gap-2.5 px-4 py-2 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none my-1 rounded-md mx-2 border ${
+                isActive('/transport')
+                  ? 'bg-amber-400 text-gray-950 border-amber-300 shadow-md font-extrabold'
+                  : 'bg-emerald-800/80 text-amber-200 hover:bg-emerald-700 hover:text-white border-emerald-600/50'
+              }`}
+            >
+              <Truck className="w-4 h-4 text-amber-300 flex-shrink-0" />
+              <div className="flex flex-col leading-tight">
+                <span className="font-extrabold text-[12px]">{t('transportLogistics', 'Transport & Logistics')}</span>
+                <span className="text-[9px] opacity-80 font-normal">कृषी वाहतूक • ट्रॅक्टर/ट्रक बुकिंग</span>
+              </div>
             </div>
           </div>
         )}

@@ -34,6 +34,7 @@ import { VoiceBookingPage } from './pages/innovation/VoiceBookingPage';
 import { WeatherLogisticsPage } from './pages/innovation/WeatherLogisticsPage';
 import { GovtAnalyticsPage } from './pages/innovation/GovtAnalyticsPage';
 import { AgriAdvisorPage } from './pages/innovation/AgriAdvisorPage';
+import { KrishiTransportPage } from './pages/KrishiTransportPage';
 
 // Admin & Layout Components
 import { Footer } from './components/layout/Footer';
@@ -142,6 +143,9 @@ export const App: React.FC = () => {
         return <GovtAnalyticsPage />;
       case '/innovation/agriAdvisor':
         return <AgriAdvisorPage />;
+      case '/transport':
+      case '/krishiTransport':
+        return <KrishiTransportPage onNavigate={navigate} />;
       default:
         return <DashboardPage onNavigate={navigate} />;
     }

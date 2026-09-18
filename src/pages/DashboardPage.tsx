@@ -303,7 +303,37 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
         </div>
       )}
 
-      {/* Top Filter Bar (matching frame_030s.jpg) */}
+      {/* All-India Krishi Transport & Logistics Hub Banner (Both Farmer & Merchant) */}
+      <div 
+        onClick={() => onNavigate('/transport')}
+        className="bg-gradient-to-r from-[#1A365D] via-[#0F623D] to-[#0A4A2D] hover:from-[#152e50] hover:to-[#083a23] text-white p-4 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-all border border-emerald-500/30 group select-none"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-amber-400 text-gray-950 flex items-center justify-center font-extrabold flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+            <Truck className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-sm tracking-wide text-white">
+                {t('transportBannerTitle', 'अखिल भारतीय कृषी वाहतूक केंद्र (Agro Transport & Logistics)')}
+              </span>
+              <span className="bg-amber-300 text-gray-950 font-black text-[10px] px-2 py-0.5 rounded uppercase">
+                {isMerchant ? 'घाऊक वहन • FLEET LOGISTICS' : 'शेतशिवार ते मंडी • FARM-GATE PICKUP'}
+              </span>
+            </div>
+            <p className="text-xs text-emerald-100 mt-0.5">
+              {isMerchant
+                ? 'बाजार समिती शेडमधून केंद्रीय एफसीआय/सीडब्ल्यूसी डेपोसाठी हेवी ट्रक्स, दर निविदा व ई-वे बिल वाहतूक ट्रॅकिंग.'
+                : 'आपल्या शेतातून थेट जवळच्या मंडीसाठी ट्रॅक्टर, छोटा हत्ती व पिकअप उपलब्ध. शेतकरी गट वाहतुकीने (Load Pooling) ४०% पर्यंत भाडे वाचवा.'}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 bg-white/15 group-hover:bg-white/25 px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors">
+          <span>{isMerchant ? 'मालवाहतूक केंद्र उघडा' : 'वाहतूक शोधा व बुक करा'}</span>
+          <ArrowUpRight className="w-4 h-4 text-amber-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        </div>
+      </div>
       <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('execDashboardTitle', 'Executive Procurement & Depot Dashboard')}</h1>

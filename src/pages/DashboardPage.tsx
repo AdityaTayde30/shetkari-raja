@@ -16,7 +16,10 @@ import {
   Sparkles,
   Maximize2,
   X,
-  Sprout
+  Sprout,
+  Scale,
+  Warehouse,
+  Clock
 } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -24,7 +27,8 @@ import { MandiPriceTicker } from '../components/common/MandiPriceTicker';
 import { fetchAgrometData, AgrometData } from '../lib/agrometApi';
 
 export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
-  const { tokens, dispatches, activeMandi, activeState } = useProcurement();
+  const { tokens, dispatches, activeMandi, activeState, currentUser } = useProcurement();
+  const isMerchant = currentUser?.role === 'merchant' || currentUser?.role === 'depot_manager';
   const { t } = useLanguage();
   const [startDate, setStartDate] = useState('03-10-2025');
   const [endDate, setEndDate] = useState('02-11-2025');
@@ -236,34 +240,65 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
       </div>
 
       {/* AI Krishi Advisor Banner */}
-      <div 
-        onClick={() => onNavigate('/innovation/agriAdvisor')}
-        className="bg-gradient-to-r from-emerald-800 to-[#0F623D] hover:from-emerald-700 hover:to-emerald-800 text-white p-4 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-all border border-emerald-600/40 group"
-      >
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
-            <Sprout className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold text-sm tracking-wide text-white">
-                {t('aiKrishiAdvisor', 'AI Krishi Advisor')} • {t('smartSeedFertilizer', 'Smart Seed & Fertilizer Guide')}
-              </span>
-              <span className="bg-amber-300 text-emerald-950 font-black text-[10px] px-2 py-0.5 rounded uppercase">
-                NEW FEATURE
-              </span>
+      {isMerchant ? (
+        <div 
+          onClick={() => onNavigate('/mandiProcurement/stacking')}
+          className="bg-gradient-to-r from-amber-900 to-[#0F623D] hover:from-amber-800 hover:to-emerald-800 text-white p-4 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-all border border-amber-600/40 group"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+              <Building2 className="w-5 h-5" />
             </div>
-            <p className="text-xs text-emerald-100 mt-0.5">
-              Certified seed selection, branded fertilizer application plans (IFFCO, Coromandel, Mahyco), and week-by-week farming schedule tailored to your soil & budget.
-            </p>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold text-sm tracking-wide text-white">
+                  {t('merchantHubTitle', 'Merchant Logistics & Storage Hub')} • {t('storageAudit', 'Sheds & Stacks Terminal')}
+                </span>
+                <span className="bg-amber-300 text-emerald-950 font-black text-[10px] px-2 py-0.5 rounded uppercase">
+                  MERCHANT ACCESS
+                </span>
+              </div>
+              <p className="text-xs text-emerald-100 mt-0.5">
+                Real-time warehouse capacity, stack allocation across Sheds 01-14, token approval queues, and live APMC spot market feed.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 bg-white/15 group-hover:bg-white/25 px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors">
+            <span>{t('manageShedsStacks', 'Open Sheds & Stacks')}</span>
+            <ArrowUpRight className="w-4 h-4 text-amber-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </div>
         </div>
+      ) : (
+        <div 
+          onClick={() => onNavigate('/innovation/agriAdvisor')}
+          className="bg-gradient-to-r from-emerald-800 to-[#0F623D] hover:from-emerald-700 hover:to-emerald-800 text-white p-4 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-all border border-emerald-600/40 group"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+              <Sprout className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold text-sm tracking-wide text-white">
+                  {t('aiKrishiAdvisor', 'AI Krishi Advisor')} • {t('smartSeedFertilizer', 'Smart Seed & Fertilizer Guide')}
+                </span>
+                <span className="bg-amber-300 text-emerald-950 font-black text-[10px] px-2 py-0.5 rounded uppercase">
+                  NEW FEATURE
+                </span>
+              </div>
+              <p className="text-xs text-emerald-100 mt-0.5">
+                Certified seed selection, branded fertilizer application plans (IFFCO, Coromandel, Mahyco), and week-by-week farming schedule tailored to your soil & budget.
+              </p>
+            </div>
+          </div>
 
-        <div className="flex items-center gap-2 bg-white/15 group-hover:bg-white/25 px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors">
-          <span>{t('launchKrishiAdvisor', 'Open Krishi Advisor')}</span>
-          <ArrowUpRight className="w-4 h-4 text-amber-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <div className="flex items-center gap-2 bg-white/15 group-hover:bg-white/25 px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors">
+            <span>{t('launchKrishiAdvisor', 'Open Krishi Advisor')}</span>
+            <ArrowUpRight className="w-4 h-4 text-amber-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Top Filter Bar (matching frame_030s.jpg) */}
       <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex flex-wrap items-center justify-between gap-4">
@@ -297,108 +332,163 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-xs font-bold text-[#0F623D] uppercase tracking-wider flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#0F623D]"></span>
-            {t('pipelineTitle', 'Active Mandi Procurement & Depot Dispatch Workflow Pipeline')}
+            {isMerchant 
+              ? t('merchantPipelineTitle', 'Active Merchant Storage, Sheds & Approvals Pipeline')
+              : t('pipelineTitle', 'Active Mandi Procurement & Depot Dispatch Workflow Pipeline')
+            }
           </h2>
           <span className="text-[11px] text-emerald-800 font-medium">{t('clickStepToLaunch', 'Click any step to launch screen')}</span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-          <button
-            onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
-            className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-          >
-            <div className="text-[10px] text-gray-400 font-mono">STEP 1</div>
-            <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              {t('tokenBooking', 'Token Booking')}
-              <Bookmark className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalTokens} {t('booked', 'Booked')}</div>
-          </button>
+        {isMerchant ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            <button
+              onClick={() => onNavigate('/allIndiaProcurement')}
+              className="bg-white hover:bg-emerald-50 p-3 rounded-lg border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">STEP 1</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('allIndiaHub', 'All-India Hub')}
+                <Globe className="w-4 h-4 text-amber-500" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">15 States • 50 Mandis</div>
+            </button>
 
-          <button
-            onClick={() => onNavigate('/mandiProcurement/qualityCheck')}
-            className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-          >
-            <div className="text-[10px] text-gray-400 font-mono">STEP 2</div>
-            <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              {t('qualityCheck', 'Quality Check')}
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <div className="text-[10px] text-gray-500 mt-1">FAQ Analysis</div>
-          </button>
+            <button
+              onClick={() => onNavigate('/liveMandiPrices')}
+              className="bg-white hover:bg-emerald-50 p-3 rounded-lg border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">STEP 2</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('spotPrices', 'Live APMC Spot Rates')}
+                <Scale className="w-4 h-4 text-emerald-600" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">Live APMC Feed</div>
+            </button>
 
-          <button
-            onClick={() => onNavigate('/mandiProcurement/updateWeighment')}
-            className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-          >
-            <div className="text-[10px] text-gray-400 font-mono">STEP 3</div>
-            <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              {t('updateWeighment', 'Weighment')}
-              <Package className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalProcuredQtls} Qtls</div>
-          </button>
+            <button
+              onClick={() => onNavigate('/mandiProcurement/stacking')}
+              className="bg-white hover:bg-emerald-50 p-3 rounded-lg border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm ring-1 ring-emerald-200"
+            >
+              <div className="text-[10px] text-amber-700 font-mono font-bold">STEP 3</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('shedsAndStacks', 'Sheds and Stacks')}
+                <Warehouse className="w-4 h-4 text-amber-600" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">Sheds 01 - 14 Active</div>
+            </button>
 
-          <button
-            onClick={() => onNavigate('/mandiProcurement/paymentDetails')}
-            className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-          >
-            <div className="text-[10px] text-gray-400 font-mono">STEP 4</div>
-            <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              {t('paymentDetails', 'Farmer Pay & Slip')}
-              <ArrowUpRight className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <div className="text-[10px] text-gray-500 mt-1">DBT / MSP</div>
-          </button>
+            <button
+              onClick={() => onNavigate('/mandiProcurement/tokenList')}
+              className="bg-white hover:bg-emerald-50 p-3 rounded-lg border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">STEP 4</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('pendingApprovalList', 'Pending Approval List')}
+                <Clock className="w-4 h-4 text-emerald-600" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalTokens} In Queue</div>
+            </button>
 
-          <button
-            onClick={() => onNavigate('/mandiProcurement/viewMandiBalance')}
-            className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-          >
-            <div className="text-[10px] text-gray-400 font-mono">STEP 5</div>
-            <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              {t('viewMandiBalance', 'Mandi Stock')}
-              <Building2 className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">10 Bags (5 Qtl)</div>
-          </button>
+            <button
+              onClick={() => onNavigate('/reports/depotDSRReport')}
+              className="bg-white hover:bg-emerald-50 p-3 rounded-lg border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">STEP 5</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('dsrReport', 'DSR Statement')}
+                <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">Daily Stock Audit</div>
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            <button
+              onClick={() => onNavigate('/allIndiaProcurement')}
+              className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">HUB</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('allIndiaHub', 'All-India Hub')}
+                <Globe className="w-3.5 h-3.5 text-amber-500" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">15 States</div>
+            </button>
 
-          <button
-            onClick={() => onNavigate('/mandiProcurement/dispatchToDepot')}
-            className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-          >
-            <div className="text-[10px] text-gray-400 font-mono">STEP 6</div>
-            <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              {t('dispatchChit', 'Truck Chit')}
-              <Truck className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalDispatches} {t('dispatched', 'Dispatched')}</div>
-          </button>
+            <button
+              onClick={() => onNavigate('/liveMandiPrices')}
+              className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">RATES</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('spotPrices', 'Spot Rates')}
+                <Scale className="w-3.5 h-3.5 text-emerald-600" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">Live MSP & APMC</div>
+            </button>
 
-          <button
-            onClick={() => onNavigate('/mandiProcurement/inWeight')}
-            className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-          >
-            <div className="text-[10px] text-gray-400 font-mono">STEP 7</div>
-            <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              {t('inWeight', 'Depot In-Weight')}
-              <Package className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <div className="text-[10px] text-gray-500 mt-1">1000 Qtls Gross</div>
-          </button>
+            <button
+              onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
+              className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">STEP 1</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('tokenBooking', 'Token Booking')}
+                <Bookmark className="w-3.5 h-3.5 text-emerald-600" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalTokens} {t('booked', 'Booked')}</div>
+            </button>
 
-          <button
-            onClick={() => onNavigate('/reports/depotDSRReport')}
-            className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-          >
-            <div className="text-[10px] text-gray-400 font-mono">STEP 8</div>
-            <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-              {t('dsrReport', 'DSR Report')}
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <div className="text-[10px] text-emerald-700 mt-1 font-semibold">Shed 3 Stacks</div>
-          </button>
-        </div>
+            <button
+              onClick={() => onNavigate('/mandiProcurement/qualityCheck')}
+              className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">STEP 2</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('qualityCheck', 'Quality Check')}
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              </div>
+              <div className="text-[10px] text-gray-500 mt-1">FAQ Analysis</div>
+            </button>
+
+            <button
+              onClick={() => onNavigate('/mandiProcurement/updateWeighment')}
+              className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">STEP 3</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('updateWeighment', 'Weighment')}
+                <Package className="w-3.5 h-3.5 text-emerald-600" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalProcuredQtls} Qtls</div>
+            </button>
+
+            <button
+              onClick={() => onNavigate('/mandiProcurement/paymentDetails')}
+              className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-gray-400 font-mono">STEP 4</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('paymentDetails', 'Farmer Pay & Slip')}
+                <ArrowUpRight className="w-3.5 h-3.5 text-emerald-600" />
+              </div>
+              <div className="text-[10px] text-gray-500 mt-1">DBT / MSP</div>
+            </button>
+
+            <button
+              onClick={() => onNavigate('/innovation/agriAdvisor')}
+              className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
+            >
+              <div className="text-[10px] text-amber-700 font-mono font-bold">ADVISORY</div>
+              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
+                {t('aiKrishiAdvisor', 'AI Krishi')}
+                <Sprout className="w-3.5 h-3.5 text-amber-600" />
+              </div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">Seeds & Fertilizer</div>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

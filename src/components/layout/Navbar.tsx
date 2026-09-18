@@ -173,34 +173,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           )}
         </button>
 
-        {/* Quick Language Switcher Pills (1-Click Instant Switching) */}
-        <div className="hidden xl:flex items-center gap-1 bg-black/20 p-0.5 rounded-lg border border-white/10">
-          {[
-            { code: 'mr', label: 'मराठी', flag: '🚩' },
-            { code: 'hi', label: 'हिंदी', flag: '🇮🇳' },
-            { code: 'pa', label: 'ਪੰਜਾਬੀ', flag: '🌾' },
-            { code: 'gu', label: 'ગુજરાતી', flag: '🦁' },
-            { code: 'en', label: 'EN', flag: '🌐' }
-          ].map(quick => {
-            const isCur = currentLanguage === quick.code;
-            return (
-              <button
-                key={quick.code}
-                onClick={() => setLanguage(quick.code as SupportedLanguage)}
-                className={`px-2 py-0.5 rounded text-[11px] font-bold transition-all flex items-center gap-1 ${
-                  isCur
-                    ? 'bg-amber-400 text-gray-950 shadow-sm font-extrabold ring-1 ring-amber-300'
-                    : 'text-emerald-100 hover:text-white hover:bg-white/10'
-                }`}
-                title={`Switch to ${quick.label}`}
-              >
-                <span>{quick.flag}</span>
-                <span>{quick.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
         {/* Multi-Language Selector Dropdown + Advanced Hub Trigger */}
         <div className="relative">
           <button 

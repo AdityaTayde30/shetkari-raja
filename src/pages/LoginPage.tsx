@@ -260,35 +260,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
             )}
           </button>
 
-          {/* Quick Language Switcher Pills */}
-          <div className="hidden sm:flex items-center gap-1 bg-black/20 p-1 rounded-lg border border-white/15">
-            {[
-              { code: 'mr', label: 'मराठी', flag: '🚩' },
-              { code: 'hi', label: 'हिंदी', flag: '🇮🇳' },
-              { code: 'pa', label: 'ਪੰਜਾਬੀ', flag: '🌾' },
-              { code: 'gu', label: 'ગુજરાતી', flag: '🦁' },
-              { code: 'en', label: 'EN', flag: '🌐' }
-            ].map(quick => {
-              const isCur = currentLanguage === quick.code;
-              return (
-                <button
-                  key={quick.code}
-                  type="button"
-                  onClick={() => setLanguage(quick.code as SupportedLanguage)}
-                  className={`px-2 py-0.5 rounded text-[11px] font-bold transition-all flex items-center gap-1 ${
-                    isCur
-                      ? 'bg-amber-400 text-gray-950 shadow-sm font-extrabold ring-1 ring-amber-300'
-                      : 'text-emerald-100 hover:text-white hover:bg-white/10'
-                  }`}
-                  title={`Switch to ${quick.label}`}
-                >
-                  <span>{quick.flag}</span>
-                  <span>{quick.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
           {/* Multi-Language Dropdown */}
           <div className="relative">
             <button 

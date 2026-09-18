@@ -25,7 +25,9 @@ import {
   Globe,
   Sun,
   Sprout,
-  Shield
+  Shield,
+  Bot,
+  Sparkles
 } from 'lucide-react';
 import { DecorativeSwoosh } from '../common/FciLogo';
 import { useLanguage } from '../../context/LanguageContext';
@@ -355,8 +357,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
       </div>
 
+      {/* AI Chatbot Pop Card */}
+      <div className="mx-3 mb-2 p-3 bg-gradient-to-br from-emerald-900/90 to-black/40 rounded-xl border border-emerald-500/40 shadow-lg">
+        <div className="flex items-center gap-2 mb-1.5">
+          <div className="w-6 h-6 rounded-full bg-amber-400 text-gray-900 flex items-center justify-center font-bold text-xs shadow-sm">
+            <Bot className="w-3.5 h-3.5" />
+          </div>
+          <span className="text-xs font-bold text-white">शेतकरी राजा AI</span>
+          <span className="text-[9px] bg-amber-400/20 border border-amber-300/40 text-amber-300 px-1.5 py-0.2 rounded font-bold ml-auto animate-pulse">
+            POP AI
+          </span>
+        </div>
+        <p className="text-[10px] text-emerald-200/90 leading-tight mb-2 font-medium">
+          {isMerchant ? 'डेपो शेड, स्टॅक व मंजुरीबाबत AI प्रश्न विचारा' : 'हमीभाव (MSP), टोकन व कृषी सल्ला त्वरित विचारा'}
+        </p>
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
+          className="w-full py-1.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-gray-950 font-extrabold text-[11px] rounded-lg shadow-sm transition-all flex items-center justify-center gap-1.5 active:scale-95"
+        >
+          <Sparkles className="w-3 h-3 text-emerald-950" />
+          <span>AI चॅट सुरू करा (Ask AI)</span>
+        </button>
+      </div>
+
       {/* Decorative Bottom Left Leaf Element */}
-      <div className="relative h-24 w-full">
+      <div className="relative h-16 w-full">
         <DecorativeSwoosh position="bottom-left" />
       </div>
     </aside>

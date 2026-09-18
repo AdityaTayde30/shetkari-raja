@@ -15,7 +15,9 @@ import {
   MapPin,
   Globe,
   ChevronDown,
-  Check
+  Check,
+  Sparkles,
+  Bot
 } from 'lucide-react';
 import { FciLogo } from '../common/FciLogo';
 import { NotificationsDropdown } from './NotificationsDropdown';
@@ -121,6 +123,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           <span className="text-[10px] bg-emerald-800 text-white px-1.5 py-0.2 rounded font-mono font-bold">
             {activeMandi.stateCode}
           </span>
+        </button>
+
+        {/* AI Chatbot Pop Launcher Button */}
+        <button
+          onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
+          className="flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-gray-900 rounded-md text-xs font-extrabold transition-all shadow-sm active:scale-95 border border-amber-300 ring-2 ring-amber-400/30"
+          title="शेतकरी राजा AI सहाय्यक उघडा (AI Chatbot)"
+        >
+          <Bot className="w-3.5 h-3.5 text-emerald-950" />
+          <span className="hidden sm:inline">AI सहाय्यक</span>
+          <span className="sm:hidden">AI</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-900 animate-pulse"></span>
         </button>
 
         {/* Multi-Language Selector Dropdown (12 Indian Languages) */}

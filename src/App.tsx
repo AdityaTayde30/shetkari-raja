@@ -38,6 +38,7 @@ import { AgriAdvisorPage } from './pages/innovation/AgriAdvisorPage';
 
 // Admin & Layout Components
 import { Footer } from './components/layout/Footer';
+import { AiChatbotWidget } from './components/common/AiChatbotWidget';
 import { AdminAuthPage } from './pages/admin/AdminAuthPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 
@@ -178,6 +179,8 @@ export const App: React.FC = () => {
       </div>
 
       <Footer onNavigate={navigate} />
+
+      <AiChatbotWidget onNavigate={navigate} />
 
       <RoleSwitcher />
     </div>

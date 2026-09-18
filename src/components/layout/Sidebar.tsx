@@ -176,85 +176,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           /* ========================================================= */
           /* EXPERIENCE 1: FARMER LOGIN SPECIFIC (7 Items Total)       */
           /* 1. Home, 2. All-India Hub, 3. Live APMC Spot Rates        */
-          /* 4. Mandi / Agency Receipt, 5. Mandi Procurement           */
-          /* 6. AI Krishi Advisory, 7. AI Quality Grader               */
+          /* 4. Mandi Procurement, 5. AI Quality Grader                */
+          /* 6. Mandi / Agency Receipt, 7. AI Krishi Advisory          */
           /* ========================================================= */
           <div className="mt-2 space-y-1">
-            {/* 4. Mandi / Agency Receipt */}
-            <div className="mt-1">
-              <div 
-                onClick={() => setDepotReceiptOpen(!depotReceiptOpen)}
-                className="flex items-center justify-between px-4 py-2 text-xs font-bold text-white uppercase tracking-wider hover:bg-white/5 cursor-pointer"
-              >
-                <div className="flex items-center gap-2">
-                  <PackageCheck className="w-4 h-4 text-emerald-300" />
-                  <span>{t('depotReceipt', 'Mandi / Agency Receipt')}</span>
-                </div>
-                {depotReceiptOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
-              </div>
-
-              {depotReceiptOpen && (
-                <div className="flex flex-col space-y-0.5">
-                  <div 
-                    onClick={() => onNavigate('/mandiProcurement/createToken')}
-                    className={itemClass('/mandiProcurement/createToken')}
-                  >
-                    <Bookmark className="w-4 h-4" />
-                    <span>{t('createToken', 'Create Token')}</span>
-                  </div>
-
-                  <div 
-                    onClick={() => onNavigate('/mandiProcurement/inWeight')}
-                    className={itemClass('/mandiProcurement/inWeight')}
-                  >
-                    <Scale className="w-4 h-4" />
-                    <span>{t('inWeight', 'In Weight')}</span>
-                  </div>
-
-                  <div 
-                    onClick={() => onNavigate('/mandiProcurement/recordQuality')}
-                    className={itemClass('/mandiProcurement/recordQuality')}
-                  >
-                    <Droplet className="w-4 h-4" />
-                    <span>{t('recordQuality', 'Record Quality')}</span>
-                  </div>
-
-                  <div 
-                    onClick={() => onNavigate('/mandiProcurement/stacking')}
-                    className={itemClass('/mandiProcurement/stacking')}
-                  >
-                    <Layers className="w-4 h-4" />
-                    <span>{t('stacking', 'Stacking')}</span>
-                  </div>
-
-                  <div 
-                    onClick={() => onNavigate('/mandiProcurement/outWeight')}
-                    className={itemClass('/mandiProcurement/outWeight')}
-                  >
-                    <Scale className="w-4 h-4" />
-                    <span>{t('outWeight', 'Out Weight')}</span>
-                  </div>
-
-                  <div 
-                    onClick={() => onNavigate('/mandiProcurement/gatePassExit')}
-                    className={itemClass('/mandiProcurement/gatePassExit')}
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>{t('exitGatepass', 'Exit Gatepass')}</span>
-                  </div>
-
-                  <div 
-                    onClick={() => onNavigate('/mandiProcurement/taToMandiMapping')}
-                    className={itemClass('/mandiProcurement/taToMandiMapping')}
-                  >
-                    <Users className="w-4 h-4" />
-                    <span>{t('taMandiMapping', 'TA - Mandi Association')}</span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 5. Mandi Procurement */}
+            {/* 4. Mandi Procurement */}
             <div className="mt-1">
               <div 
                 onClick={() => setMandiProcOpen(!mandiProcOpen)}
@@ -336,22 +262,96 @@ export const Sidebar: React.FC<SidebarProps> = ({
               )}
             </div>
 
-            {/* 6. AI Krishi Advisory */}
-            <div 
-              onClick={() => onNavigate('/innovation/agriAdvisor')}
-              className={itemClass('/innovation/agriAdvisor')}
-            >
-              <Sprout className="w-4 h-4 text-amber-300" />
-              <span>{t('agriAdvisorMenu', 'AI Krishi Advisory (बियाणे व खते)')}</span>
-            </div>
-
-            {/* 7. AI Quality Grader */}
+            {/* 5. AI Quality Grader */}
             <div 
               onClick={() => onNavigate('/innovation/qualityGrading')}
               className={itemClass('/innovation/qualityGrading')}
             >
               <CheckCircle2 className="w-4 h-4 text-amber-300" />
               <span>{t('aiQualityGrader', 'AI Quality Grader')}</span>
+            </div>
+
+            {/* 6. Mandi / Agency Receipt */}
+            <div className="mt-1">
+              <div 
+                onClick={() => setDepotReceiptOpen(!depotReceiptOpen)}
+                className="flex items-center justify-between px-4 py-2 text-xs font-bold text-white uppercase tracking-wider hover:bg-white/5 cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  <PackageCheck className="w-4 h-4 text-emerald-300" />
+                  <span>{t('depotReceipt', 'Mandi / Agency Receipt')}</span>
+                </div>
+                {depotReceiptOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+              </div>
+
+              {depotReceiptOpen && (
+                <div className="flex flex-col space-y-0.5">
+                  <div 
+                    onClick={() => onNavigate('/mandiProcurement/createToken')}
+                    className={itemClass('/mandiProcurement/createToken')}
+                  >
+                    <Bookmark className="w-4 h-4" />
+                    <span>{t('createToken', 'Create Token')}</span>
+                  </div>
+
+                  <div 
+                    onClick={() => onNavigate('/mandiProcurement/inWeight')}
+                    className={itemClass('/mandiProcurement/inWeight')}
+                  >
+                    <Scale className="w-4 h-4" />
+                    <span>{t('inWeight', 'In Weight')}</span>
+                  </div>
+
+                  <div 
+                    onClick={() => onNavigate('/mandiProcurement/recordQuality')}
+                    className={itemClass('/mandiProcurement/recordQuality')}
+                  >
+                    <Droplet className="w-4 h-4" />
+                    <span>{t('recordQuality', 'Record Quality')}</span>
+                  </div>
+
+                  <div 
+                    onClick={() => onNavigate('/mandiProcurement/stacking')}
+                    className={itemClass('/mandiProcurement/stacking')}
+                  >
+                    <Layers className="w-4 h-4" />
+                    <span>{t('stacking', 'Stacking')}</span>
+                  </div>
+
+                  <div 
+                    onClick={() => onNavigate('/mandiProcurement/outWeight')}
+                    className={itemClass('/mandiProcurement/outWeight')}
+                  >
+                    <Scale className="w-4 h-4" />
+                    <span>{t('outWeight', 'Out Weight')}</span>
+                  </div>
+
+                  <div 
+                    onClick={() => onNavigate('/mandiProcurement/gatePassExit')}
+                    className={itemClass('/mandiProcurement/gatePassExit')}
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>{t('exitGatepass', 'Exit Gatepass')}</span>
+                  </div>
+
+                  <div 
+                    onClick={() => onNavigate('/mandiProcurement/taToMandiMapping')}
+                    className={itemClass('/mandiProcurement/taToMandiMapping')}
+                  >
+                    <Users className="w-4 h-4" />
+                    <span>{t('taMandiMapping', 'TA - Mandi Association')}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 7. AI Krishi Advisory */}
+            <div 
+              onClick={() => onNavigate('/innovation/agriAdvisor')}
+              className={itemClass('/innovation/agriAdvisor')}
+            >
+              <Sprout className="w-4 h-4 text-amber-300" />
+              <span>{t('agriAdvisorMenu', 'AI Krishi Advisory (बियाणे व खते)')}</span>
             </div>
           </div>
         )}

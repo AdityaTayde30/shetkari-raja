@@ -19,7 +19,10 @@ import {
   Sprout,
   Scale,
   Warehouse,
-  Clock
+  Clock,
+  Store,
+  PackageCheck,
+  Bot
 } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -434,46 +437,34 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
             >
               <div className="text-[10px] text-gray-400 font-mono">STEP 1</div>
               <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-                {t('tokenBooking', 'Token Booking')}
-                <Bookmark className="w-3.5 h-3.5 text-emerald-600" />
+                {t('mandiProcurement', 'Mandi Procurement')}
+                <Store className="w-3.5 h-3.5 text-emerald-600" />
               </div>
               <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalTokens} {t('booked', 'Booked')}</div>
             </button>
 
             <button
-              onClick={() => onNavigate('/mandiProcurement/qualityCheck')}
+              onClick={() => onNavigate('/innovation/qualityGrading')}
               className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
             >
-              <div className="text-[10px] text-gray-400 font-mono">STEP 2</div>
+              <div className="text-[10px] text-amber-700 font-mono font-bold">AI VISION</div>
               <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-                {t('qualityCheck', 'Quality Check')}
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                {t('aiQualityGrader', 'AI Quality Grader')}
+                <CheckCircle2 className="w-3.5 h-3.5 text-amber-600" />
               </div>
-              <div className="text-[10px] text-gray-500 mt-1">FAQ Analysis</div>
+              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">FAQ Grade Scanner</div>
             </button>
 
             <button
-              onClick={() => onNavigate('/mandiProcurement/updateWeighment')}
+              onClick={() => onNavigate('/mandiProcurement/createToken')}
               className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
             >
-              <div className="text-[10px] text-gray-400 font-mono">STEP 3</div>
+              <div className="text-[10px] text-gray-400 font-mono">AGENCY</div>
               <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-                {t('updateWeighment', 'Weighment')}
-                <Package className="w-3.5 h-3.5 text-emerald-600" />
+                {t('depotReceipt', 'Mandi / Agency Receipt')}
+                <PackageCheck className="w-3.5 h-3.5 text-emerald-600" />
               </div>
-              <div className="text-[10px] text-emerald-700 mt-1 font-semibold">{totalProcuredQtls} Qtls</div>
-            </button>
-
-            <button
-              onClick={() => onNavigate('/mandiProcurement/paymentDetails')}
-              className="bg-white hover:bg-emerald-50 p-2.5 rounded border border-gray-200 text-left transition-all hover:border-[#0F623D] group shadow-sm"
-            >
-              <div className="text-[10px] text-gray-400 font-mono">STEP 4</div>
-              <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-                {t('paymentDetails', 'Farmer Pay & Slip')}
-                <ArrowUpRight className="w-3.5 h-3.5 text-emerald-600" />
-              </div>
-              <div className="text-[10px] text-gray-500 mt-1">DBT / MSP</div>
+              <div className="text-[10px] text-gray-500 mt-1">Inward & Stacking</div>
             </button>
 
             <button
@@ -482,10 +473,22 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
             >
               <div className="text-[10px] text-amber-700 font-mono font-bold">ADVISORY</div>
               <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F623D] flex items-center justify-between">
-                {t('aiKrishiAdvisor', 'AI Krishi')}
+                {t('aiKrishiAdvisor', 'AI Krishi Advisory')}
                 <Sprout className="w-3.5 h-3.5 text-amber-600" />
               </div>
               <div className="text-[10px] text-emerald-700 mt-1 font-semibold">Seeds & Fertilizer</div>
+            </button>
+
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
+              className="bg-gradient-to-br from-amber-50 to-amber-100/60 hover:from-amber-100 hover:to-amber-200/80 p-2.5 rounded border border-amber-300 text-left transition-all group shadow-sm"
+            >
+              <div className="text-[10px] text-amber-800 font-mono font-bold">POP CHAT</div>
+              <div className="text-xs font-bold text-gray-900 group-hover:text-[#0F623D] flex items-center justify-between">
+                <span>AI सहाय्यक</span>
+                <Bot className="w-3.5 h-3.5 text-amber-700" />
+              </div>
+              <div className="text-[10px] text-amber-900 mt-1 font-bold">Ask Anything ➔</div>
             </button>
           </div>
         )}

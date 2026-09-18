@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useProcurement } from './context/ProcurementContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
-import { RoleSwitcher } from './components/layout/RoleSwitcher';
 
 // Pages
 import { LoginPage } from './pages/LoginPage';
@@ -181,8 +180,6 @@ export const App: React.FC = () => {
       <Footer onNavigate={navigate} />
 
       <AiChatbotWidget onNavigate={navigate} />
-
-      <RoleSwitcher />
     </div>
   );
 };

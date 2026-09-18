@@ -84,7 +84,7 @@ export const REGISTERED_FARMERS: Farmer[] = [
 interface ProcurementContextType {
   currentUser: User | null;
   isAuthenticated: boolean;
-  login: (role: UserRole) => void;
+  login: (role: UserRole, customUser?: Partial<User>) => void;
   logout: () => void;
   switchRole: (role: UserRole) => void;
   
@@ -282,8 +282,18 @@ export const ProcurementProvider: React.FC<{ children: React.ReactNode }> = ({ c
     return found ? found.mspPerQtl : 2275; // fallback to wheat MSP
   };
 
-  const login = (role: UserRole) => {
-    setCurrentUser(USERS[role]);
+  const login = (role: UserRole, customUser?: Partial<User>) => {
+    const base = USERS[role] || USERS.farmer;
+    if (customUser) {
+      setCurrentUser({
+        ...base,
+        ...customUser,
+        role,
+        roleName: role === 'merchant' ? 'Merchant (व्यापारी)' : 'Farmer (शेतकरी)'
+      });
+    } else {
+      setCurrentUser(base);
+    }
     setIsAuthenticated(true);
   };
 

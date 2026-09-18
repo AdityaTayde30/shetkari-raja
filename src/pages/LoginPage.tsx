@@ -1,16 +1,27 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Languages, 
   Accessibility, 
   Bell, 
   Eye, 
   EyeOff, 
-  RotateCw, 
   ArrowRight,
   ShieldCheck,
   Globe,
   Check,
-  ChevronDown
+  ChevronDown,
+  Phone,
+  Mail,
+  Lock,
+  UserPlus,
+  KeyRound,
+  X,
+  Sparkles,
+  CheckCircle2,
+  Building2,
+  Sprout,
+  Smartphone,
+  User as UserIcon
 } from 'lucide-react';
 import { FciLogo, DecorativeSwoosh } from '../components/common/FciLogo';
 import { useProcurement, USERS } from '../context/ProcurementContext';
@@ -30,41 +41,177 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
   const [showLangMenu, setShowLangMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [unreadCount, setUnreadCount] = useState(47);
-  const [activeTab, setActiveTab] = useState<'password' | 'otp'>('password');
-  const [selectedRole, setSelectedRole] = useState<UserRole>('farmer');
-  const [username, setUsername] = useState(USERS.farmer.username);
-  const [password, setPassword] = useState('••••••••••••');
-  const [showPassword, setShowPassword] = useState(false);
-  const [captchaCode, setCaptchaCode] = useState('ZCPB7');
-  const [enteredCaptcha, setEnteredCaptcha] = useState('ZCPB7');
-  const [error, setError] = useState('');
 
-  const generateCaptcha = () => {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let code = '';
-    for (let i = 0; i < 5; i++) {
-      code += chars.charAt(Math.floor(Math.random() * chars.length));
+  // Form State
+  const [selectedRole, setSelectedRole] = useState<UserRole>('farmer');
+  const [identifier, setIdentifier] = useState(USERS.farmer.username);
+  const [password, setPassword] = useState('password123');
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+
+  // Modals
+  const [showForgotModal, setShowForgotModal] = useState(false);
+  const [showRegisterModal, setShowRegisterModal] = useState(false);
+
+  // Forgot Password State
+  const [forgotContact, setForgotContact] = useState('');
+  const [forgotStep, setForgotStep] = useState<'contact' | 'otp' | 'reset'>('contact');
+  const [forgotOtp, setForgotOtp] = useState('');
+  const [forgotNewPassword, setForgotNewPassword] = useState('');
+  const [forgotConfirmPassword, setForgotConfirmPassword] = useState('');
+  const [forgotError, setForgotError] = useState('');
+
+  // Register Modal State
+  const [regRole, setRegRole] = useState<UserRole>('farmer');
+  const [regName, setRegName] = useState('');
+  const [regMobile, setRegMobile] = useState('');
+  const [regEmail, setRegEmail] = useState('');
+  const [regLocation, setRegLocation] = useState('Karnal Mandi Yard');
+  const [regPassword, setRegPassword] = useState('');
+  const [regConfirmPassword, setRegConfirmPassword] = useState('');
+  const [regAgreed, setRegAgreed] = useState(true);
+  const [regError, setRegError] = useState('');
+
+  // Load Remember Me on mount
+  useEffect(() => {
+    const savedRemember = localStorage.getItem('shetkari_remember_me');
+    const savedIdentifier = localStorage.getItem('shetkari_login_identifier');
+    if (savedRemember === 'true' && savedIdentifier) {
+      setRememberMe(true);
+      setIdentifier(savedIdentifier);
+      if (savedIdentifier.toLowerCase().includes('merchant') || savedIdentifier.includes('37')) {
+        setSelectedRole('merchant');
+      } else {
+        setSelectedRole('farmer');
+      }
     }
-    setCaptchaCode(code);
-    setEnteredCaptcha(code);
-  };
+  }, []);
 
   const handleRoleSelect = (role: UserRole) => {
     setSelectedRole(role);
-    setUsername(USERS[role].username);
+    if (role === 'farmer') {
+      setIdentifier(USERS.farmer.username);
+      setPassword('password123');
+    } else {
+      setIdentifier(USERS.merchant.username);
+      setPassword('password123');
+    }
+    setError('');
   };
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!username.trim()) {
-      setError('Please enter your username');
+    if (!identifier.trim()) {
+      setError(t('enterMobileOrEmailError', 'Please enter your Mobile number or Email'));
       return;
     }
-    if (enteredCaptcha.toUpperCase() !== captchaCode.toUpperCase()) {
-      setError('Invalid captcha code');
+    if (!password.trim()) {
+      setError(t('enterPasswordError', 'Please enter your password'));
       return;
     }
-    login(selectedRole);
+
+    // Determine role
+    let effectiveRole: UserRole = selectedRole;
+    const lowerId = identifier.trim().toLowerCase();
+    if (lowerId.includes('merchant') || lowerId.includes('trader') || lowerId === 'user37_merchant') {
+      effectiveRole = 'merchant';
+    } else if (lowerId.includes('farmer') || lowerId === 'user40_farmer') {
+      effectiveRole = 'farmer';
+    }
+
+    // Remember Me persistence
+    if (rememberMe) {
+      localStorage.setItem('shetkari_remember_me', 'true');
+      localStorage.setItem('shetkari_login_identifier', identifier.trim());
+    } else {
+      localStorage.removeItem('shetkari_remember_me');
+      localStorage.removeItem('shetkari_login_identifier');
+    }
+
+    login(effectiveRole);
+    onLoginSuccess();
+  };
+
+  // Forgot password flow
+  const handleSendOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!forgotContact.trim()) {
+      setForgotError('Please enter your mobile number or email');
+      return;
+    }
+    setForgotError('');
+    setForgotStep('otp');
+  };
+
+  const handleVerifyOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!forgotOtp.trim()) {
+      setForgotError('Please enter the 6-digit OTP');
+      return;
+    }
+    setForgotError('');
+    setForgotStep('reset');
+  };
+
+  const handleResetPassword = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!forgotNewPassword.trim() || forgotNewPassword.length < 6) {
+      setForgotError('Password must be at least 6 characters long');
+      return;
+    }
+    if (forgotNewPassword !== forgotConfirmPassword) {
+      setForgotError('Passwords do not match');
+      return;
+    }
+    setPassword(forgotNewPassword);
+    setSuccessMsg('Password reset successfully! You can now log in with your new password.');
+    setShowForgotModal(false);
+    setForgotStep('contact');
+    setForgotOtp('');
+    setForgotNewPassword('');
+    setForgotConfirmPassword('');
+  };
+
+  // Register / Create Account flow
+  const handleRegisterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!regName.trim()) {
+      setRegError('Please enter your Full Name / Firm Name');
+      return;
+    }
+    if (!regMobile.trim() || regMobile.length < 10) {
+      setRegError('Please enter a valid 10-digit mobile number');
+      return;
+    }
+    if (!regPassword.trim() || regPassword.length < 6) {
+      setRegError('Password must be at least 6 characters');
+      return;
+    }
+    if (regPassword !== regConfirmPassword) {
+      setRegError('Passwords do not match');
+      return;
+    }
+    if (!regAgreed) {
+      setRegError('Please accept the portal terms and conditions');
+      return;
+    }
+
+    // Register user and log in directly
+    login(regRole, {
+      username: regMobile,
+      name: regName,
+      location: regLocation,
+      initials: regName.substring(0, 2).toUpperCase()
+    });
+
+    if (rememberMe) {
+      localStorage.setItem('shetkari_remember_me', 'true');
+      localStorage.setItem('shetkari_login_identifier', regMobile);
+    }
+
+    setShowRegisterModal(false);
     onLoginSuccess();
   };
 
@@ -203,174 +350,566 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
         <DecorativeSwoosh position="top-right" />
       </div>
 
-      {/* Right Login Box Section (matching frame_360s.jpg) */}
-      <div className="md:w-5/12 bg-white flex flex-col justify-center items-center p-6 sm:p-12 relative shadow-2xl">
-        <div className="w-full max-w-md">
-          {/* Top Logo */}
-          <div className="flex flex-col items-center mb-6">
-            <FciLogo size="lg" variant="color" className="mb-3" />
-            <h2 className="text-2xl font-bold text-gray-800">{t('Login', 'Login')}</h2>
-            <p className="text-xs text-gray-500 mt-0.5 text-center">{t('loginSubtitle', 'Enter your credentials to access your शेतकरी राजा terminal')}</p>
-          </div>
-
-          {/* Quick Role Fill Buttons (Great for testing the exact video users!) */}
-          <div className="mb-6 p-3 bg-gray-50 rounded-lg border border-gray-200">
-            <p className="text-[11px] font-bold text-gray-600 uppercase tracking-wide mb-2 flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#0F623D]" />
-              {t('quickSelectLoginName', 'Quick Select Login Name / Profile:')}
-            </p>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => handleRoleSelect('farmer')}
-                className={`p-2 rounded text-center transition-all ${
-                  selectedRole === 'farmer' || selectedRole === 'mandi_ta'
-                    ? 'bg-[#0F623D] text-white font-bold shadow'
-                    : 'bg-white text-gray-700 border hover:bg-gray-100'
-                }`}
-              >
-                <div className="font-semibold text-xs">{t('Farmer', 'Farmer')}</div>
-                <div className="text-[10px] opacity-80 font-mono">user40_Farmer</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleRoleSelect('merchant')}
-                className={`p-2 rounded text-center transition-all ${
-                  selectedRole === 'merchant' || selectedRole === 'depot_manager'
-                    ? 'bg-[#0F623D] text-white font-bold shadow'
-                    : 'bg-white text-gray-700 border hover:bg-gray-100'
-                }`}
-              >
-                <div className="font-semibold text-xs">{t('Merchant', 'Merchant')}</div>
-                <div className="text-[10px] opacity-80 font-mono">user37_Merchant</div>
-              </button>
-            </div>
-          </div>
-
-          {/* Login Tabs: Via OTP vs Via Password */}
-          <div className="flex border-b border-gray-200 mb-6">
-            <button
-              type="button"
-              onClick={() => setActiveTab('otp')}
-              className={`flex-1 py-2 text-center text-xs font-semibold transition-all ${
-                activeTab === 'otp'
-                  ? 'text-[#0F623D] border-b-2 border-[#0F623D]'
-                  : 'text-gray-400 hover:text-gray-600'
-              }`}
-            >
-              {t('Via OTP', 'Via OTP')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('password')}
-              className={`flex-1 py-2 text-center text-xs font-semibold transition-all ${
-                activeTab === 'password'
-                  ? 'text-[#0F623D] border-b-2 border-[#0F623D]'
-                  : 'text-gray-400 hover:text-gray-600'
-              }`}
-            >
-              {t('Via Password', 'Via Password')}
-            </button>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleLoginSubmit} className="space-y-4">
-            {error && (
-              <div className="p-2.5 bg-red-50 border border-red-200 rounded text-red-700 text-xs font-medium">
-                {error}
-              </div>
-            )}
-
-            <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                {activeTab === 'otp' ? t('Mobile / Login Name', 'Mobile Number / Login Name') : t('Login Name', 'Login Name / Username')} <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={username}
-                onChange={e => setUsername(e.target.value)}
-                className="fci-input font-mono"
-                placeholder={t('enterLoginName', 'Enter Login Name / Username')}
-                required
-              />
+        {/* Right Login Box Section */}
+        <div className="md:w-5/12 bg-white flex flex-col justify-center items-center p-6 sm:p-12 relative shadow-2xl">
+          <div className="w-full max-w-md">
+            {/* Top Logo */}
+            <div className="flex flex-col items-center mb-6">
+              <FciLogo size="lg" variant="color" className="mb-3" />
+              <h2 className="text-2xl font-bold text-gray-800">{t('Login', 'Login')}</h2>
+              <p className="text-xs text-gray-500 mt-0.5 text-center">
+                {t('loginSubtitle', 'Enter your credentials to access your शेतकरी राजा terminal')}
+              </p>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                {t('Password', 'Password')} <span className="text-red-500">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  className="fci-input pr-10"
-                  required
-                />
+            {/* Quick Role Fill Buttons (Farmer & Merchant) */}
+            <div className="mb-5 p-3 bg-emerald-50/70 rounded-xl border border-emerald-100 shadow-sm">
+              <p className="text-[11px] font-bold text-emerald-900 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0F623D]" />
+                {t('quickSelectLoginName', 'QUICK SELECT LOGIN NAME / PROFILE:')}
+              </p>
+              <div className="grid grid-cols-2 gap-2 text-xs">
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                  onClick={() => handleRoleSelect('farmer')}
+                  className={`p-2.5 rounded-lg text-center transition-all ${
+                    selectedRole === 'farmer' || selectedRole === 'mandi_ta'
+                      ? 'bg-[#0F623D] text-white font-bold shadow-sm ring-2 ring-emerald-600/30'
+                      : 'bg-white text-gray-700 border border-gray-200 hover:bg-emerald-50/50'
+                  }`}
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  <div className="font-bold text-xs flex items-center justify-center gap-1">
+                    <span>🌾</span> {t('Farmer', 'Farmer')}
+                  </div>
+                  <div className="text-[10px] opacity-80 font-mono mt-0.5">user40_Farmer</div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleRoleSelect('merchant')}
+                  className={`p-2.5 rounded-lg text-center transition-all ${
+                    selectedRole === 'merchant' || selectedRole === 'depot_manager'
+                      ? 'bg-[#0F623D] text-white font-bold shadow-sm ring-2 ring-emerald-600/30'
+                      : 'bg-white text-gray-700 border border-gray-200 hover:bg-emerald-50/50'
+                  }`}
+                >
+                  <div className="font-bold text-xs flex items-center justify-center gap-1">
+                    <span>🏢</span> {t('Merchant', 'Merchant')}
+                  </div>
+                  <div className="text-[10px] opacity-80 font-mono mt-0.5">user37_Merchant</div>
                 </button>
               </div>
             </div>
 
-            {/* Captcha row (matching video: input box + captcha image box + refresh) */}
-            <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
-                {t('Captcha', 'Captcha')} <span className="text-red-500">*</span>
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={enteredCaptcha}
-                  onChange={e => setEnteredCaptcha(e.target.value)}
-                  className="fci-input font-mono font-bold tracking-widest uppercase flex-1"
-                  placeholder={t('Enter captcha', 'Enter captcha')}
-                  required
-                />
-                <div 
-                  className="w-24 h-9 bg-gray-100 border border-gray-300 rounded flex items-center justify-center font-mono font-extrabold text-sm tracking-widest text-emerald-900 select-none bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:8px_8px]"
-                  style={{ textDecoration: 'line-through 1px #0F623D' }}
-                >
-                  {captchaCode}
+            {/* Login Form with Exact Required Fields */}
+            <form onSubmit={handleLoginSubmit} className="space-y-4">
+              {error && (
+                <div className="p-2.5 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-600 flex-shrink-0"></span>
+                  <span>{error}</span>
                 </div>
+              )}
+
+              {successMsg && (
+                <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-xs font-medium flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                  <span>{successMsg}</span>
+                </div>
+              )}
+
+              {/* 1. Mobile number / Email */}
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  {t('mobileOrEmail', 'Mobile number / Email')} <span className="text-red-500">*</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                    <Smartphone className="w-4 h-4" />
+                  </div>
+                  <input
+                    type="text"
+                    value={identifier}
+                    onChange={e => {
+                      setIdentifier(e.target.value);
+                      setError('');
+                    }}
+                    className="fci-input pl-9 font-medium"
+                    placeholder={t('enterMobileOrEmail', 'Enter Mobile number or Email')}
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* 2. Password */}
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  {t('password', 'Password')} <span className="text-red-500">*</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                    <Lock className="w-4 h-4" />
+                  </div>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={e => {
+                      setPassword(e.target.value);
+                      setError('');
+                    }}
+                    className="fci-input pl-9 pr-10 font-medium"
+                    placeholder={t('enterPassword', 'Enter Password')}
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                    title={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {/* 3. Remember me (left) & 5. Forgot password (right) */}
+              <div className="flex items-center justify-between text-xs py-1">
+                <label className="flex items-center gap-2 cursor-pointer select-none text-gray-700 hover:text-gray-900 font-medium">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={e => setRememberMe(e.target.checked)}
+                    className="w-4 h-4 text-[#0F623D] border-gray-300 rounded focus:ring-[#0F623D] accent-[#0F623D]"
+                  />
+                  <span>{t('rememberMe', 'Remember me')}</span>
+                </label>
+
                 <button
                   type="button"
-                  onClick={generateCaptcha}
-                  className="p-2 border border-gray-300 hover:bg-gray-100 rounded text-gray-600 transition-colors"
-                  title={t('generateNewCaptcha', 'Generate new Captcha')}
+                  onClick={() => {
+                    setForgotContact(identifier.includes('@') || /^\d+$/.test(identifier) ? identifier : '');
+                    setForgotStep('contact');
+                    setForgotError('');
+                    setShowForgotModal(true);
+                  }}
+                  className="text-[#E75B26] hover:text-[#C54A1D] hover:underline font-semibold transition-colors"
                 >
-                  <RotateCw className="w-4 h-4" />
+                  {t('forgotPassword', 'Forgot password')}
                 </button>
               </div>
+
+              {/* 4. Login button */}
+              <button
+                type="submit"
+                className="w-full py-3 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-bold rounded-lg text-sm transition-all shadow-md active:scale-[0.99] flex items-center justify-center gap-2 mt-2 group"
+              >
+                <span>{t('loginButton', 'Login')}</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+
+              {/* 6. Create account */}
+              <div className="pt-3 border-t border-gray-200 text-center text-xs">
+                <span className="text-gray-500">{t('dontHaveAccount', "Don't have an account?")} </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRegError('');
+                    setShowRegisterModal(true);
+                  }}
+                  className="text-[#0F623D] hover:text-[#0A4A2D] font-bold hover:underline transition-colors ml-1"
+                >
+                  {t('createAccount', 'Create account')}
+                </button>
+              </div>
+            </form>
+
+            <div className="mt-8 text-center text-xs text-gray-400">
+              {t('App Version: 1.0', 'App Version: 1.0')} • Shetkari Raja Unified System
             </div>
-
-            <div className="flex items-center justify-between text-xs pt-1">
-              <a href="#forgot" onClick={(e) => { e.preventDefault(); alert('Please contact FCI Regional System Administrator.'); }} className="text-[#E75B26] hover:underline font-medium">
-                {t('Forgot Password', 'Forgot Password')}
-              </a>
-              <span className="text-gray-400">{t('Secure 256-bit SSL', 'Secure 256-bit SSL')}</span>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-2.5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-bold rounded text-sm transition-all shadow-md active:scale-[0.99] flex items-center justify-center gap-2"
-            >
-              <span>{t('LOGIN', 'LOGIN')}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </form>
-
-          <div className="mt-8 text-center text-xs text-gray-400">
-            {t('App Version: 1.0', 'App Version: 1.0')}
           </div>
         </div>
       </div>
-      </div>
+
+      {/* ========================================================================= */}
+      {/* FORGOT PASSWORD MODAL                                                     */}
+      {/* ========================================================================= */}
+      {showForgotModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-gray-200 relative animate-in fade-in zoom-in duration-150">
+            <button
+              onClick={() => setShowForgotModal(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-orange-100 text-[#E75B26] flex items-center justify-center">
+                <KeyRound className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg text-gray-800">
+                  {t('forgotPasswordTitle', 'Forgot Password')}
+                </h3>
+                <p className="text-xs text-gray-500">
+                  {t('forgotPasswordDesc', 'Reset your password with verified mobile / email OTP')}
+                </p>
+              </div>
+            </div>
+
+            {forgotError && (
+              <div className="mb-4 p-2.5 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium">
+                {forgotError}
+              </div>
+            )}
+
+            {/* Step 1: Enter contact */}
+            {forgotStep === 'contact' && (
+              <form onSubmit={handleSendOtp} className="space-y-4 text-xs">
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">
+                    {t('registeredMobileOrEmail', 'Registered Mobile Number or Email')}
+                  </label>
+                  <div className="relative">
+                    <Smartphone className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+                    <input
+                      type="text"
+                      value={forgotContact}
+                      onChange={e => setForgotContact(e.target.value)}
+                      placeholder="e.g. 9876543210 or user@shetkari.gov.in"
+                      className="fci-input pl-9"
+                      required
+                    />
+                  </div>
+                  <p className="text-[11px] text-gray-400 mt-1">
+                    An instantaneous 6-digit OTP will be dispatched to this address.
+                  </p>
+                </div>
+
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowForgotModal(false)}
+                    className="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 font-medium"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 bg-[#0F623D] hover:bg-[#0A4A2D] text-white rounded-lg font-bold shadow-sm"
+                  >
+                    Send OTP
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Step 2: Enter OTP */}
+            {forgotStep === 'otp' && (
+              <form onSubmit={handleVerifyOtp} className="space-y-4 text-xs">
+                <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-emerald-900 text-xs">
+                  <div className="font-bold flex items-center gap-1 text-emerald-800">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    OTP Dispatched!
+                  </div>
+                  <p className="mt-0.5 text-[11px]">
+                    We sent a verification code to <strong>{forgotContact}</strong>.
+                  </p>
+                  <div className="mt-2 flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-emerald-300">
+                    <span className="font-mono font-bold text-emerald-800">Demo Code: 628419</span>
+                    <button
+                      type="button"
+                      onClick={() => setForgotOtp('628419')}
+                      className="text-[10px] font-bold text-[#0F623D] hover:underline"
+                    >
+                      Auto-fill OTP
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">
+                    Enter 6-Digit Verification Code
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={forgotOtp}
+                    onChange={e => setForgotOtp(e.target.value)}
+                    placeholder="628419"
+                    className="fci-input font-mono text-center tracking-widest text-lg font-bold"
+                    required
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setForgotStep('contact')}
+                    className="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 font-medium"
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 bg-[#0F623D] hover:bg-[#0A4A2D] text-white rounded-lg font-bold shadow-sm"
+                  >
+                    Verify & Proceed
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Step 3: Set New Password */}
+            {forgotStep === 'reset' && (
+              <form onSubmit={handleResetPassword} className="space-y-4 text-xs">
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">
+                    New Password
+                  </label>
+                  <input
+                    type="password"
+                    value={forgotNewPassword}
+                    onChange={e => setForgotNewPassword(e.target.value)}
+                    placeholder="Enter at least 6 characters"
+                    className="fci-input"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">
+                    Confirm New Password
+                  </label>
+                  <input
+                    type="password"
+                    value={forgotConfirmPassword}
+                    onChange={e => setForgotConfirmPassword(e.target.value)}
+                    placeholder="Re-enter new password"
+                    className="fci-input"
+                    required
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowForgotModal(false)}
+                    className="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 font-medium"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 bg-[#0F623D] hover:bg-[#0A4A2D] text-white rounded-lg font-bold shadow-sm"
+                  >
+                    Save New Password
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* CREATE ACCOUNT MODAL                                                      */}
+      {/* ========================================================================= */}
+      {showRegisterModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 border border-gray-200 relative my-8 animate-in fade-in zoom-in duration-150">
+            <button
+              onClick={() => setShowRegisterModal(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-emerald-100 text-[#0F623D] flex items-center justify-center">
+                <UserPlus className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg text-gray-800">
+                  {t('createAccountTitle', 'Create Shetkari Raja Account')}
+                </h3>
+                <p className="text-xs text-gray-500">
+                  {t('createAccountSubtitle', 'Unified Procurement & Mandi Trading Registration')}
+                </p>
+              </div>
+            </div>
+
+            {/* Profile Selection Tabs */}
+            <div className="mb-4">
+              <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                Select Your Account Profile Type <span className="text-red-500">*</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setRegRole('farmer')}
+                  className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all ${
+                    regRole === 'farmer'
+                      ? 'border-[#0F623D] bg-emerald-50 text-[#0F623D] font-bold shadow-sm'
+                      : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  <Sprout className="w-5 h-5" />
+                  <span className="text-xs font-bold">🌾 Farmer (शेतकरी)</span>
+                  <span className="text-[10px] text-gray-500 font-normal">Direct MSP & Tokens</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setRegRole('merchant')}
+                  className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all ${
+                    regRole === 'merchant'
+                      ? 'border-[#0F623D] bg-emerald-50 text-[#0F623D] font-bold shadow-sm'
+                      : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  <Building2 className="w-5 h-5" />
+                  <span className="text-xs font-bold">🏢 Merchant (व्यापारी)</span>
+                  <span className="text-[10px] text-gray-500 font-normal">Sheds & Stacks Terminal</span>
+                </button>
+              </div>
+            </div>
+
+            {regError && (
+              <div className="mb-4 p-2.5 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium">
+                {regError}
+              </div>
+            )}
+
+            <form onSubmit={handleRegisterSubmit} className="space-y-3 text-xs">
+              <div>
+                <label className="block font-bold text-gray-700 mb-1">
+                  {regRole === 'farmer' ? 'Farmer Full Name *' : 'Trading Firm / Merchant Name *'}
+                </label>
+                <div className="relative">
+                  <UserIcon className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+                  <input
+                    type="text"
+                    value={regName}
+                    onChange={e => setRegName(e.target.value)}
+                    placeholder={regRole === 'farmer' ? 'e.g. Ramesh Patil' : 'e.g. Suresh Agro Commodity Traders'}
+                    className="fci-input pl-9"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">
+                    Mobile Number (10 Digits) *
+                  </label>
+                  <div className="relative">
+                    <Smartphone className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+                    <input
+                      type="tel"
+                      maxLength={10}
+                      value={regMobile}
+                      onChange={e => setRegMobile(e.target.value.replace(/\D/g, ''))}
+                      placeholder="9876543210"
+                      className="fci-input pl-9 font-mono"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">
+                    Email Address (Optional)
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+                    <input
+                      type="email"
+                      value={regEmail}
+                      onChange={e => setRegEmail(e.target.value)}
+                      placeholder="user@example.com"
+                      className="fci-input pl-9"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-bold text-gray-700 mb-1">
+                  {regRole === 'farmer' ? 'Registered Mandi / District Yard *' : 'Depot / Commercial License Hub *'}
+                </label>
+                <input
+                  type="text"
+                  value={regLocation}
+                  onChange={e => setRegLocation(e.target.value)}
+                  placeholder="e.g. Karnal Mandi Yard / FSD Karnal Depot"
+                  className="fci-input"
+                  required
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">
+                    Password *
+                  </label>
+                  <input
+                    type="password"
+                    value={regPassword}
+                    onChange={e => setRegPassword(e.target.value)}
+                    placeholder="Min. 6 characters"
+                    className="fci-input"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">
+                    Confirm Password *
+                  </label>
+                  <input
+                    type="password"
+                    value={regConfirmPassword}
+                    onChange={e => setRegConfirmPassword(e.target.value)}
+                    placeholder="Repeat password"
+                    className="fci-input"
+                    required
+                  />
+                </div>
+              </div>
+
+              <label className="flex items-start gap-2 pt-1 text-gray-600 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={regAgreed}
+                  onChange={e => setRegAgreed(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 text-[#0F623D] border-gray-300 rounded focus:ring-[#0F623D] accent-[#0F623D]"
+                />
+                <span className="text-[11px] leading-tight">
+                  I agree to the Food Corporation of India (FCI) electronic procurement terms, MSP statutory guidelines, and data privacy policy.
+                </span>
+              </label>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-gray-100">
+                <button
+                  type="button"
+                  onClick={() => setShowRegisterModal(false)}
+                  className="px-4 py-2.5 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 font-medium"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2.5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white rounded-lg font-bold shadow-md flex items-center gap-1.5"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  <span>Register & Create Account</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
       <Footer onNavigate={onNavigate} />
     </div>
   );

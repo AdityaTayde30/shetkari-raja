@@ -267,15 +267,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
                     <span>{t('Merchant', 'Merchant (व्यापारी)')}</span>
                     {(currentUser?.role === 'merchant' || currentUser?.role === 'depot_manager') && <span className="text-[10px] font-bold">Active</span>}
                   </button>
-                  <button
-                    onClick={() => { switchRole('weighbridge_incharge'); setShowUserMenu(false); }}
-                    className={`text-left px-2 py-1 rounded text-xs transition-colors flex items-center justify-between ${
-                      currentUser?.role === 'weighbridge_incharge' ? 'bg-emerald-100 font-bold text-emerald-900' : 'hover:bg-gray-200 text-gray-700'
-                    }`}
-                  >
-                    <span>{t('Weighbridge In-charge', 'Weighbridge In-charge')}</span>
-                    {currentUser?.role === 'weighbridge_incharge' && <span className="text-[10px] font-bold">Active</span>}
-                  </button>
                 </div>
               </div>
 

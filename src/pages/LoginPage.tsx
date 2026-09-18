@@ -219,44 +219,31 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
               <ShieldCheck className="w-3.5 h-3.5 text-[#0F623D]" />
               {t('quickSelectLoginName', 'Quick Select Login Name / Profile:')}
             </p>
-            <div className="grid grid-cols-3 gap-1.5 text-xs">
+            <div className="grid grid-cols-2 gap-2 text-xs">
               <button
                 type="button"
                 onClick={() => handleRoleSelect('farmer')}
-                className={`p-1.5 rounded text-center transition-all ${
+                className={`p-2 rounded text-center transition-all ${
                   selectedRole === 'farmer' || selectedRole === 'mandi_ta'
                     ? 'bg-[#0F623D] text-white font-bold shadow'
                     : 'bg-white text-gray-700 border hover:bg-gray-100'
                 }`}
               >
-                <div className="font-semibold text-[11px]">{t('Farmer', 'Farmer')}</div>
-                <div className="text-[9px] opacity-80">user40_Farmer</div>
+                <div className="font-semibold text-xs">{t('Farmer', 'Farmer')}</div>
+                <div className="text-[10px] opacity-80 font-mono">user40_Farmer</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleRoleSelect('merchant')}
-                className={`p-1.5 rounded text-center transition-all ${
+                className={`p-2 rounded text-center transition-all ${
                   selectedRole === 'merchant' || selectedRole === 'depot_manager'
                     ? 'bg-[#0F623D] text-white font-bold shadow'
                     : 'bg-white text-gray-700 border hover:bg-gray-100'
                 }`}
               >
-                <div className="font-semibold text-[11px]">{t('Merchant', 'Merchant')}</div>
-                <div className="text-[9px] opacity-80">user37_Merchant</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleRoleSelect('weighbridge_incharge')}
-                className={`p-1.5 rounded text-center transition-all ${
-                  selectedRole === 'weighbridge_incharge'
-                    ? 'bg-[#0F623D] text-white font-bold shadow'
-                    : 'bg-white text-gray-700 border hover:bg-gray-100'
-                }`}
-              >
-                <div className="font-semibold text-[11px]">{t('Weighbridge', 'Weighbridge')}</div>
-                <div className="text-[9px] opacity-80">user32_WI</div>
+                <div className="font-semibold text-xs">{t('Merchant', 'Merchant')}</div>
+                <div className="text-[10px] opacity-80 font-mono">user37_Merchant</div>
               </button>
             </div>
           </div>

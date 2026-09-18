@@ -19,7 +19,7 @@ import {
 
 export const USERS: Record<UserRole, User> = {
   farmer: {
-    username: 'user40_Farmer_Karnal',
+    username: 'user40_Farmer',
     name: 'Ramesh Sharma (Farmer)',
     role: 'farmer',
     roleName: 'Farmer (शेतकरी)',
@@ -27,7 +27,7 @@ export const USERS: Record<UserRole, User> = {
     location: 'Karnal Mandi Yard'
   },
   merchant: {
-    username: 'user37_Merchant_Karnal',
+    username: 'user37_Merchant',
     name: 'Suresh Kumar (Merchant)',
     role: 'merchant',
     roleName: 'Merchant (व्यापारी)',
@@ -35,7 +35,7 @@ export const USERS: Record<UserRole, User> = {
     location: 'FSD Karnal Depot'
   },
   weighbridge_incharge: {
-    username: 'user32_WI_Karnal',
+    username: 'user32_WI',
     name: 'Anil Verma (WI)',
     role: 'weighbridge_incharge',
     roleName: 'Weighbridge In-charge',
@@ -43,7 +43,7 @@ export const USERS: Record<UserRole, User> = {
     location: 'Karnal Weighbridge'
   },
   mandi_ta: {
-    username: 'user40_Farmer_Karnal',
+    username: 'user40_Farmer',
     name: 'Ramesh Sharma (Farmer)',
     role: 'farmer',
     roleName: 'Farmer (शेतकरी)',
@@ -51,7 +51,7 @@ export const USERS: Record<UserRole, User> = {
     location: 'Karnal Mandi Yard'
   },
   depot_manager: {
-    username: 'user37_Merchant_Karnal',
+    username: 'user37_Merchant',
     name: 'Suresh Kumar (Merchant)',
     role: 'merchant',
     roleName: 'Merchant (व्यापारी)',

@@ -217,7 +217,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
           <div className="mb-6 p-3 bg-gray-50 rounded-lg border border-gray-200">
             <p className="text-[11px] font-bold text-gray-600 uppercase tracking-wide mb-2 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#0F623D]" />
-              {t('quickSelectProfile', 'Quick Select Video Login Profile:')}
+              {t('quickSelectLoginName', 'Quick Select Login Name / Profile:')}
             </p>
             <div className="grid grid-cols-3 gap-1.5 text-xs">
               <button
@@ -297,13 +297,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                {t('Username', 'Username')} <span className="text-red-500">*</span>
+                {activeTab === 'otp' ? t('Mobile / Login Name', 'Mobile Number / Login Name') : t('Login Name', 'Login Name / Username')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 className="fci-input font-mono"
+                placeholder={t('enterLoginName', 'Enter Login Name / Username')}
                 required
               />
             </div>

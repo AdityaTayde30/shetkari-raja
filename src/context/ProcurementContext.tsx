@@ -18,20 +18,20 @@ import {
 } from '../data/allIndiaData';
 
 export const USERS: Record<UserRole, User> = {
-  mandi_ta: {
-    username: 'user40_TA_Karnal',
-    name: 'Ramesh Sharma (TA)',
-    role: 'mandi_ta',
-    roleName: 'Technical Assistant / Mandi Officer',
-    initials: 'TA',
-    location: 'KarnalMandi01'
+  farmer: {
+    username: 'user40_Farmer_Karnal',
+    name: 'Ramesh Sharma (Farmer)',
+    role: 'farmer',
+    roleName: 'Farmer (शेतकरी)',
+    initials: 'FR',
+    location: 'Karnal Mandi Yard'
   },
-  depot_manager: {
-    username: 'user37_ManagerDepot_Karnal',
-    name: 'Suresh Kumar (Manager)',
-    role: 'depot_manager',
-    roleName: 'Depot Manager',
-    initials: 'DM',
+  merchant: {
+    username: 'user37_Merchant_Karnal',
+    name: 'Suresh Kumar (Merchant)',
+    role: 'merchant',
+    roleName: 'Merchant (व्यापारी)',
+    initials: 'MC',
     location: 'FSD Karnal Depot'
   },
   weighbridge_incharge: {
@@ -41,6 +41,22 @@ export const USERS: Record<UserRole, User> = {
     roleName: 'Weighbridge In-charge',
     initials: 'WI',
     location: 'Karnal Weighbridge'
+  },
+  mandi_ta: {
+    username: 'user40_Farmer_Karnal',
+    name: 'Ramesh Sharma (Farmer)',
+    role: 'farmer',
+    roleName: 'Farmer (शेतकरी)',
+    initials: 'FR',
+    location: 'Karnal Mandi Yard'
+  },
+  depot_manager: {
+    username: 'user37_Merchant_Karnal',
+    name: 'Suresh Kumar (Merchant)',
+    role: 'merchant',
+    roleName: 'Merchant (व्यापारी)',
+    initials: 'MC',
+    location: 'FSD Karnal Depot'
   }
 };
 
@@ -207,7 +223,7 @@ const INITIAL_DEPOT_RECEIPTS: DepotReceipt[] = [
 const ProcurementContext = createContext<ProcurementContextType | undefined>(undefined);
 
 export const ProcurementProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentUser, setCurrentUser] = useState<User | null>(() => USERS.mandi_ta);
+  const [currentUser, setCurrentUser] = useState<User | null>(() => USERS.farmer);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
   
   const [tokens, setTokens] = useState<MandiToken[]>(() => {

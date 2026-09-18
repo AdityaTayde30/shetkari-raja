@@ -1,4 +1,4 @@
-export type UserRole = 'depot_manager' | 'mandi_ta' | 'weighbridge_incharge';
+export type UserRole = 'farmer' | 'merchant' | 'weighbridge_incharge' | 'mandi_ta' | 'depot_manager';
 
 export interface User {
   username: string;

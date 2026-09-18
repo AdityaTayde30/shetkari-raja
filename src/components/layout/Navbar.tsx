@@ -250,22 +250,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
                 <p className="text-[10px] uppercase font-bold text-gray-500 mb-1.5">Switch Role</p>
                 <div className="flex flex-col gap-1">
                   <button
-                    onClick={() => { switchRole('mandi_ta'); setShowUserMenu(false); }}
+                    onClick={() => { switchRole('farmer'); setShowUserMenu(false); }}
                     className={`text-left px-2 py-1 rounded text-xs transition-colors flex items-center justify-between ${
-                      currentUser?.role === 'mandi_ta' ? 'bg-emerald-100 font-bold text-emerald-900' : 'hover:bg-gray-200 text-gray-700'
+                      currentUser?.role === 'farmer' || currentUser?.role === 'mandi_ta' ? 'bg-emerald-100 font-bold text-emerald-900' : 'hover:bg-gray-200 text-gray-700'
                     }`}
                   >
-                    <span>Mandi TA Officer</span>
-                    {currentUser?.role === 'mandi_ta' && <span className="text-[10px] font-bold">Active</span>}
+                    <span>{t('Farmer', 'Farmer (शेतकरी)')}</span>
+                    {(currentUser?.role === 'farmer' || currentUser?.role === 'mandi_ta') && <span className="text-[10px] font-bold">Active</span>}
                   </button>
                   <button
-                    onClick={() => { switchRole('depot_manager'); setShowUserMenu(false); }}
+                    onClick={() => { switchRole('merchant'); setShowUserMenu(false); }}
                     className={`text-left px-2 py-1 rounded text-xs transition-colors flex items-center justify-between ${
-                      currentUser?.role === 'depot_manager' ? 'bg-emerald-100 font-bold text-emerald-900' : 'hover:bg-gray-200 text-gray-700'
+                      currentUser?.role === 'merchant' || currentUser?.role === 'depot_manager' ? 'bg-emerald-100 font-bold text-emerald-900' : 'hover:bg-gray-200 text-gray-700'
                     }`}
                   >
-                    <span>Depot Manager</span>
-                    {currentUser?.role === 'depot_manager' && <span className="text-[10px] font-bold">Active</span>}
+                    <span>{t('Merchant', 'Merchant (व्यापारी)')}</span>
+                    {(currentUser?.role === 'merchant' || currentUser?.role === 'depot_manager') && <span className="text-[10px] font-bold">Active</span>}
                   </button>
                   <button
                     onClick={() => { switchRole('weighbridge_incharge'); setShowUserMenu(false); }}
@@ -273,7 +273,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
                       currentUser?.role === 'weighbridge_incharge' ? 'bg-emerald-100 font-bold text-emerald-900' : 'hover:bg-gray-200 text-gray-700'
                     }`}
                   >
-                    <span>Weighbridge In-charge</span>
+                    <span>{t('Weighbridge In-charge', 'Weighbridge In-charge')}</span>
                     {currentUser?.role === 'weighbridge_incharge' && <span className="text-[10px] font-bold">Active</span>}
                   </button>
                 </div>

@@ -31,8 +31,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
   const [showNotifications, setShowNotifications] = useState(false);
   const [unreadCount, setUnreadCount] = useState(47);
   const [activeTab, setActiveTab] = useState<'password' | 'otp'>('password');
-  const [selectedRole, setSelectedRole] = useState<UserRole>('mandi_ta');
-  const [username, setUsername] = useState(USERS.mandi_ta.username);
+  const [selectedRole, setSelectedRole] = useState<UserRole>('farmer');
+  const [username, setUsername] = useState(USERS.farmer.username);
   const [password, setPassword] = useState('••••••••••••');
   const [showPassword, setShowPassword] = useState(false);
   const [captchaCode, setCaptchaCode] = useState('ZCPB7');
@@ -222,28 +222,28 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
             <div className="grid grid-cols-3 gap-1.5 text-xs">
               <button
                 type="button"
-                onClick={() => handleRoleSelect('mandi_ta')}
+                onClick={() => handleRoleSelect('farmer')}
                 className={`p-1.5 rounded text-center transition-all ${
-                  selectedRole === 'mandi_ta'
+                  selectedRole === 'farmer' || selectedRole === 'mandi_ta'
                     ? 'bg-[#0F623D] text-white font-bold shadow'
                     : 'bg-white text-gray-700 border hover:bg-gray-100'
                 }`}
               >
-                <div className="font-semibold text-[11px]">{t('Mandi TA', 'Mandi TA')}</div>
-                <div className="text-[9px] opacity-80">user40_TA</div>
+                <div className="font-semibold text-[11px]">{t('Farmer', 'Farmer')}</div>
+                <div className="text-[9px] opacity-80">user40_Farmer</div>
               </button>
 
               <button
                 type="button"
-                onClick={() => handleRoleSelect('depot_manager')}
+                onClick={() => handleRoleSelect('merchant')}
                 className={`p-1.5 rounded text-center transition-all ${
-                  selectedRole === 'depot_manager'
+                  selectedRole === 'merchant' || selectedRole === 'depot_manager'
                     ? 'bg-[#0F623D] text-white font-bold shadow'
                     : 'bg-white text-gray-700 border hover:bg-gray-100'
                 }`}
               >
-                <div className="font-semibold text-[11px]">{t('Depot Mgr', 'Depot Mgr')}</div>
-                <div className="text-[9px] opacity-80">user37_Mgr</div>
+                <div className="font-semibold text-[11px]">{t('Merchant', 'Merchant')}</div>
+                <div className="text-[9px] opacity-80">user37_Merchant</div>
               </button>
 
               <button

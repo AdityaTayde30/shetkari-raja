@@ -11,9 +11,9 @@ export const RoleSwitcher: React.FC = () => {
   if (!currentUser) return null;
 
   const roles: { role: UserRole; label: string; desc: string }[] = [
-    { role: 'mandi_ta', label: t('mandiTa', 'Mandi TA Officer'), desc: 'Book Token, Quality, Weigh, Pay, Dispatch Chit' },
+    { role: 'farmer', label: t('Farmer', 'Farmer (शेतकरी)'), desc: 'Book Token, Quality, Weigh, Pay, Dispatch Chit' },
     { role: 'weighbridge_incharge', label: t('weighbridgeIncharge', 'Weighbridge In-charge'), desc: 'In-Weight Gross & Out-Weight Tare' },
-    { role: 'depot_manager', label: t('depotManager', 'Depot Manager'), desc: 'Depot Receipts, Stacking, Gatepass, DSR Report' }
+    { role: 'merchant', label: t('Merchant', 'Merchant (व्यापारी)'), desc: 'Depot Receipts, Stacking, Gatepass, DSR Report' }
   ];
 
   return (

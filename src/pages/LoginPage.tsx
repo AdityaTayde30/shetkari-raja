@@ -7,10 +7,15 @@ import {
   EyeOff, 
   RotateCw, 
   ArrowRight,
-  ShieldCheck 
+  ShieldCheck,
+  Globe,
+  Check,
+  ChevronDown
 } from 'lucide-react';
 import { FciLogo, DecorativeSwoosh } from '../components/common/FciLogo';
 import { useProcurement, USERS } from '../context/ProcurementContext';
+import { useLanguage } from '../context/LanguageContext';
+import { NotificationsDropdown } from '../components/layout/NotificationsDropdown';
 import { UserRole } from '../types';
 import { Footer } from '../components/layout/Footer';
 
@@ -21,6 +26,10 @@ interface LoginPageProps {
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate }) => {
   const { login } = useProcurement();
+  const { currentLanguage, setLanguage, t, supportedLanguages, currentLanguageMeta } = useLanguage();
+  const [showLangMenu, setShowLangMenu] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(47);
   const [activeTab, setActiveTab] = useState<'password' | 'otp'>('password');
   const [selectedRole, setSelectedRole] = useState<UserRole>('mandi_ta');
   const [username, setUsername] = useState(USERS.mandi_ta.username);
@@ -65,16 +74,88 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
         {/* Left Branding Hero Section with Farmer & Nature Background */}
         <div className="md:w-7/12 login-hero-bg text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
         {/* Top utilities */}
-        <div className="flex items-center gap-3 z-10">
-          <button className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-colors" title="Change Language">
-            <Languages className="w-5 h-5" />
-          </button>
+        <div className="flex items-center gap-3 z-20">
+          {/* Multi-Language Dropdown */}
+          <div className="relative">
+            <button 
+              onClick={() => setShowLangMenu(!showLangMenu)}
+              className="px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded-lg text-white font-bold text-xs flex items-center gap-2 transition-all border border-white/20 shadow-sm" 
+              title="Select Indian Language (१२ भारतीय भाषा)"
+            >
+              <Languages className="w-4 h-4 text-amber-300" />
+              <span>{currentLanguageMeta.nativeName}</span>
+              <ChevronDown className="w-3.5 h-3.5 text-emerald-200" />
+            </button>
+
+            {showLangMenu && (
+              <div className="absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-gray-200 text-gray-800 py-2 z-50 text-xs max-h-96 overflow-y-auto">
+                <div className="px-3 py-1.5 border-b border-gray-100 bg-gray-50 flex items-center justify-between">
+                  <span className="font-bold text-gray-700 text-[11px] uppercase tracking-wider flex items-center gap-1">
+                    <Globe className="w-3.5 h-3.5 text-[#0F623D]" />
+                    {t('selectLanguage', 'भारतीय भाषा निवडा (Languages)')}
+                  </span>
+                  <span className="text-[10px] text-gray-400 font-semibold">12 Languages</span>
+                </div>
+
+                <div className="py-1">
+                  {supportedLanguages.map(lang => {
+                    const isSelected = lang.code === currentLanguage;
+                    return (
+                      <button
+                        key={lang.code}
+                        onClick={() => {
+                          setLanguage(lang.code);
+                          setShowLangMenu(false);
+                        }}
+                        className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-emerald-50 transition-colors ${
+                          isSelected ? 'bg-emerald-50 font-bold text-emerald-900 border-l-4 border-[#0F623D]' : 'text-gray-700'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="text-base leading-none">{lang.flag}</span>
+                          <div>
+                            <p className="font-bold text-xs">{lang.nativeName}</p>
+                            <p className="text-[10px] text-gray-400">{lang.name} • {lang.state}</p>
+                          </div>
+                        </div>
+                        {isSelected && <Check className="w-4 h-4 text-[#0F623D]" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
           <button className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-colors" title="Accessibility Options">
-            <Accessibility className="w-5 h-5" />
+            <Accessibility className="w-4 h-4" />
           </button>
-          <button className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-colors relative" title="Notifications">
-            <Bell className="w-5 h-5" />
-          </button>
+
+          {/* Notifications Bell */}
+          <div className="relative">
+            <button 
+              onClick={() => setShowNotifications(!showNotifications)}
+              className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-colors relative" 
+              title="Notifications"
+            >
+              <Bell className="w-4 h-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[9px] font-bold px-1 rounded-full border-2 border-[#0F623D] animate-pulse">
+                  {unreadCount}
+                </span>
+              )}
+            </button>
+
+            <NotificationsDropdown
+              isOpen={showNotifications}
+              onClose={() => setShowNotifications(false)}
+              onNavigate={(route) => {
+                if (onNavigate) onNavigate(route);
+              }}
+              unreadCount={unreadCount}
+              setUnreadCount={setUnreadCount}
+            />
+          </div>
         </div>
 
         {/* Center Content */}
@@ -83,39 +164,37 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
             <FciLogo size="xl" variant="white" />
             <div className="h-14 w-[1px] bg-white/30 hidden sm:block"></div>
             <div>
-              <p className="text-xs uppercase tracking-widest text-emerald-200 font-semibold">Government of India</p>
-              <h2 className="text-lg font-bold tracking-wide">भारतीय खाद्य निगम</h2>
-              <p className="text-xs text-emerald-100">Food Corporation of India</p>
+              <p className="text-xs uppercase tracking-widest text-emerald-200 font-semibold">{t('govtOfIndia', 'Government of India')}</p>
+              <h2 className="text-lg font-bold tracking-wide">{t('fciHindi', 'भारतीय खाद्य निगम')}</h2>
+              <p className="text-xs text-emerald-100">{t('foodCorpOfIndia', 'Food Corporation of India')}</p>
             </div>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight leading-tight">
-            सबको <span className="text-[#E75B26]">अन्न</span> सबको <span className="text-[#E75B26]">जीवन</span>
+            {t('sabkoAnn', 'सबको अन्न सबको जीवन')}
           </h1>
 
           <div className="mb-4">
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-              Welcome To शेतकरी राजा
+              {t('welcomeTitle', 'Welcome To शेतकरी राजा')}
             </h3>
             <div className="w-16 h-1 bg-[#E75B26] rounded-full mb-4"></div>
           </div>
 
           <p className="text-emerald-50 text-sm leading-relaxed mb-6 font-light">
-            शेतकरी राजा is a digital portal designed to bring transparency, 
-            efficiency, and empowerment to farmers and mandis under the Food Corporation of India (FCI) framework. It provides a real-time view of food stocks, 
-            procurement, and supply chain operations, ensuring that every grain reaches its destination with trust and accuracy.
+            {t('loginHeroDesc', 'शेतकरी राजा is a digital portal designed to bring transparency, efficiency, and empowerment to farmers and mandis under the Food Corporation of India (FCI) framework. It provides a real-time view of food stocks, procurement, and supply chain operations, ensuring that every grain reaches its destination with trust and accuracy.')}
           </p>
 
           <div className="flex flex-wrap gap-2 text-xs">
-            <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">✓ Real-time Mandi Flow</span>
-            <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">✓ Direct Farmer Token & Payment</span>
-            <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">✓ Automated Depot Weighbridge & Stacking</span>
+            <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">{t('realtimeMandiFlow', '✓ Real-time Mandi Flow')}</span>
+            <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">{t('directFarmerPayment', '✓ Direct Farmer Token & Payment')}</span>
+            <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">{t('automatedDepot', '✓ Automated Depot Weighbridge & Stacking')}</span>
           </div>
         </div>
 
         {/* Footer info */}
         <div className="text-xs text-emerald-200/80 z-10 flex items-center justify-between">
-          <p>© Food Corporation of India. All rights reserved.</p>
+          <p>{t('fciCopyright', '© Food Corporation of India. All rights reserved.')}</p>
           <p className="font-mono">Portal: uat.shetkariraja.gov.in</p>
         </div>
 
@@ -130,15 +209,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
           {/* Top Logo */}
           <div className="flex flex-col items-center mb-6">
             <FciLogo size="lg" variant="color" className="mb-3" />
-            <h2 className="text-2xl font-bold text-gray-800">Login</h2>
-            <p className="text-xs text-gray-500 mt-0.5">Enter your credentials to access your शेतकरी राजा terminal</p>
+            <h2 className="text-2xl font-bold text-gray-800">{t('Login', 'Login')}</h2>
+            <p className="text-xs text-gray-500 mt-0.5 text-center">{t('loginSubtitle', 'Enter your credentials to access your शेतकरी राजा terminal')}</p>
           </div>
 
           {/* Quick Role Fill Buttons (Great for testing the exact video users!) */}
           <div className="mb-6 p-3 bg-gray-50 rounded-lg border border-gray-200">
             <p className="text-[11px] font-bold text-gray-600 uppercase tracking-wide mb-2 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#0F623D]" />
-              Quick Select Video Login Profile:
+              {t('quickSelectProfile', 'Quick Select Video Login Profile:')}
             </p>
             <div className="grid grid-cols-3 gap-1.5 text-xs">
               <button
@@ -150,7 +229,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                     : 'bg-white text-gray-700 border hover:bg-gray-100'
                 }`}
               >
-                <div className="font-semibold text-[11px]">Mandi TA</div>
+                <div className="font-semibold text-[11px]">{t('Mandi TA', 'Mandi TA')}</div>
                 <div className="text-[9px] opacity-80">user40_TA</div>
               </button>
 
@@ -163,7 +242,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                     : 'bg-white text-gray-700 border hover:bg-gray-100'
                 }`}
               >
-                <div className="font-semibold text-[11px]">Depot Mgr</div>
+                <div className="font-semibold text-[11px]">{t('Depot Mgr', 'Depot Mgr')}</div>
                 <div className="text-[9px] opacity-80">user37_Mgr</div>
               </button>
 
@@ -176,7 +255,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                     : 'bg-white text-gray-700 border hover:bg-gray-100'
                 }`}
               >
-                <div className="font-semibold text-[11px]">Weighbridge</div>
+                <div className="font-semibold text-[11px]">{t('Weighbridge', 'Weighbridge')}</div>
                 <div className="text-[9px] opacity-80">user32_WI</div>
               </button>
             </div>
@@ -193,7 +272,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                   : 'text-gray-400 hover:text-gray-600'
               }`}
             >
-              Via OTP
+              {t('Via OTP', 'Via OTP')}
             </button>
             <button
               type="button"
@@ -204,7 +283,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                   : 'text-gray-400 hover:text-gray-600'
               }`}
             >
-              Via Password
+              {t('Via Password', 'Via Password')}
             </button>
           </div>
 
@@ -218,7 +297,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Username <span className="text-red-500">*</span>
+                {t('Username', 'Username')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -231,7 +310,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Password <span className="text-red-500">*</span>
+                {t('Password', 'Password')} <span className="text-red-500">*</span>
               </label>
               <div className="relative">
                 <input
@@ -254,7 +333,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
             {/* Captcha row (matching video: input box + captcha image box + refresh) */}
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Captcha <span className="text-red-500">*</span>
+                {t('Captcha', 'Captcha')} <span className="text-red-500">*</span>
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -262,7 +341,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                   value={enteredCaptcha}
                   onChange={e => setEnteredCaptcha(e.target.value)}
                   className="fci-input font-mono font-bold tracking-widest uppercase flex-1"
-                  placeholder="Enter captcha"
+                  placeholder={t('Enter captcha', 'Enter captcha')}
                   required
                 />
                 <div 
@@ -275,7 +354,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                   type="button"
                   onClick={generateCaptcha}
                   className="p-2 border border-gray-300 hover:bg-gray-100 rounded text-gray-600 transition-colors"
-                  title="Generate new Captcha"
+                  title={t('generateNewCaptcha', 'Generate new Captcha')}
                 >
                   <RotateCw className="w-4 h-4" />
                 </button>
@@ -284,22 +363,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
 
             <div className="flex items-center justify-between text-xs pt-1">
               <a href="#forgot" onClick={(e) => { e.preventDefault(); alert('Please contact FCI Regional System Administrator.'); }} className="text-[#E75B26] hover:underline font-medium">
-                Forgot Password
+                {t('Forgot Password', 'Forgot Password')}
               </a>
-              <span className="text-gray-400">Secure 256-bit SSL</span>
+              <span className="text-gray-400">{t('Secure 256-bit SSL', 'Secure 256-bit SSL')}</span>
             </div>
 
             <button
               type="submit"
               className="w-full py-2.5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-bold rounded text-sm transition-all shadow-md active:scale-[0.99] flex items-center justify-center gap-2"
             >
-              <span>LOGIN</span>
+              <span>{t('LOGIN', 'LOGIN')}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 
           <div className="mt-8 text-center text-xs text-gray-400">
-            App Version: 1.0
+            {t('App Version: 1.0', 'App Version: 1.0')}
           </div>
         </div>
       </div>

@@ -11,6 +11,7 @@ import {
   Radio
 } from 'lucide-react';
 import { useProcurement } from '../../context/ProcurementContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { SuccessModal } from '../../components/common/SuccessModal';
 
 interface LangOption {
@@ -79,6 +80,7 @@ const LANGUAGES: LangOption[] = [
 
 export const VoiceBookingPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { bookToken } = useProcurement();
+  const { t } = useLanguage();
   const [selectedLang, setSelectedLang] = useState<LangOption>(LANGUAGES[0]);
   const [isListening, setIsListening] = useState(false);
   const [spokenText, setSpokenText] = useState(LANGUAGES[0].samplePhrase);
@@ -100,7 +102,7 @@ export const VoiceBookingPage: React.FC<{ onNavigate: (route: string) => void }>
     setExtractedEntities({
       farmerName: lang.farmerName,
       mandi: lang.mandi,
-      commodity: 'Wheat',
+      commodity: 'Wheat (गेहूं)',
       bags: lang.bags,
       quantityQtls: (lang.bags * 0.5).toFixed(1),
       date: '03-11-2025',
@@ -165,10 +167,10 @@ export const VoiceBookingPage: React.FC<{ onNavigate: (route: string) => void }>
             </span>
           </div>
           <h1 className="text-xl font-bold text-gray-800 tracking-tight flex items-center gap-2">
-            Multilingual AI Voice Assistant & IVR Booking
+            {t('voiceBookingTitle', 'Multilingual AI Voice Assistant & IVR Booking')}
           </h1>
           <p className="text-xs text-gray-500">
-            Natural language speech recognition in Indian regional languages enabling farmers with low literacy to book tokens via voice
+            {t('voiceBookingSubtitle', 'Natural language speech recognition in Indian regional languages enabling farmers with low literacy to book tokens via voice')}
           </p>
         </div>
 
@@ -182,7 +184,7 @@ export const VoiceBookingPage: React.FC<{ onNavigate: (route: string) => void }>
       {/* Language Selector Bar */}
       <div className="bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex items-center justify-between gap-3 overflow-x-auto">
         <span className="text-xs font-bold text-gray-700 flex items-center gap-1.5 flex-shrink-0">
-          <Languages className="w-4 h-4 text-[#0F623D]" /> Select Language:
+          <Languages className="w-4 h-4 text-[#0F623D]" /> {t('selectLanguage', 'Select Language:')}
         </span>
         <div className="flex items-center gap-2">
           {LANGUAGES.map(l => (
@@ -233,18 +235,18 @@ export const VoiceBookingPage: React.FC<{ onNavigate: (route: string) => void }>
 
           <p className="mt-4 font-bold text-gray-800 text-sm">
             {isListening
-              ? 'Listening to speech in ' + selectedLang.nativeName + '...'
-              : 'Tap Microphone to Speak / Test Voice Input'}
+              ? `${t('listening', 'Listening')}... (${selectedLang.nativeName})`
+              : t('tapMicToSpeak', 'Tap Microphone to Speak / Test Voice Input')}
           </p>
           <p className="text-xs text-gray-400 mt-0.5">
-            Press to start recording or speak naturally in your dialect
+            {t('pressToRecord', 'Press to start recording or speak naturally in your dialect')}
           </p>
         </div>
 
         {/* Live Speech Recognition Transcript Box */}
         <div className="mt-8 text-left bg-gray-50 p-4 rounded-lg border border-gray-200 text-xs space-y-2">
           <div className="flex items-center justify-between text-gray-500">
-            <span className="font-semibold uppercase tracking-wider text-[10px]">Speech-to-Text Transcript</span>
+            <span className="font-semibold uppercase tracking-wider text-[10px]">{t('transcriptHeader', 'Speech-to-Text Transcript')}</span>
             <span className="text-emerald-700 font-bold flex items-center gap-1">
               <Radio className="w-3 h-3 animate-pulse" /> Whisper-AI Model (99.1% WER)
             </span>
@@ -258,29 +260,29 @@ export const VoiceBookingPage: React.FC<{ onNavigate: (route: string) => void }>
         <div className="mt-6 text-left border-t pt-6">
           <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-            AI Entity Extraction (NER) from Voice Input:
+            {t('aiEntityExtraction', 'AI Entity Extraction (NER) from Voice Input:')}
           </h4>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="bg-emerald-50 p-3 rounded border border-emerald-200">
-              <span className="text-[10px] text-emerald-800 uppercase font-semibold">Farmer Name</span>
+              <span className="text-[10px] text-emerald-800 uppercase font-semibold">{t('farmerName', 'Farmer Name')}</span>
               <p className="font-bold text-gray-900 mt-0.5">{extractedEntities.farmerName}</p>
             </div>
 
             <div className="bg-emerald-50 p-3 rounded border border-emerald-200">
-              <span className="text-[10px] text-emerald-800 uppercase font-semibold">Mandi Center</span>
+              <span className="text-[10px] text-emerald-800 uppercase font-semibold">{t('mandiCenter', 'Mandi Center')}</span>
               <p className="font-bold text-gray-900 mt-0.5">{extractedEntities.mandi}</p>
             </div>
 
             <div className="bg-emerald-50 p-3 rounded border border-emerald-200">
-              <span className="text-[10px] text-emerald-800 uppercase font-semibold">Commodity & Quantity</span>
+              <span className="text-[10px] text-emerald-800 uppercase font-semibold">{t('commodityQuantity', 'Commodity & Quantity')}</span>
               <p className="font-bold text-gray-900 mt-0.5">
-                {extractedEntities.commodity} ({extractedEntities.bags} Bags / {extractedEntities.quantityQtls} Qtl)
+                {extractedEntities.commodity} ({extractedEntities.bags} {t('bags', 'Bags')} / {extractedEntities.quantityQtls} {t('qtls', 'Qtls')})
               </p>
             </div>
 
             <div className="bg-emerald-50 p-3 rounded border border-emerald-200">
-              <span className="text-[10px] text-emerald-800 uppercase font-semibold">Scheduled Slot</span>
+              <span className="text-[10px] text-emerald-800 uppercase font-semibold">{t('scheduledSlot', 'Scheduled Slot')}</span>
               <p className="font-bold text-gray-900 mt-0.5">
                 {extractedEntities.date} at {extractedEntities.time}
               </p>
@@ -293,7 +295,7 @@ export const VoiceBookingPage: React.FC<{ onNavigate: (route: string) => void }>
               className="fci-btn-primary flex items-center gap-2 py-3 px-8 text-sm"
             >
               <CheckCircle className="w-4 h-4" />
-              <span>Confirm & Book Token by Voice</span>
+              <span>{t('confirmBookVoice', 'Confirm & Book Token by Voice')}</span>
             </button>
           </div>
         </div>

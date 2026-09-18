@@ -1,6 +1,8 @@
 # 🌾 शेतकरी राजा (Shetkari Raja)
 ### National Mandi Procurement & Depot Dispatch Management System
 
+![Shetkari Raja Mandi Procurement Portal](screenshots/github_screenshot.png)
+
 A production-grade E-Procurement platform modeled after the **Food Corporation of India (FCI)** workflow, facilitating transparent, end-to-end grain procurement from APMC Mandis to Storage Depots with automated CCEA Minimum Support Price (MSP) disbursements and DBT vouchers.
 
 ---

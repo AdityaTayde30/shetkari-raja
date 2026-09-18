@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useProcurement } from '../context/ProcurementContext';
+import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/common/SuccessModal';
 import { GatePassModal } from '../components/slips/GatePassModal';
 import { DepotReceipt } from '../types';
@@ -10,6 +11,7 @@ import { Printer, CheckCircle, PackageCheck, Layers, Scale, LogOut, FileSpreadsh
    ========================================================= */
 export const DepotCreateTokenPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { dispatches, createDepotToken } = useProcurement();
+  const { t } = useLanguage();
   const [hasRefNo, setHasRefNo] = useState<'yes' | 'no'>('yes');
   const [selectedRefNo, setSelectedRefNo] = useState<string>(dispatches[0]?.refNo || '2');
   const [showSuccess, setShowSuccess] = useState(false);
@@ -25,8 +27,8 @@ export const DepotCreateTokenPage: React.FC<{ onNavigate: (route: string) => voi
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Token Creation - MANDI / AGENCY</h1>
-        <p className="text-xs text-gray-500">Depot Inward Gate Entry & Mandi Reference Number Verification</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('tokenCreationTitle', 'Token Creation - MANDI / AGENCY')}</h1>
+        <p className="text-xs text-gray-500">{t('tokenCreationSubtitle', 'Depot Inward Gate Entry & Mandi Reference Number Verification')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
@@ -34,7 +36,7 @@ export const DepotCreateTokenPage: React.FC<{ onNavigate: (route: string) => voi
           <div className="flex items-center gap-8 border-b pb-4">
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-1">
-                Is reference number issued?
+                {t('isRefIssued', 'Is reference number issued?')}
               </label>
               <div className="flex items-center gap-4 text-xs">
                 <label className="flex items-center gap-1.5 cursor-pointer">
@@ -46,7 +48,7 @@ export const DepotCreateTokenPage: React.FC<{ onNavigate: (route: string) => voi
                     onChange={() => setHasRefNo('yes')}
                     className="text-[#0F623D] focus:ring-[#0F623D]"
                   />
-                  <span>Yes</span>
+                  <span>{t('Yes', 'Yes')}</span>
                 </label>
                 <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
@@ -57,14 +59,14 @@ export const DepotCreateTokenPage: React.FC<{ onNavigate: (route: string) => voi
                     onChange={() => setHasRefNo('no')}
                     className="text-[#0F623D] focus:ring-[#0F623D]"
                   />
-                  <span>No</span>
+                  <span>{t('No', 'No')}</span>
                 </label>
               </div>
             </div>
 
             <div className="w-48">
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Reference Number <span className="text-red-500">*</span>
+                {t('Reference Number', 'Reference Number')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={selectedRefNo}
@@ -83,26 +85,26 @@ export const DepotCreateTokenPage: React.FC<{ onNavigate: (route: string) => voi
 
           {/* Consignor Details */}
           <div>
-            <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-3">Consignor Details</h3>
+            <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-3">{t('Consignor Details', 'Consignor Details')}</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Mandi Name</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('Mandi Name', 'Mandi Name')}</label>
                 <input type="text" value={activeChit?.mandiName || 'KarnalMandi01'} readOnly className="fci-input-disabled" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Address</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('Address', 'Address')}</label>
                 <input type="text" value="a1" readOnly className="fci-input-disabled" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Transporter Name</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('Transporter Name', 'Transporter Name')}</label>
                 <input type="text" value={activeChit?.transportContractor || 'RAM'} readOnly className="fci-input-disabled" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Truck Number</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('Truck Number', 'Truck Number')}</label>
                 <input type="text" value={activeChit?.truckNumber || 'KA0534235'} readOnly className="fci-input-disabled font-bold font-mono" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">TA Name</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('taName', 'TA Name')}</label>
                 <input type="text" value={activeChit?.taName || 'user40_TA_Karnal'} readOnly className="fci-input-disabled" />
               </div>
             </div>
@@ -110,38 +112,38 @@ export const DepotCreateTokenPage: React.FC<{ onNavigate: (route: string) => voi
 
           {/* Commodity Details */}
           <div>
-            <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-3">Commodity Details</h3>
+            <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-3">{t('commodityDetails', 'Commodity Details')}</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Crop Year</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('Crop Year', 'Crop Year')}</label>
                 <input type="text" value={activeChit?.cropYear || '2021-22'} readOnly className="fci-input-disabled" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Season Type</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('seasonType', 'Season Type')}</label>
                 <input type="text" value="Rabi Marketing Season" readOnly className="fci-input-disabled" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Commodity</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('Commodity', 'Commodity')}</label>
                 <input type="text" value={activeChit?.commodity || 'Wheat'} readOnly className="fci-input-disabled" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Variety</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('variety', 'Variety')}</label>
                 <input type="text" value={activeChit?.variety || 'Not Applicable'} readOnly className="fci-input-disabled" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">Specification</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('specification', 'Specification')}</label>
                 <input type="text" value={activeChit?.specification || 'FQA'} readOnly className="fci-input-disabled" />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-500 mb-0.5">No. of Bags</label>
+                <label className="block text-[11px] text-gray-500 mb-0.5">{t('noOfBags', 'No. of Bags')}</label>
                 <input type="text" value={String(activeChit?.noOfBags || 10)} readOnly className="fci-input-disabled font-bold" />
               </div>
             </div>
           </div>
 
           <div className="pt-4 flex justify-center gap-4">
-            <button type="button" onClick={() => onNavigate('/home')} className="fci-btn-cancel">CANCEL</button>
-            <button type="submit" className="fci-btn-primary">SUBMIT</button>
+            <button type="button" onClick={() => onNavigate('/home')} className="fci-btn-cancel">{t('cancel', 'CANCEL')}</button>
+            <button type="submit" className="fci-btn-primary">{t('submit', 'SUBMIT')}</button>
           </div>
         </form>
       </div>
@@ -164,6 +166,7 @@ export const DepotCreateTokenPage: React.FC<{ onNavigate: (route: string) => voi
    ========================================================= */
 export const DepotInWeightPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { depotReceipts, submitInWeight } = useProcurement();
+  const { t } = useLanguage();
   const receipt = depotReceipts[0];
   const [grossWeight, setGrossWeight] = useState('1000.00000');
   const [showSuccess, setShowSuccess] = useState(false);
@@ -177,8 +180,8 @@ export const DepotInWeightPage: React.FC<{ onNavigate: (route: string) => void }
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">In Weight - MANDI / AGENCY</h1>
-        <p className="text-xs text-gray-500">Weighbridge Electronic Scale Inward Gross Weight Logging</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('inWeightTitle', 'In Weight - MANDI / AGENCY')}</h1>
+        <p className="text-xs text-gray-500">{t('inWeightSubtitle', 'Weighbridge Electronic Scale Inward Gross Weight Logging')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
@@ -187,17 +190,17 @@ export const DepotInWeightPage: React.FC<{ onNavigate: (route: string) => void }
             <div className="flex items-center gap-6 text-xs">
               <label className="flex items-center gap-2 cursor-pointer text-gray-500">
                 <input type="radio" name="tokenInputType" disabled />
-                <span>Scan Token</span>
+                <span>{t('scanToken', 'Scan Token')}</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer font-bold text-emerald-900">
                 <input type="radio" name="tokenInputType" defaultChecked className="text-[#0F623D] focus:ring-[#0F623D]" />
-                <span>Enter / Select Token</span>
+                <span>{t('enterToken', 'Enter / Select Token')}</span>
               </label>
             </div>
 
             <div className="w-72">
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Token Number <span className="text-red-500">*</span>
+                {t('tokenNumber', 'Token Number')} <span className="text-red-500">*</span>
               </label>
               <select className="fci-select font-bold text-emerald-900">
                 <option>{receipt?.tokenNo || '95 (KA0534235)'}</option>
@@ -207,18 +210,18 @@ export const DepotInWeightPage: React.FC<{ onNavigate: (route: string) => void }
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Truck Number</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">{t('Truck Number', 'Truck Number')}</label>
               <input type="text" value={receipt?.truckNumber || 'KA0534235'} readOnly className="fci-input-disabled font-mono font-bold" />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Commodity / Bags</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1">{t('commodityBags', 'Commodity / Bags')}</label>
               <input type="text" value={`${receipt?.commodity || 'Wheat'} (${receipt?.noOfBags || 10} Bags)`} readOnly className="fci-input-disabled" />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Gross Weight (in Qtls) <span className="text-red-500">*</span>
+                {t('grossWeightInQtls', 'Gross Weight (in Qtls)')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -232,8 +235,8 @@ export const DepotInWeightPage: React.FC<{ onNavigate: (route: string) => void }
           </div>
 
           <div className="pt-4 flex justify-center gap-4">
-            <button type="button" onClick={() => onNavigate('/mandiProcurement/createToken')} className="fci-btn-cancel">CANCEL</button>
-            <button type="submit" className="fci-btn-primary">SUBMIT</button>
+            <button type="button" onClick={() => onNavigate('/mandiProcurement/createToken')} className="fci-btn-cancel">{t('cancel', 'CANCEL')}</button>
+            <button type="submit" className="fci-btn-primary">{t('submit', 'SUBMIT')}</button>
           </div>
         </form>
       </div>
@@ -262,6 +265,7 @@ export const DepotInWeightPage: React.FC<{ onNavigate: (route: string) => void }
    ========================================================= */
 export const DepotRecordQualityPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { depotReceipts, submitDepotQuality } = useProcurement();
+  const { t } = useLanguage();
   const receipt = depotReceipts[0];
   const [consent, setConsent] = useState(true);
   const [remarks, setRemarks] = useState('Accepted');
@@ -276,8 +280,8 @@ export const DepotRecordQualityPage: React.FC<{ onNavigate: (route: string) => v
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Record Quality - MANDI / AGENCY</h1>
-        <p className="text-xs text-gray-500">Depot Lab Technical Assistant Grain Assessment Confirmation</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('recordQualityTitle', 'Record Quality - MANDI / AGENCY')}</h1>
+        <p className="text-xs text-gray-500">{t('recordQualitySubtitle', 'Depot Lab Technical Assistant Grain Assessment Confirmation')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
@@ -286,24 +290,24 @@ export const DepotRecordQualityPage: React.FC<{ onNavigate: (route: string) => v
             <table className="w-full text-xs">
               <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
                 <tr>
-                  <th className="p-2.5 text-left">QUALITY PARAMETER</th>
-                  <th className="p-2.5 text-center w-36">MAX VALUE(%)</th>
-                  <th className="p-2.5 text-center w-48">ANALYSIS RESULT(%)</th>
+                  <th className="p-2.5 text-left">{t('qualityParam', 'QUALITY PARAMETER')}</th>
+                  <th className="p-2.5 text-center w-36">{t('maxVal', 'MAX VALUE(%)')}</th>
+                  <th className="p-2.5 text-center w-48">{t('analysisResult', 'ANALYSIS RESULT(%)')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
                 <tr className="hover:bg-gray-50">
-                  <td className="p-2.5 font-medium">Other Food grains</td>
+                  <td className="p-2.5 font-medium">{t('otherFoodGrains', 'Other Food grains')}</td>
                   <td className="p-2.5 text-center font-bold">2</td>
                   <td className="p-2 text-center"><input type="number" defaultValue="1" className="w-32 px-2 py-1 text-center border rounded" /></td>
                 </tr>
                 <tr className="hover:bg-gray-50 bg-[#E8F5E9]/50">
-                  <td className="p-2.5 font-medium">Damaged grains</td>
+                  <td className="p-2.5 font-medium">{t('damagedGrains', 'Damaged grains')}</td>
                   <td className="p-2.5 text-center font-bold">2</td>
                   <td className="p-2 text-center"><input type="number" defaultValue="1" className="w-32 px-2 py-1 text-center border rounded" /></td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="p-2.5 font-medium">Slightly damaged grains</td>
+                  <td className="p-2.5 font-medium">{t('slightlyDamagedGrains', 'Slightly damaged grains')}</td>
                   <td className="p-2.5 text-center font-bold">4</td>
                   <td className="p-2 text-center"><input type="number" defaultValue="1" className="w-32 px-2 py-1 text-center border rounded" /></td>
                 </tr>
@@ -313,33 +317,33 @@ export const DepotRecordQualityPage: React.FC<{ onNavigate: (route: string) => v
 
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Quality Status</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{t('qualityStatus', 'Quality Status')}</label>
               <div className="flex items-center gap-4 text-xs">
                 <label className="flex items-center gap-1.5 font-bold text-emerald-800">
                   <input type="radio" name="qstat" defaultChecked className="text-[#0F623D]" />
-                  <span>Accepted</span>
+                  <span>{t('Accepted', 'Accepted')}</span>
                 </label>
                 <label className="flex items-center gap-1.5 text-gray-500">
                   <input type="radio" name="qstat" className="text-[#0F623D]" />
-                  <span>Rejected</span>
+                  <span>{t('Rejected', 'Rejected')}</span>
                 </label>
               </div>
             </div>
 
             <label className="flex items-center gap-2 text-xs text-gray-800 font-medium">
               <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} className="w-4 h-4 text-[#0F623D] rounded" required />
-              <span>Moisture has been recorded with the consent of the Shed In-charge. <span className="text-red-500">*</span></span>
+              <span>{t('moistureConsent', 'Moisture has been recorded with the consent of the Shed In-charge.')} <span className="text-red-500">*</span></span>
             </label>
 
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">Remarks</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">{t('remarks', 'Remarks')}</label>
               <textarea rows={2} value={remarks} onChange={e => setRemarks(e.target.value)} className="fci-input" />
             </div>
           </div>
 
           <div className="pt-4 flex justify-center gap-4">
-            <button type="button" onClick={() => onNavigate('/mandiProcurement/inWeight')} className="fci-btn-cancel">CANCEL</button>
-            <button type="submit" className="fci-btn-primary">SUBMIT</button>
+            <button type="button" onClick={() => onNavigate('/mandiProcurement/inWeight')} className="fci-btn-cancel">{t('cancel', 'CANCEL')}</button>
+            <button type="submit" className="fci-btn-primary">{t('submit', 'SUBMIT')}</button>
           </div>
         </form>
       </div>
@@ -362,6 +366,7 @@ export const DepotRecordQualityPage: React.FC<{ onNavigate: (route: string) => v
    ========================================================= */
 export const DepotStackingPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { depotReceipts, submitStacking } = useProcurement();
+  const { t } = useLanguage();
   const receipt = depotReceipts[0];
   const [shed, setShed] = useState('3');
   const [stack1, setStack1] = useState('3B01A');
@@ -377,8 +382,8 @@ export const DepotStackingPage: React.FC<{ onNavigate: (route: string) => void }
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Stacking - MANDI / AGENCY</h1>
-        <p className="text-xs text-gray-500">Assign Commodity Bags into Dedicated Warehouse Sheds & Stack Identifiers</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('stackingTitle', 'Stacking - MANDI / AGENCY')}</h1>
+        <p className="text-xs text-gray-500">{t('stackingSubtitle', 'Assign Commodity Bags into Dedicated Warehouse Sheds & Stack Identifiers')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
@@ -387,17 +392,17 @@ export const DepotStackingPage: React.FC<{ onNavigate: (route: string) => void }
             <div className="flex items-center gap-6 text-xs">
               <label className="flex items-center gap-2 cursor-pointer text-gray-500">
                 <input type="radio" name="stackTokenInput" disabled />
-                <span>Scan Token</span>
+                <span>{t('scanToken', 'Scan Token')}</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer font-bold text-emerald-900">
                 <input type="radio" name="stackTokenInput" defaultChecked className="text-[#0F623D]" />
-                <span>Enter / Select Token</span>
+                <span>{t('enterToken', 'Enter / Select Token')}</span>
               </label>
             </div>
 
             <div className="w-72">
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Token Number <span className="text-red-500">*</span>
+                {t('tokenNumber', 'Token Number')} <span className="text-red-500">*</span>
               </label>
               <select className="fci-select font-bold text-emerald-900">
                 <option>{receipt?.tokenNo || '95 (KA0534235)'}</option>
@@ -408,7 +413,7 @@ export const DepotStackingPage: React.FC<{ onNavigate: (route: string) => void }
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Target Shed <span className="text-red-500">*</span>
+                {t('targetShed', 'Target Shed')} <span className="text-red-500">*</span>
               </label>
               <select value={shed} onChange={e => setShed(e.target.value)} className="fci-select font-bold">
                 <option value="1">Shed 1 (Capacity: 2000 MT)</option>
@@ -420,22 +425,22 @@ export const DepotStackingPage: React.FC<{ onNavigate: (route: string) => void }
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Stack Partition 1 (5 Bags / 0.25 MT) <span className="text-red-500">*</span>
+                {t('stackPartition1', 'Stack Partition 1 (5 Bags / 0.25 MT)')} <span className="text-red-500">*</span>
               </label>
               <input type="text" value={stack1} onChange={e => setStack1(e.target.value)} className="fci-input font-bold font-mono text-emerald-900" required />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Stack Partition 2 (5 Bags / 0.25 MT) <span className="text-red-500">*</span>
+                {t('stackPartition2', 'Stack Partition 2 (5 Bags / 0.25 MT)')} <span className="text-red-500">*</span>
               </label>
               <input type="text" value={stack2} onChange={e => setStack2(e.target.value)} className="fci-input font-bold font-mono text-emerald-900" required />
             </div>
           </div>
 
           <div className="pt-4 flex justify-center gap-4">
-            <button type="button" onClick={() => onNavigate('/mandiProcurement/recordQuality')} className="fci-btn-cancel">CANCEL</button>
-            <button type="submit" className="fci-btn-primary">SUBMIT</button>
+            <button type="button" onClick={() => onNavigate('/mandiProcurement/recordQuality')} className="fci-btn-cancel">{t('cancel', 'CANCEL')}</button>
+            <button type="submit" className="fci-btn-primary">{t('submit', 'SUBMIT')}</button>
           </div>
         </form>
       </div>
@@ -458,6 +463,7 @@ export const DepotStackingPage: React.FC<{ onNavigate: (route: string) => void }
    ========================================================= */
 export const DepotOutWeightPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { depotReceipts, submitOutWeight } = useProcurement();
+  const { t } = useLanguage();
   const receipt = depotReceipts[0];
   const [tareWeight, setTareWeight] = useState('900');
   const [showSuccess, setShowSuccess] = useState(false);
@@ -475,8 +481,8 @@ export const DepotOutWeightPage: React.FC<{ onNavigate: (route: string) => void 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Out Weight - MANDI / AGENCY</h1>
-        <p className="text-xs text-gray-500">Weighbridge Empty Truck Tare Weight Logging & Net Calculation</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('outWeightTitle', 'Out Weight - MANDI / AGENCY')}</h1>
+        <p className="text-xs text-gray-500">{t('outWeightSubtitle', 'Weighbridge Empty Truck Tare Weight Logging & Net Calculation')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
@@ -485,17 +491,17 @@ export const DepotOutWeightPage: React.FC<{ onNavigate: (route: string) => void 
             <div className="flex items-center gap-6 text-xs">
               <label className="flex items-center gap-2 cursor-pointer text-gray-500">
                 <input type="radio" name="outTokenInput" disabled />
-                <span>Scan Token</span>
+                <span>{t('scanToken', 'Scan Token')}</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer font-bold text-emerald-900">
                 <input type="radio" name="outTokenInput" defaultChecked className="text-[#0F623D]" />
-                <span>Enter / Select Token</span>
+                <span>{t('enterToken', 'Enter / Select Token')}</span>
               </label>
             </div>
 
             <div className="w-72">
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Token Number <span className="text-red-500">*</span>
+                {t('tokenNumber', 'Token Number')} <span className="text-red-500">*</span>
               </label>
               <select className="fci-select font-bold text-emerald-900">
                 <option>{receipt?.tokenNo || '95 (KA0534235)'}</option>
@@ -506,64 +512,64 @@ export const DepotOutWeightPage: React.FC<{ onNavigate: (route: string) => void 
           {/* Metadata Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <div>
-              <label className="block text-gray-500 mb-0.5">Transaction Type</label>
+              <label className="block text-gray-500 mb-0.5">{t('transactionType', 'Transaction Type')}</label>
               <input type="text" value="Mandi" readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-gray-500 mb-0.5">Shed</label>
+              <label className="block text-gray-500 mb-0.5">{t('shed', 'Shed')}</label>
               <input type="text" value={receipt?.shed || '3'} readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-gray-500 mb-0.5">Stack</label>
+              <label className="block text-gray-500 mb-0.5">{t('stack', 'Stack')}</label>
               <input type="text" value={receipt?.stacks?.join(', ') || '3B01A, 3B03B'} readOnly className="fci-input-disabled font-mono" />
             </div>
             <div>
-              <label className="block text-gray-500 mb-0.5">Crop Year</label>
+              <label className="block text-gray-500 mb-0.5">{t('Crop Year', 'Crop Year')}</label>
               <input type="text" value={receipt?.cropYear || '2021-22'} readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-gray-500 mb-0.5">Marketing Season</label>
+              <label className="block text-gray-500 mb-0.5">{t('Marketing Season', 'Marketing Season')}</label>
               <input type="text" value="Rabi Marketing Season" readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-gray-500 mb-0.5">Specification</label>
+              <label className="block text-gray-500 mb-0.5">{t('specification', 'Specification')}</label>
               <input type="text" value="FQA" readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-gray-500 mb-0.5">Commodity</label>
+              <label className="block text-gray-500 mb-0.5">{t('Commodity', 'Commodity')}</label>
               <input type="text" value={receipt?.commodity || 'Wheat'} readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-gray-500 mb-0.5">Bag Type</label>
+              <label className="block text-gray-500 mb-0.5">{t('bagType', 'Bag Type')}</label>
               <input type="text" value={receipt?.bagType || 'SBT'} readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-gray-500 mb-0.5">No. of Bags</label>
+              <label className="block text-gray-500 mb-0.5">{t('noOfBags', 'No. of Bags')}</label>
               <input type="text" value={String(receipt?.noOfBags || 10)} readOnly className="fci-input-disabled font-bold" />
             </div>
           </div>
 
           {/* Truck Weight Breakdown (matching frame_495s.jpg) */}
           <div className="pt-4 border-t">
-            <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-3">Truck Weight</h3>
+            <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-3">{t('truckWeight', 'Truck Weight')}</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1">Gross Weight (in Qtls)</label>
+                <label className="block text-xs font-medium text-gray-500 mb-1">{t('grossWeightInQtls', 'Gross Weight (in Qtls)')}</label>
                 <input type="text" value={`${gross.toFixed(5)}`} readOnly className="fci-input-disabled font-mono font-bold" />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1">Empty Bags Weight (in Qtls)</label>
+                <label className="block text-xs font-medium text-gray-500 mb-1">{t('emptyBagsWeight', 'Empty Bags Weight (in Qtls)')}</label>
                 <input type="text" value={`${emptyBags.toFixed(5)}`} readOnly className="fci-input-disabled font-mono" />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1">Net Weight (in Qtls)</label>
+                <label className="block text-xs font-medium text-gray-500 mb-1">{t('netWeightInQtls', 'Net Weight (in Qtls)')}</label>
                 <input type="text" value={`${net.toFixed(5)}`} readOnly className="fci-input-disabled font-mono font-bold text-emerald-800" />
               </div>
             </div>
 
             <div className="max-w-xs">
               <label className="block text-xs font-bold text-gray-800 mb-1">
-                Tare Weight (in Qtls) <span className="text-red-500">*</span>
+                {t('tareWeightInQtls', 'Tare Weight (in Qtls)')} <span className="text-red-500">*</span>
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -582,8 +588,8 @@ export const DepotOutWeightPage: React.FC<{ onNavigate: (route: string) => void 
           </div>
 
           <div className="pt-4 flex justify-center gap-4">
-            <button type="button" onClick={() => onNavigate('/mandiProcurement/stacking')} className="fci-btn-cancel">CANCEL</button>
-            <button type="submit" className="fci-btn-primary">SUBMIT</button>
+            <button type="button" onClick={() => onNavigate('/mandiProcurement/stacking')} className="fci-btn-cancel">{t('cancel', 'CANCEL')}</button>
+            <button type="submit" className="fci-btn-primary">{t('submit', 'SUBMIT')}</button>
           </div>
         </form>
       </div>
@@ -606,6 +612,7 @@ export const DepotOutWeightPage: React.FC<{ onNavigate: (route: string) => void 
    ========================================================= */
 export const DepotExitGatepassPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { depotReceipts, submitGatePassExit } = useProcurement();
+  const { t } = useLanguage();
   const receipt = depotReceipts[0];
   const [showSuccess, setShowSuccess] = useState(false);
   const [showGatePassSlip, setShowGatePassSlip] = useState(false);
@@ -619,8 +626,8 @@ export const DepotExitGatepassPage: React.FC<{ onNavigate: (route: string) => vo
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Gate Pass Exit - MANDI / AGENCY</h1>
-        <p className="text-xs text-gray-500">Security Gate Authorization & Exit Clearance</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('gatePassExitTitle', 'Gate Pass Exit - MANDI / AGENCY')}</h1>
+        <p className="text-xs text-gray-500">{t('gatePassExitSubtitle', 'Security Gate Authorization & Exit Clearance')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
@@ -629,17 +636,17 @@ export const DepotExitGatepassPage: React.FC<{ onNavigate: (route: string) => vo
             <div className="flex items-center gap-6 text-xs">
               <label className="flex items-center gap-2 cursor-pointer text-gray-500">
                 <input type="radio" name="gateTokenInput" disabled />
-                <span>Scan Token</span>
+                <span>{t('scanToken', 'Scan Token')}</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer font-bold text-emerald-900">
                 <input type="radio" name="gateTokenInput" defaultChecked className="text-[#0F623D]" />
-                <span>Enter / Select Token</span>
+                <span>{t('enterToken', 'Enter / Select Token')}</span>
               </label>
             </div>
 
             <div className="w-72">
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Token Number <span className="text-red-500">*</span>
+                {t('tokenNumber', 'Token Number')} <span className="text-red-500">*</span>
               </label>
               <select className="fci-select font-bold text-emerald-900">
                 <option>{receipt?.tokenNo || '95 (KA0534235)'}</option>
@@ -649,50 +656,50 @@ export const DepotExitGatepassPage: React.FC<{ onNavigate: (route: string) => vo
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Transaction Type</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('transactionType', 'Transaction Type')}</label>
               <input type="text" value="Mandi" readOnly className="fci-input-disabled font-medium" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Shed</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('shed', 'Shed')}</label>
               <input type="text" value={receipt?.shed || '3'} readOnly className="fci-input-disabled font-bold" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Stack</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('stack', 'Stack')}</label>
               <input type="text" value={receipt?.stacks?.join(', ') || '3B01A, 3B03B'} readOnly className="fci-input-disabled font-mono font-bold" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Crop Year</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('Crop Year', 'Crop Year')}</label>
               <input type="text" value={receipt?.cropYear || '2021-22'} readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Marketing Season</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('Marketing Season', 'Marketing Season')}</label>
               <input type="text" value="Rabi Marketing Season" readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Specification</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('specification', 'Specification')}</label>
               <input type="text" value="FQA" readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Commodity</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('Commodity', 'Commodity')}</label>
               <input type="text" value={receipt?.commodity || 'Wheat'} readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Bag Type</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('bagType', 'Bag Type')}</label>
               <input type="text" value={receipt?.bagType || 'SBT'} readOnly className="fci-input-disabled" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">No. of Bags</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('noOfBags', 'No. of Bags')}</label>
               <input type="text" value={String(receipt?.noOfBags || 10)} readOnly className="fci-input-disabled font-bold" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Loaded commodity Weight</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('loadedCommodityWeight', 'Loaded commodity Weight')}</label>
               <input type="text" value="5.00000" readOnly className="fci-input-disabled font-mono font-bold text-emerald-800 text-base" />
             </div>
           </div>
 
           <div className="pt-4 flex justify-center gap-4">
-            <button type="button" onClick={() => onNavigate('/mandiProcurement/outWeight')} className="fci-btn-cancel">CANCEL</button>
-            <button type="submit" className="fci-btn-primary">SUBMIT</button>
+            <button type="button" onClick={() => onNavigate('/mandiProcurement/outWeight')} className="fci-btn-cancel">{t('cancel', 'CANCEL')}</button>
+            <button type="submit" className="fci-btn-primary">{t('submit', 'SUBMIT')}</button>
           </div>
         </form>
       </div>
@@ -731,6 +738,7 @@ export const DepotExitGatepassPage: React.FC<{ onNavigate: (route: string) => vo
    ========================================================= */
 export const DepotDsrReportPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
   const { getDsrRows } = useProcurement();
+  const { t } = useLanguage();
   const rows = getDsrRows();
 
   const totalBags = rows.reduce((acc, r) => acc + r.transBags, 0);
@@ -740,21 +748,21 @@ export const DepotDsrReportPage: React.FC<{ onNavigate: (route: string) => void 
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       <div className="flex justify-between items-center no-print">
         <div>
-          <h1 className="text-xl font-bold text-gray-800 tracking-tight">Depot Reports</h1>
-          <p className="text-xs text-gray-500">Official Daily Statement of Receipt (DSR) by Shed & Stack</p>
+          <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('depotReports', 'Depot Reports')}</h1>
+          <p className="text-xs text-gray-500">{t('depotReportsSubtitle', 'Official Daily Statement of Receipt (DSR) by Shed & Stack')}</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => window.print()}
             className="fci-btn-secondary"
           >
-            <Printer className="w-3.5 h-3.5" /> Print DSR
+            <Printer className="w-3.5 h-3.5" /> {t('printDsr', 'Print DSR')}
           </button>
           <button
             onClick={() => onNavigate('/home')}
             className="fci-btn-primary"
           >
-            Return to Dashboard
+            {t('returnToDashboard', 'Return to Dashboard')}
           </button>
         </div>
       </div>
@@ -763,10 +771,10 @@ export const DepotDsrReportPage: React.FC<{ onNavigate: (route: string) => void 
         {/* Report Header (matching frame_560s.jpg) */}
         <div className="text-center pb-4 mb-4 border-b">
           <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wide">
-            DAILY STATEMENT OF RECEIPT (DSR) FROM 02-11-2025 TO 02-11-2025
+            {t('dsrReportHeader', 'DAILY STATEMENT OF RECEIPT (DSR) FROM 02-11-2025 TO 02-11-2025')}
           </h2>
           <p className="text-xs font-semibold text-emerald-800 mt-1">
-            Commodity : Wheat
+            {t('Commodity', 'Commodity')} : Wheat
           </p>
         </div>
 
@@ -775,14 +783,14 @@ export const DepotDsrReportPage: React.FC<{ onNavigate: (route: string) => void 
           <table className="w-full text-xs">
             <thead className="bg-[#0F623D] text-white uppercase text-[11px]">
               <tr>
-                <th className="p-2.5 border border-[#0A4A2D] text-left">Shed/Stack</th>
-                <th className="p-2.5 border border-[#0A4A2D] text-left">Source of Receipt</th>
-                <th className="p-2.5 border border-[#0A4A2D] text-center">Variety</th>
-                <th className="p-2.5 border border-[#0A4A2D] text-center">Crop Year</th>
-                <th className="p-2.5 border border-[#0A4A2D] text-center">Bag Type</th>
-                <th className="p-2.5 border border-[#0A4A2D] text-center">Trans. Bags</th>
-                <th className="p-2.5 border border-[#0A4A2D] text-right">Trans. Nett. (MT)</th>
-                <th className="p-2.5 border border-[#0A4A2D] text-center">Truck Number</th>
+                <th className="p-2.5 border border-[#0A4A2D] text-left">{t('shedStack', 'Shed/Stack')}</th>
+                <th className="p-2.5 border border-[#0A4A2D] text-left">{t('sourceOfReceipt', 'Source of Receipt')}</th>
+                <th className="p-2.5 border border-[#0A4A2D] text-center">{t('variety', 'Variety')}</th>
+                <th className="p-2.5 border border-[#0A4A2D] text-center">{t('cropYear', 'Crop Year')}</th>
+                <th className="p-2.5 border border-[#0A4A2D] text-center">{t('bagType', 'Bag Type')}</th>
+                <th className="p-2.5 border border-[#0A4A2D] text-center">{t('transBags', 'Trans. Bags')}</th>
+                <th className="p-2.5 border border-[#0A4A2D] text-right">{t('transNett', 'Trans. Nett. (MT)')}</th>
+                <th className="p-2.5 border border-[#0A4A2D] text-center">{t('truckNumber', 'Truck Number')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 text-gray-800">
@@ -799,7 +807,7 @@ export const DepotDsrReportPage: React.FC<{ onNavigate: (route: string) => void 
                     <td className="p-2.5 border text-center font-mono font-bold text-gray-700">{row.truckNumber}</td>
                   </tr>
                   <tr className="bg-gray-50/80 font-semibold text-[11px]">
-                    <td colSpan={5} className="p-1.5 border text-right text-gray-600">Total:</td>
+                    <td colSpan={5} className="p-1.5 border text-right text-gray-600">{t('total', 'Total:')}</td>
                     <td className="p-1.5 border text-center text-gray-800">{row.transBags}</td>
                     <td className="p-1.5 border text-right font-mono text-gray-800">{row.transNettMT.toFixed(5)}</td>
                     <td className="p-1.5 border"></td>
@@ -810,7 +818,7 @@ export const DepotDsrReportPage: React.FC<{ onNavigate: (route: string) => void 
               {/* Grand Total Row (matching frame_560s.jpg) */}
               <tr className="bg-[#CFE6D8] font-extrabold text-gray-900 text-xs">
                 <td colSpan={5} className="p-2.5 border border-gray-300 text-right uppercase">
-                  Grand Total:
+                  {t('grandTotal', 'Grand Total:')}
                 </td>
                 <td className="p-2.5 border border-gray-300 text-center text-emerald-900 text-sm">
                   {totalBags}
@@ -827,8 +835,8 @@ export const DepotDsrReportPage: React.FC<{ onNavigate: (route: string) => void 
         </div>
 
         <div className="mt-8 flex justify-between items-center text-xs text-gray-500 pt-4 border-t">
-          <span>Prepared by: Shed In-charge</span>
-          <span>Verified by: Manager (Depot), FCI FSD Karnal</span>
+          <span>{t('preparedBy', 'Prepared by: Shed In-charge')}</span>
+          <span>{t('verifiedBy', 'Verified by: Manager (Depot), FCI FSD Karnal')}</span>
         </div>
       </div>
     </div>

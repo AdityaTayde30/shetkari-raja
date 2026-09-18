@@ -11,8 +11,10 @@ import {
   Building,
   CheckCircle
 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const GovtAnalyticsPage: React.FC = () => {
+  const { t } = useLanguage();
   const [selectedDistrict, setSelectedDistrict] = useState('All Haryana');
 
   const districtData = [
@@ -31,14 +33,14 @@ export const GovtAnalyticsPage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 bg-emerald-100 text-[#0F623D] text-[10px] font-extrabold rounded-full flex items-center gap-1 uppercase tracking-wider">
-              <Sparkles className="w-3 h-3" /> Policy & Governance Analytics #10
+              <Sparkles className="w-3 h-3" /> Accessibility Features #2 & #3
             </span>
           </div>
           <h1 className="text-xl font-bold text-gray-800 tracking-tight flex items-center gap-2">
-            State & District Procurement Surveillance Analytics
+            {t('govtAnalyticsTitle', 'State & District Procurement Surveillance Analytics')}
           </h1>
           <p className="text-xs text-gray-500">
-            Executive Decision Support System (DSS) for Ministry of Food & Public Distribution policy makers
+            {t('govtAnalyticsSubtitle', 'Executive Decision Support System (DSS) for Ministry of Food & Public Distribution policy makers')}
           </p>
         </div>
 
@@ -47,7 +49,7 @@ export const GovtAnalyticsPage: React.FC = () => {
             onClick={() => window.print()}
             className="fci-btn-secondary"
           >
-            <Download className="w-3.5 h-3.5" /> Export PDF Dossier
+            <Download className="w-3.5 h-3.5" /> {t('exportPdfDossier', 'Export PDF Dossier')}
           </button>
         </div>
       </div>
@@ -55,34 +57,34 @@ export const GovtAnalyticsPage: React.FC = () => {
       {/* Top 4 KPI Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-          <span className="text-[10px] uppercase font-semibold text-gray-400">Total State Target (RMS 2025)</span>
+          <span className="text-[10px] uppercase font-semibold text-gray-400">{t('totalStateTarget', 'Total State Target (RMS 2025)')}</span>
           <p className="text-2xl font-black text-gray-900 mt-1">41.0 LMT</p>
           <p className="text-xs text-gray-500 mt-1">Lakh Metric Tonnes</p>
         </div>
 
         <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-          <span className="text-[10px] uppercase font-semibold text-gray-400">Total Procured To Date</span>
+          <span className="text-[10px] uppercase font-semibold text-gray-400">{t('totalProcuredToDate', 'Total Procured To Date')}</span>
           <p className="text-2xl font-black text-emerald-800 mt-1">34.66 LMT</p>
-          <p className="text-xs text-emerald-700 font-bold mt-1">84.5% Achieved</p>
+          <p className="text-xs text-emerald-700 font-bold mt-1">84.5% {t('achieved', 'Achieved')}</p>
         </div>
 
         <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-          <span className="text-[10px] uppercase font-semibold text-gray-400">DBT Funds Disbursed</span>
+          <span className="text-[10px] uppercase font-semibold text-gray-400">{t('dbtFundsDisbursed', 'DBT Funds Disbursed')}</span>
           <p className="text-2xl font-black text-indigo-700 mt-1">₹7,885 Cr</p>
-          <p className="text-xs text-indigo-600 font-semibold mt-1">100% Direct to Farmers</p>
+          <p className="text-xs text-indigo-600 font-semibold mt-1">100% {t('directToFarmers', 'Direct to Farmers')}</p>
         </div>
 
         <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-          <span className="text-[10px] uppercase font-semibold text-gray-400">Avg Payment Clearance Time</span>
+          <span className="text-[10px] uppercase font-semibold text-gray-400">{t('avgPaymentTime', 'Avg Payment Clearance Time')}</span>
           <p className="text-2xl font-black text-emerald-800 mt-1">18.4 Hrs</p>
-          <p className="text-xs text-emerald-700 font-bold mt-1">Under 48-hr Mandate</p>
+          <p className="text-xs text-emerald-700 font-bold mt-1">{t('under48hrMandate', 'Under 48-hr Mandate')}</p>
         </div>
       </div>
 
       {/* District Performance Table */}
       <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-6 space-y-4">
         <div className="flex justify-between items-center border-b pb-3">
-          <h3 className="font-bold text-gray-800 text-sm">District-Wise Procurement Tracking (Haryana Region)</h3>
+          <h3 className="font-bold text-gray-800 text-sm">{t('districtProcurementTracking', 'District-Wise Procurement Tracking (Haryana Region)')}</h3>
           <span className="text-xs text-gray-400">Updated Hourly via InnerTube API</span>
         </div>
 
@@ -90,11 +92,11 @@ export const GovtAnalyticsPage: React.FC = () => {
           <table className="w-full text-xs">
             <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
               <tr>
-                <th className="p-3 text-left">District</th>
-                <th className="p-3 text-center">Season Target (LMT)</th>
-                <th className="p-3 text-center">Actual Procured (LMT)</th>
-                <th className="p-3 text-left w-64">Completion Progress</th>
-                <th className="p-3 text-center">Status</th>
+                <th className="p-3 text-left">{t('district', 'District')}</th>
+                <th className="p-3 text-center">{t('seasonTarget', 'Season Target (LMT)')}</th>
+                <th className="p-3 text-center">{t('actualProcured', 'Actual Procured (LMT)')}</th>
+                <th className="p-3 text-left w-64">{t('completionProgress', 'Completion Progress')}</th>
+                <th className="p-3 text-center">{t('status', 'Status')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">

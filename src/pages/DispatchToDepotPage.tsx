@@ -68,7 +68,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Mandi Name
+                {t('mandiName', 'Mandi Name')}
               </label>
               <input
                 type="text"
@@ -80,7 +80,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Mandi District
+                {t('mandiDistrict', 'Mandi District')}
               </label>
               <input
                 type="text"
@@ -92,7 +92,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Crop Year <span className="text-red-500">*</span>
+                {t('cropYear', 'Crop Year')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={cropYear}
@@ -111,7 +111,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Season Type <span className="text-red-500">*</span>
+                {t('seasonType', 'Season Type')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={seasonType}
@@ -126,7 +126,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Agency Involved <span className="text-red-500">*</span>
+                {t('agencyInvolved', 'Agency Involved')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={agencyInvolved}
@@ -142,7 +142,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Commodity <span className="text-red-500">*</span>
+                {t('commodity', 'Commodity')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={commodity}
@@ -160,7 +160,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Variety <span className="text-red-500">*</span>
+                {t('variety', 'Variety')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={variety}
@@ -176,7 +176,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Specification <span className="text-red-500">*</span>
+                {t('specification', 'Specification')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={specification}
@@ -191,7 +191,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Bag Type <span className="text-red-500">*</span>
+                {t('bagType', 'Bag Type')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={bagType}
@@ -212,7 +212,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Bag Weight (grams)
+                {t('bagWeightGrams', 'Bag Weight (grams)')}
               </label>
               <input
                 type="number"
@@ -224,7 +224,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                No. of Bags <span className="text-red-500">*</span>
+                {t('noOfBags', 'No. of Bags')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -237,7 +237,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Declared Quantity (Qtls) <span className="text-red-500">*</span>
+                {t('declaredQuantityQtls', 'Declared Quantity (Qtls)')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -250,7 +250,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Truck Number <span className="text-red-500">*</span>
+                {t('truckNumber', 'Truck Number')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -267,7 +267,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Transport Contractor <span className="text-red-500">*</span>
+                {t('transportContractor', 'Transport Contractor')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={transportContractor}
@@ -283,7 +283,7 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Remarks
+                {t('remarks', 'Remarks')}
               </label>
               <input
                 type="text"
@@ -301,13 +301,13 @@ export const DispatchToDepotPage: React.FC<{ onNavigate: (route: string) => void
               onClick={() => onNavigate('/mandiProcurement/viewMandiBalance')}
               className="fci-btn-cancel"
             >
-              CANCEL
+              {t('cancel', 'CANCEL')}
             </button>
             <button
               type="submit"
               className="fci-btn-primary"
             >
-              SUBMIT
+              {t('submit', 'SUBMIT')}
             </button>
           </div>
         </form>

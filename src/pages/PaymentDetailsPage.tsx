@@ -52,8 +52,8 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">Update Payment Details For KarnalMandi01</h1>
-        <p className="text-xs text-gray-500">MSP Settlement, DBT Disbursement & Farmer Payment Voucher</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('updatePaymentDetailsFor', 'Update Payment Details For')} {activeMandi.name}</h1>
+        <p className="text-xs text-gray-500">{t('mspSettlementSubtitle', 'MSP Settlement, DBT Disbursement & Farmer Payment Voucher')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
@@ -61,7 +61,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
           {/* Row 1: Token select */}
           <div className="max-w-xs">
             <label className="block text-xs font-medium text-gray-700 mb-1">
-              Token Number <span className="text-red-500">*</span>
+              {t('tokenNumber', 'Token Number')} <span className="text-red-500">*</span>
             </label>
             <select
               value={selectedTokenNo}
@@ -81,7 +81,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Farmer Name - Registration Number
+                {t('farmerNameRegNo', 'Farmer Name - Registration Number')}
               </label>
               <input
                 type="text"
@@ -93,7 +93,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Commodity / Variety
+                {t('commodityVariety', 'Commodity / Variety')}
               </label>
               <input
                 type="text"
@@ -105,7 +105,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                MarketingSeason / Specification
+                {t('marketingSeasonSpec', 'Marketing Season / Specification')}
               </label>
               <input
                 type="text"
@@ -120,7 +120,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                No Of Bags / Quantity (Qtls)
+                {t('bagsQtls', 'No Of Bags / Quantity (Qtls)')}
               </label>
               <input
                 type="text"
@@ -132,7 +132,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                MSP (Per Quantal) <span className="text-red-500">*</span>
+                {t('mspPerQtl', 'MSP (Per Quintal)')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -145,7 +145,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Deductions
+                {t('deductions', 'Deductions')}
               </label>
               <input
                 type="number"
@@ -157,7 +157,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Net Amount
+                {t('netAmount', 'Net Amount')}
               </label>
               <input
                 type="text"
@@ -171,7 +171,7 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
           {/* Row 4: Status */}
           <div className="max-w-xs">
             <label className="block text-xs font-medium text-gray-700 mb-1">
-              Payment Status <span className="text-red-500">*</span>
+              {t('paymentStatus', 'Payment Status')} <span className="text-red-500">*</span>
             </label>
             <select
               value={paymentStatus}
@@ -179,9 +179,9 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
               className="fci-select font-semibold"
               required
             >
-              <option value="Pending">Pending</option>
-              <option value="Success">Success (Direct Bank DBT)</option>
-              <option value="Paid">Paid</option>
+              <option value="Pending">{t('pending', 'Pending')}</option>
+              <option value="Success">{t('successDbt', 'Success (Direct Bank DBT)')}</option>
+              <option value="Paid">{t('paid', 'Paid')}</option>
             </select>
           </div>
 
@@ -192,13 +192,13 @@ export const PaymentDetailsPage: React.FC<{ onNavigate: (route: string) => void 
               onClick={() => onNavigate('/mandiProcurement/updateWeighment')}
               className="fci-btn-cancel"
             >
-              CANCEL
+              {t('cancel', 'CANCEL')}
             </button>
             <button
               type="submit"
               className="fci-btn-primary"
             >
-              SUBMIT
+              {t('submit', 'SUBMIT')}
             </button>
           </div>
         </form>

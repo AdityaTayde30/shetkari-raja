@@ -34,6 +34,7 @@ import { AiQualityGradingPage } from './pages/innovation/AiQualityGradingPage';
 import { VoiceBookingPage } from './pages/innovation/VoiceBookingPage';
 import { WeatherLogisticsPage } from './pages/innovation/WeatherLogisticsPage';
 import { GovtAnalyticsPage } from './pages/innovation/GovtAnalyticsPage';
+import { AgriAdvisorPage } from './pages/innovation/AgriAdvisorPage';
 
 // Admin & Layout Components
 import { Footer } from './components/layout/Footer';
@@ -139,6 +140,8 @@ export const App: React.FC = () => {
         return <WeatherLogisticsPage />;
       case '/innovation/govtAnalytics':
         return <GovtAnalyticsPage />;
+      case '/innovation/agriAdvisor':
+        return <AgriAdvisorPage />;
       default:
         return <DashboardPage onNavigate={navigate} />;
     }

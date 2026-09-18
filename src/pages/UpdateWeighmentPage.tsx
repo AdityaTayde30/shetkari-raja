@@ -57,7 +57,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Token Number <span className="text-red-500">*</span>
+                {t('tokenNumber', 'Token Number')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={selectedTokenNo}
@@ -75,7 +75,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Farmer Registration Number
+                {t('farmerRegNo', 'Farmer Registration Number')}
               </label>
               <input
                 type="text"
@@ -87,7 +87,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Farmer Name
+                {t('farmerName', 'Farmer Name')}
               </label>
               <input
                 type="text"
@@ -99,7 +99,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Crop Year
+                {t('cropYear', 'Crop Year')}
               </label>
               <input
                 type="text"
@@ -114,7 +114,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Marketing Season
+                {t('marketingSeason', 'Marketing Season')}
               </label>
               <input
                 type="text"
@@ -126,7 +126,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Commodity
+                {t('commodity', 'Commodity')}
               </label>
               <input
                 type="text"
@@ -138,7 +138,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Variety
+                {t('variety', 'Variety')}
               </label>
               <input
                 type="text"
@@ -150,7 +150,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Moisture
+                {t('moisture', 'Moisture')}
               </label>
               <input
                 type="text"
@@ -165,7 +165,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Bag Type <span className="text-red-500">*</span>
+                {t('bagType', 'Bag Type')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={bagType}
@@ -181,7 +181,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Bag Weight (grams)
+                {t('bagWeightGrams', 'Bag Weight (grams)')}
               </label>
               <input
                 type="number"
@@ -193,7 +193,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                No. of Bags <span className="text-red-500">*</span>
+                {t('noOfBags', 'No. of Bags')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -206,7 +206,7 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Quantity (Qtls) <span className="text-red-500">*</span>
+                {t('quantityQtls', 'Quantity (Qtls)')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -226,13 +226,13 @@ export const UpdateWeighmentPage: React.FC<{ onNavigate: (route: string) => void
               onClick={() => onNavigate('/mandiProcurement/qualityCheck')}
               className="fci-btn-cancel"
             >
-              CANCEL
+              {t('cancel', 'CANCEL')}
             </button>
             <button
               type="submit"
               className="fci-btn-primary"
             >
-              SUBMIT
+              {t('submit', 'SUBMIT')}
             </button>
           </div>
         </form>

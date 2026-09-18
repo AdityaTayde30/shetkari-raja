@@ -3,7 +3,7 @@ import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/common/SuccessModal';
 import { ALL_INDIA_FARMERS, OFFICIAL_MSP_COMMODITIES } from '../data/allIndiaData';
-import { MapPin, Globe, TrendingUp, Info, Database, Cloud, CheckCircle2, AlertCircle, Copy, Check, Radio } from 'lucide-react';
+import { MapPin, Globe, TrendingUp, Info, CheckCircle2, AlertCircle, Copy, Check, Radio } from 'lucide-react';
 import { saveAppointmentBooking, SaveBookingResult } from '../lib/supabaseClient';
 import { getMandiSpotPriceForCrop } from '../lib/mandiPriceApi';
 
@@ -123,7 +123,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
             <span className="text-sm font-semibold text-[#0F623D]">{activeMandi.name}</span>
           </h1>
           <p className="text-xs text-gray-500">
-            All-India Mandi Intake Scheduling & Farmer Minimum Support Price (MSP) Registration
+            {t('mandiIntakeSubtitle', 'All-India Mandi Intake Scheduling & Farmer Minimum Support Price (MSP) Registration')}
           </p>
         </div>
 
@@ -133,7 +133,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-[#0F623D] border border-emerald-300 rounded-md text-xs font-bold transition-colors"
         >
           <Globe className="w-3.5 h-3.5" />
-          <span>Switch State / Mandi (15 States)</span>
+          <span>{t('switchStateMandi', 'Switch State / Mandi (15 States)')}</span>
         </button>
       </div>
 
@@ -145,10 +145,10 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
           </div>
           <div>
             <p className="text-xs font-bold text-emerald-950">
-              Procurement Center: {activeMandi.name}
+              {t('procurementCenter', 'Procurement Center')}: {activeMandi.name}
             </p>
             <p className="text-[11px] text-emerald-800">
-              District: <strong>{activeMandi.district}</strong> | State: <strong>{activeState.name} ({activeState.nameMarathi})</strong> | Assigned Depot: <strong>{activeMandi.fciDepot}</strong>
+              {t('district', 'District')}: <strong>{activeMandi.district}</strong> | {t('state', 'State')}: <strong>{activeState.name} ({activeState.nameMarathi})</strong> | {t('assignedDepot', 'Assigned Depot')}: <strong>{activeMandi.fciDepot}</strong>
             </p>
           </div>
         </div>
@@ -157,7 +157,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
           {/* Govt Guaranteed MSP */}
           <div className="bg-white px-3.5 py-2 rounded-lg border border-emerald-200 text-right shadow-sm">
             <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold block">
-              Govt Guaranteed MSP
+              {t('govtGuaranteedMsp', 'Govt Guaranteed MSP')}
             </span>
             <span className="text-base font-extrabold text-[#0F623D] flex items-center justify-end gap-1">
               <TrendingUp className="w-4 h-4 text-emerald-600" />
@@ -170,7 +170,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
             <div className="bg-white px-3.5 py-2 rounded-lg border border-amber-300 text-right shadow-sm">
               <div className="flex items-center justify-end gap-1 text-[10px] text-amber-900 font-bold uppercase tracking-wider">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
-                <span>Live APMC Spot ({spotPriceInfo.market})</span>
+                <span>{t('liveApmcSpot', 'Live APMC Spot')} ({spotPriceInfo.market})</span>
               </div>
               <span className="text-base font-extrabold text-amber-800 flex items-center justify-end gap-1">
                 <Radio className="w-3.5 h-3.5 text-amber-600" />
@@ -180,36 +180,16 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
           ) : (
             <div className="bg-white px-3.5 py-2 rounded-lg border border-gray-200 text-right shadow-sm">
               <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold block">
-                APMC Mandi API
+                {t('apmcMandiApi', 'APMC Mandi API')}
               </span>
               <span className="text-xs font-bold text-gray-600">
-                {loadingSpot ? 'Checking spot rates...' : 'Spot rates active'}
+                {loadingSpot ? t('checkingRates', 'Checking spot rates...') : t('spotRatesActive', 'Spot rates active')}
               </span>
             </div>
           )}
         </div>
       </div>
 
-      {/* Supabase Backend Live Status Strip */}
-      <div className="flex flex-wrap items-center justify-between bg-white px-4 py-2.5 rounded-lg border border-gray-200 text-xs shadow-sm gap-2">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span className="font-bold text-gray-800 flex items-center gap-1.5">
-            <Database className="w-3.5 h-3.5 text-[#0F623D]" />
-            Supabase Backend Connected
-          </span>
-          <span className="text-gray-300">|</span>
-          <span className="text-gray-600 font-mono text-[11px]">
-            Project ID: <strong className="text-gray-900">aqloqkqyyasmqcdbhqgi</strong>
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] text-emerald-800 font-semibold bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200 flex items-center gap-1">
-            <Cloud className="w-3 h-3 text-emerald-600" />
-            Target: <code>appointment_bookings</code>
-          </span>
-        </div>
-      </div>
 
       {/* Form Container */}
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sm:p-8">
@@ -230,7 +210,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Crop Year <span className="text-red-500">*</span>
+                {t('cropYear', 'Crop Year')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={cropYear}
@@ -238,17 +218,17 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
                 className="fci-select"
                 required
               >
-                <option value="2024-25">2024-25 (Current)</option>
-                <option value="2025-26">2025-26 (Upcoming)</option>
+                <option value="2024-25">2024-25 ({t('current', 'Current')})</option>
+                <option value="2025-26">2025-26 ({t('upcoming', 'Upcoming')})</option>
                 <option value="2023-24">2023-24</option>
                 <option value="2022-23">2022-23</option>
-                <option value="2021-22">2021-22 (Legacy)</option>
+                <option value="2021-22">2021-22 ({t('legacy', 'Legacy')})</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Marketing Season <span className="text-red-500">*</span>
+                {t('marketingSeason', 'Marketing Season')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={marketingSeason}
@@ -266,7 +246,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Select/Enter Farmer State Registration No. <span className="text-red-500">*</span>
+                {t('selectFarmerRegNo', 'Select/Enter Farmer State Registration No.')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={farmerRegNo}
@@ -296,7 +276,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Farmer Address / Village
+                {t('farmerAddress', 'Farmer Address / Village')}
               </label>
               <input
                 type="text"
@@ -311,7 +291,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Farmer Mobile No
+                {t('farmerMobile', 'Farmer Mobile No')}
               </label>
               <input
                 type="text"
@@ -341,7 +321,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Schedule Date <span className="text-red-500">*</span>
+                {t('scheduleDate', 'Schedule Date')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -357,7 +337,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Scheduled Slot Time (HH:MM AM/PM) <span className="text-red-500">*</span>
+                {t('scheduledSlotTime', 'Scheduled Slot Time (HH:MM AM/PM)')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -376,7 +356,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
               onClick={() => onNavigate('/home')}
               className="fci-btn-cancel"
             >
-              CANCEL
+              {t('cancel', 'CANCEL')}
             </button>
             <button
               type="submit"
@@ -388,7 +368,7 @@ export const TokenBookingPage: React.FC<{ onNavigate: (route: string) => void }>
               {isSubmitting ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  <span>SAVING...</span>
+                  <span>{t('saving', 'SAVING...')}</span>
                 </>
               ) : (
                 <span>{t('submit', 'SUBMIT')}</span>

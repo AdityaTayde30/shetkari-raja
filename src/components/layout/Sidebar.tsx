@@ -23,7 +23,8 @@ import {
   ArrowDownUp,
   TrainTrack,
   Globe,
-  Sun
+  Sun,
+  Sprout
 } from 'lucide-react';
 import { DecorativeSwoosh } from '../common/FciLogo';
 import { useLanguage } from '../../context/LanguageContext';
@@ -309,6 +310,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* SECTION: Innovation & Smart Features */}
         <div className="mt-2 border-t border-[#0A4A2D] pt-2">
           <div className="flex flex-col space-y-0.5 mt-1">
+            <div 
+              onClick={() => onNavigate('/innovation/agriAdvisor')}
+              className={itemClass('/innovation/agriAdvisor')}
+            >
+              <Sprout className="w-4 h-4 text-amber-300" />
+              <span>{t('agriAdvisorMenu', 'AI Krishi Advisory (बियाणे व खते)')}</span>
+            </div>
+
             <div 
               onClick={() => onNavigate('/innovation/qualityGrading')}
               className={itemClass('/innovation/qualityGrading')}

@@ -145,55 +145,55 @@ export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = 
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
-              {filtered.map(t => (
-                <tr key={t.id} className="hover:bg-[#F2F8F4]">
-                  <td className="p-3 font-bold text-emerald-900 text-sm">#{t.tokenNo}</td>
+              {filtered.map(tok => (
+                <tr key={tok.id} className="hover:bg-[#F2F8F4]">
+                  <td className="p-3 font-bold text-emerald-900 text-sm">#{tok.tokenNo}</td>
                   <td className="p-3">
-                    <p className="font-semibold text-gray-900">{t.farmerName}</p>
-                    <p className="text-[10px] text-gray-400">{t.farmerMobile}</p>
+                    <p className="font-semibold text-gray-900">{tok.farmerName}</p>
+                    <p className="text-[10px] text-gray-400">{tok.farmerMobile}</p>
                   </td>
-                  <td className="p-3 font-mono text-gray-600">{t.farmerRegNo}</td>
+                  <td className="p-3 font-mono text-gray-600">{tok.farmerRegNo}</td>
                   <td className="p-3">
-                    <p className="font-medium text-gray-800">{t.commodity}</p>
-                    <p className="text-[10px] text-gray-400">{t.cropYear} ({t.marketingSeason})</p>
+                    <p className="font-medium text-gray-800">{tok.commodity}</p>
+                    <p className="text-[10px] text-gray-400">{tok.cropYear} ({tok.marketingSeason})</p>
                   </td>
                   <td className="p-3 text-center">
-                    <span className="font-bold text-gray-800">{t.weighment?.noOfBags || 10}</span> Bags
-                    <p className="text-[10px] text-emerald-700 font-semibold">{t.weighment?.quantityQtls || 5} Qtls</p>
+                    <span className="font-bold text-gray-800">{tok.weighment?.noOfBags || 10}</span> {t('bags', 'Bags')}
+                    <p className="text-[10px] text-emerald-700 font-semibold">{tok.weighment?.quantityQtls || 5} {t('qtls', 'Qtls')}</p>
                   </td>
-                  <td className="p-3 text-center">{getStatusBadge(t.status)}</td>
+                  <td className="p-3 text-center">{getStatusBadge(tok.status)}</td>
                   <td className="p-3 text-right">
                     <div className="flex items-center justify-end gap-1.5">
-                      {t.status === 'BOOKED' && (
+                      {tok.status === 'BOOKED' && (
                         <button
                           onClick={() => onNavigate('/mandiProcurement/qualityCheck')}
                           className="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded font-semibold text-[11px] flex items-center gap-1"
                         >
-                          <CheckCircle className="w-3 h-3" /> Quality
+                          <CheckCircle className="w-3 h-3" /> {t('quality', 'Quality')}
                         </button>
                       )}
-                      {t.status === 'QUALITY_CHECKED' && (
+                      {tok.status === 'QUALITY_CHECKED' && (
                         <button
                           onClick={() => onNavigate('/mandiProcurement/updateWeighment')}
                           className="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 rounded font-semibold text-[11px] flex items-center gap-1"
                         >
-                          <Scale className="w-3 h-3" /> Weigh
+                          <Scale className="w-3 h-3" /> {t('weigh', 'Weigh')}
                         </button>
                       )}
-                      {t.status === 'WEIGHED' && (
+                      {tok.status === 'WEIGHED' && (
                         <button
                           onClick={() => onNavigate('/mandiProcurement/paymentDetails')}
                           className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded font-semibold text-[11px] flex items-center gap-1"
                         >
-                          <CreditCard className="w-3 h-3" /> Pay
+                          <CreditCard className="w-3 h-3" /> {t('pay', 'Pay')}
                         </button>
                       )}
-                      {t.status === 'PAID' && (
+                      {tok.status === 'PAID' && (
                         <button
-                          onClick={() => setSelectedSlipToken(t)}
+                          onClick={() => setSelectedSlipToken(tok)}
                           className="px-2 py-1 bg-[#0F623D] hover:bg-[#0A4A2D] text-white rounded font-semibold text-[11px]"
                         >
-                          View Slip
+                          {t('viewSlip', 'View Slip')}
                         </button>
                       )}
                     </div>

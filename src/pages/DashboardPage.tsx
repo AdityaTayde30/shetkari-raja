@@ -15,7 +15,8 @@ import {
   Activity,
   Sparkles,
   Maximize2,
-  X
+  X,
+  Sprout
 } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -232,6 +233,36 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           <span>{t('openNationalHub', 'Open National Hub')}</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </button>
+      </div>
+
+      {/* AI Krishi Advisor Banner */}
+      <div 
+        onClick={() => onNavigate('/innovation/agriAdvisor')}
+        className="bg-gradient-to-r from-emerald-800 to-[#0F623D] hover:from-emerald-700 hover:to-emerald-800 text-white p-4 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-all border border-emerald-600/40 group"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+            <Sprout className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-sm tracking-wide text-white">
+                {t('aiKrishiAdvisor', 'AI Krishi Advisor')} • {t('smartSeedFertilizer', 'Smart Seed & Fertilizer Guide')}
+              </span>
+              <span className="bg-amber-300 text-emerald-950 font-black text-[10px] px-2 py-0.5 rounded uppercase">
+                NEW FEATURE
+              </span>
+            </div>
+            <p className="text-xs text-emerald-100 mt-0.5">
+              Certified seed selection, branded fertilizer application plans (IFFCO, Coromandel, Mahyco), and week-by-week farming schedule tailored to your soil & budget.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 bg-white/15 group-hover:bg-white/25 px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors">
+          <span>{t('launchKrishiAdvisor', 'Open Krishi Advisor')}</span>
+          <ArrowUpRight className="w-4 h-4 text-amber-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        </div>
       </div>
 
       {/* Top Filter Bar (matching frame_030s.jpg) */}

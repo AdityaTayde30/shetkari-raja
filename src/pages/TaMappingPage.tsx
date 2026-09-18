@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Search, Filter, AlignJustify, Download } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { SuccessModal } from '../components/common/SuccessModal';
 
 export const TaMappingPage: React.FC<{ onNavigate: (route: string) => void }> = ({ onNavigate }) => {
+  const { t } = useLanguage();
   const [selectedMandis, setSelectedMandis] = useState<Record<string, boolean>>({
     '1': true,
     '2': true
@@ -34,12 +36,12 @@ export const TaMappingPage: React.FC<{ onNavigate: (route: string) => void }> = 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">TA - Mandi Association</h1>
-        <p className="text-xs text-gray-500">Map Technical Assistants and Quality Officers to Mandi Purchasing Centers</p>
+        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{t('taMandiMapping', 'TA - Mandi Association')}</h1>
+        <p className="text-xs text-gray-500">{t('taMandiSubtitle', 'Map Technical Assistants and Quality Officers to Mandi Purchasing Centers')}</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-        <h2 className="text-base font-bold text-gray-800 mb-4">Available Mandis</h2>
+        <h2 className="text-base font-bold text-gray-800 mb-4">{t('availableMandis', 'Available Mandis')}</h2>
 
         {/* Action Toolbar (Search, Filter, Density, Export - matching video) */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -47,7 +49,7 @@ export const TaMappingPage: React.FC<{ onNavigate: (route: string) => void }> = 
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
             <input
               type="text"
-              placeholder="Search..."
+              placeholder={t('Search...', 'Search...')}
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-300 rounded focus:outline-none focus:border-[#0F623D]"
@@ -56,13 +58,13 @@ export const TaMappingPage: React.FC<{ onNavigate: (route: string) => void }> = 
 
           <div className="flex items-center gap-2">
             <button className="fci-btn-secondary">
-              <Filter className="w-3.5 h-3.5" /> FILTERS
+              <Filter className="w-3.5 h-3.5" /> {t('filters', 'FILTERS')}
             </button>
             <button className="fci-btn-secondary">
-              <AlignJustify className="w-3.5 h-3.5" /> DENSITY
+              <AlignJustify className="w-3.5 h-3.5" /> {t('density', 'DENSITY')}
             </button>
             <button className="fci-btn-secondary">
-              <Download className="w-3.5 h-3.5" /> EXPORT
+              <Download className="w-3.5 h-3.5" /> {t('export', 'EXPORT')}
             </button>
           </div>
         </div>
@@ -73,9 +75,9 @@ export const TaMappingPage: React.FC<{ onNavigate: (route: string) => void }> = 
             <table className="w-full text-xs">
               <thead className="bg-[#CFE6D8] text-gray-800 font-bold uppercase">
                 <tr>
-                  <th className="p-3 text-left w-20">S.NO</th>
-                  <th className="p-3 text-left">MANDI</th>
-                  <th className="p-3 text-center w-28">SELECT</th>
+                  <th className="p-3 text-left w-20">{t('sno', 'S.NO')}</th>
+                  <th className="p-3 text-left">{t('mandi', 'MANDI')}</th>
+                  <th className="p-3 text-center w-28">{t('select', 'SELECT')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -115,13 +117,13 @@ export const TaMappingPage: React.FC<{ onNavigate: (route: string) => void }> = 
               onClick={() => onNavigate('/home')}
               className="fci-btn-cancel"
             >
-              CANCEL
+              {t('cancel', 'CANCEL')}
             </button>
             <button
               type="submit"
               className="fci-btn-primary"
             >
-              SUBMIT
+              {t('submit', 'SUBMIT')}
             </button>
           </div>
         </form>

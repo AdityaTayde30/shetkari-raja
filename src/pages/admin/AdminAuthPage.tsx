@@ -9,9 +9,9 @@ import {
   AlertTriangle, 
   CheckCircle2, 
   Eye, 
-  EyeOff,
-  ShieldAlert,
-  Sparkles
+  EyeOff, 
+  ShieldAlert, 
+  Sparkles 
 } from 'lucide-react';
 import { 
   isSingleAdminRegistered, 
@@ -19,6 +19,7 @@ import {
   loginAdmin, 
   getAdminSession 
 } from '../../lib/adminAuth';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface AdminAuthPageProps {
   onNavigate: (route: string) => void;
@@ -29,6 +30,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
   onNavigate,
   onAdminLoginSuccess 
 }) => {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState<boolean>(true);
   const [adminSlotClaimed, setAdminSlotClaimed] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -147,7 +149,9 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center">
         <div className="w-8 h-8 border-4 border-[#0F623D] border-t-transparent rounded-full animate-spin"></div>
-        <p className="mt-3 text-xs font-semibold text-gray-600">Verifying Administrative Privileges...</p>
+        <p className="mt-3 text-xs font-semibold text-gray-600">
+          {t('verifyingAdminPrivileges', 'Verifying Administrative Privileges...')}
+        </p>
       </div>
     );
   }
@@ -160,7 +164,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
         className="mb-6 flex items-center gap-1.5 text-xs font-semibold text-gray-600 hover:text-[#0F623D] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
-        <span>Return to Public Procurement Portal</span>
+        <span>{t('returnToPublicPortal', 'Return to Public Procurement Portal')}</span>
       </button>
 
       <div className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
@@ -170,15 +174,15 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-400 text-emerald-950 uppercase tracking-wide mb-2">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Administrative Terminal
+                {t('administrativeTerminal', 'Administrative Terminal')}
               </div>
               <h1 className="text-xl font-bold tracking-tight">
-                {adminSlotClaimed ? 'Portal Administrator Login' : 'Admin First-Time Setup'}
+                {adminSlotClaimed ? t('portalAdministratorLogin', 'Portal Administrator Login') : t('adminFirstTimeSetup', 'Admin First-Time Setup')}
               </h1>
               <p className="text-xs text-emerald-100/90 mt-1">
                 {adminSlotClaimed
-                  ? 'Access the master procurement database & booking management console.'
-                  : 'Configure the single master administrator account for शेतकरी राजा.'}
+                  ? t('adminLoginDesc', 'Access the master procurement database & booking management console.')
+                  : t('adminSetupDesc', 'Configure the single master administrator account for शेतकरी राजा.')}
               </p>
             </div>
             <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center flex-shrink-0">
@@ -208,7 +212,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
             <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 text-xs flex items-start gap-2.5">
               <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold">One-Time Administrator Slot Available</p>
+                <p className="font-bold">{t('oneTimeAdminSlotAvailable', 'One-Time Administrator Slot Available')}</p>
                 <p className="text-[11px] text-amber-800 mt-0.5">
                   Only <strong>one master administrator</strong> can be registered. Once you submit this form, new registrations will be permanently locked.
                 </p>
@@ -223,7 +227,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
                 </span>
               </div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                Registration Closed
+                {t('registrationClosed', 'Registration Closed')}
               </span>
             </div>
           )}
@@ -236,7 +240,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
             <form onSubmit={handleRegister} className="space-y-4 text-xs">
               <div>
                 <label className="block font-semibold text-gray-700 mb-1">
-                  Administrator Full Name <span className="text-red-500">*</span>
+                  {t('administratorFullName', 'Administrator Full Name')} <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <User className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -254,7 +258,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    Admin Username <span className="text-red-500">*</span>
+                    {t('adminUsername', 'Admin Username')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
                     <User className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -271,7 +275,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
 
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    Official Email <span className="text-red-500">*</span>
+                    {t('officialEmail', 'Official Email')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -290,7 +294,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    Master Password <span className="text-red-500">*</span>
+                    {t('masterPassword', 'Master Password')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
                     <KeyRound className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -314,7 +318,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
 
                 <div>
                   <label className="block font-semibold text-gray-700 mb-1">
-                    Confirm Password <span className="text-red-500">*</span>
+                    {t('confirmPassword', 'Confirm Password')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
                     <KeyRound className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -332,7 +336,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
 
               <div>
                 <label className="block font-semibold text-gray-700 mb-1">
-                  Optional Security PIN (4 Digits)
+                  {t('optionalSecurityPin', 'Optional Security PIN (4 Digits)')}
                 </label>
                 <input
                   type="text"
@@ -342,7 +346,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
                   placeholder="e.g. 7410"
                   className="fci-input font-mono"
                 />
-                <p className="text-[10px] text-gray-400 mt-1">Used for emergency credentials reset</p>
+                <p className="text-[10px] text-gray-400 mt-1">{t('emergencyPinDesc', 'Used for emergency credentials reset')}</p>
               </div>
 
               <button
@@ -351,7 +355,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
                 className="w-full py-2.5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-bold rounded-lg text-xs transition-all shadow-md active:scale-[0.99] flex items-center justify-center gap-2 mt-4 disabled:opacity-60"
               >
                 <Sparkles className="w-4 h-4 text-amber-300" />
-                <span>{isSubmitting ? 'Registering Admin...' : 'CREATE SINGLE ADMIN ACCOUNT'}</span>
+                <span>{isSubmitting ? 'Registering Admin...' : t('createSingleAdminAccount', 'CREATE SINGLE ADMIN ACCOUNT')}</span>
               </button>
             </form>
           ) : (
@@ -359,7 +363,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
             <form onSubmit={handleLogin} className="space-y-4 text-xs">
               <div>
                 <label className="block font-semibold text-gray-700 mb-1">
-                  Admin Username or Email
+                  {t('adminUsernameOrEmail', 'Admin Username or Email')}
                 </label>
                 <div className="relative">
                   <User className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -368,7 +372,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
                     required
                     value={loginIdentifier}
                     onChange={e => setLoginIdentifier(e.target.value)}
-                    placeholder="Enter admin username or email"
+                    placeholder={t('enterAdminUsernameOrEmail', 'Enter admin username or email')}
                     className="fci-input pl-9"
                     autoFocus
                   />
@@ -377,7 +381,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
 
               <div>
                 <label className="block font-semibold text-gray-700 mb-1">
-                  Admin Password
+                  {t('adminPassword', 'Admin Password')}
                 </label>
                 <div className="relative">
                   <KeyRound className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -405,7 +409,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
                 className="w-full py-2.5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-bold rounded-lg text-xs transition-all shadow-md active:scale-[0.99] flex items-center justify-center gap-2 mt-4 disabled:opacity-60"
               >
                 <Lock className="w-4 h-4 text-amber-300" />
-                <span>{isSubmitting ? 'Verifying...' : 'LOG IN AS ADMINISTRATOR'}</span>
+                <span>{isSubmitting ? 'Verifying...' : t('logInAsAdministrator', 'LOG IN AS ADMINISTRATOR')}</span>
               </button>
             </form>
           )}
@@ -413,7 +417,7 @@ export const AdminAuthPage: React.FC<AdminAuthPageProps> = ({
 
         {/* Footer info inside card */}
         <div className="bg-gray-50 border-t border-gray-200 px-6 py-3 text-[11px] text-gray-500 flex items-center justify-between">
-          <span>Single-Admin Enforcement Active</span>
+          <span>{t('singleAdminEnforcementActive', 'Single-Admin Enforcement Active')}</span>
           <span className="font-mono text-emerald-800 font-semibold">Supabase Backend: aqloqkqyyasmqcdbhqgi</span>
         </div>
       </div>

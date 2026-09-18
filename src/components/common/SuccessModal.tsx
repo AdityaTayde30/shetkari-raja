@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface SuccessModalProps {
   isOpen: boolean;
@@ -20,6 +21,7 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
   showSlipButton = true,
   extraContent
 }) => {
+  const { t } = useLanguage();
   if (!isOpen) return null;
 
   return (
@@ -32,7 +34,7 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
 
         {/* Message */}
         <p className="text-gray-800 text-lg font-medium mb-4 leading-relaxed">
-          {message}
+          {t(message, message)}
         </p>
 
         {extraContent && (
@@ -47,7 +49,7 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
             onClick={onOk}
             className="min-w-[90px] py-2 px-5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-semibold rounded text-sm transition-all shadow-sm active:scale-95"
           >
-            OK
+            {t('ok', 'OK')}
           </button>
           
           {showSlipButton && onViewSlip && (
@@ -55,7 +57,7 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({
               onClick={onViewSlip}
               className="min-w-[90px] py-2 px-5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white font-semibold rounded text-sm transition-all shadow-sm active:scale-95 flex items-center justify-center gap-1"
             >
-              {slipButtonText}
+              {t(slipButtonText, slipButtonText)}
             </button>
           )}
         </div>

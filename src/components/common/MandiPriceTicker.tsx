@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { TrendingUp, ArrowUpRight, ArrowDownRight, Radio } from 'lucide-react';
 import { fetchLiveMandiPrices, MandiPriceRecord } from '../../lib/mandiPriceApi';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface MandiPriceTickerProps {
   onNavigate?: (route: string) => void;
 }
 
 export const MandiPriceTicker: React.FC<MandiPriceTickerProps> = ({ onNavigate }) => {
+  const { t } = useLanguage();
   const [tickerItems, setTickerItems] = useState<MandiPriceRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -55,7 +57,7 @@ export const MandiPriceTicker: React.FC<MandiPriceTickerProps> = ({ onNavigate }
       <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-100 text-emerald-900 rounded font-bold text-[10px] tracking-wider uppercase flex-shrink-0 mr-3 border border-emerald-300">
         <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
         <Radio className="w-3 h-3 text-emerald-700" />
-        <span>Live Mandi Spot</span>
+        <span>{t('liveMandiSpot', 'Live Mandi Spot')}</span>
       </div>
 
       {/* Scrolling Ticker Line */}
@@ -68,10 +70,10 @@ export const MandiPriceTicker: React.FC<MandiPriceTickerProps> = ({ onNavigate }
           const isHigher = item.modal_price > item.min_price;
           return (
             <div key={item.id || idx} className="inline-flex items-center gap-1.5 text-gray-800 hover:text-emerald-700 transition-colors">
-              <span className="font-bold text-gray-900">{item.commodity}</span>
+              <span className="font-bold text-gray-900">{t(item.commodity, item.commodity)}</span>
               <span className="text-[10px] text-gray-500 font-medium">({item.market.trim()})</span>
               <span className="font-mono font-bold text-emerald-900 bg-emerald-50 px-1.5 py-0.5 rounded text-[11px]">
-                ₹{item.modal_price.toLocaleString('en-IN')}/Qtl
+                ₹{item.modal_price.toLocaleString('en-IN')}/{t('perQuintal', 'Qtl')}
               </span>
               {isHigher ? (
                 <ArrowUpRight className="w-3 h-3 text-emerald-600" />
@@ -91,7 +93,7 @@ export const MandiPriceTicker: React.FC<MandiPriceTickerProps> = ({ onNavigate }
         onClick={() => onNavigate && onNavigate('/liveMandiPrices')}
         className="ml-3 px-2 py-1 bg-[#0F623D] hover:bg-[#0A4A2D] text-white text-[10px] font-bold rounded flex items-center gap-1 flex-shrink-0 transition-colors shadow-xs"
       >
-        <span>Full Market</span>
+        <span>{t('fullMarket', 'Full Market')}</span>
         <ArrowUpRight className="w-3 h-3" />
       </button>
     </div>

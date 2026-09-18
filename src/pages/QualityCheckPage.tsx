@@ -71,7 +71,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
           className="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-bold text-xs rounded-lg shadow flex items-center gap-2 transition"
         >
           <Sparkles className="w-4 h-4 text-yellow-300" />
-          <span>Launch AI Grain Grader (Roboflow)</span>
+          <span>{t('launchAiGrader', 'Launch AI Grain Grader (Roboflow)')}</span>
         </button>
       </div>
 
@@ -81,7 +81,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Token Number <span className="text-red-500">*</span>
+                {t('tokenNumber', 'Token Number')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={selectedTokenNo}
@@ -99,7 +99,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Farmer Registration Number
+                {t('farmerRegNo', 'Farmer Registration Number')}
               </label>
               <input
                 type="text"
@@ -111,7 +111,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Farmer Name
+                {t('farmerName', 'Farmer Name')}
               </label>
               <input
                 type="text"
@@ -123,7 +123,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Appointment Time
+                {t('appointmentTime', 'Appointment Time')}
               </label>
               <input
                 type="text"
@@ -138,7 +138,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Commodity
+                {t('commodity', 'Commodity')}
               </label>
               <input
                 type="text"
@@ -150,7 +150,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Marketing Season
+                {t('marketingSeason', 'Marketing Season')}
               </label>
               <input
                 type="text"
@@ -162,7 +162,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1">
-                Crop Year
+                {t('cropYear', 'Crop Year')}
               </label>
               <input
                 type="text"
@@ -174,7 +174,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Specification <span className="text-red-500">*</span>
+                {t('specification', 'Specification')} <span className="text-red-500">*</span>
               </label>
               <select
                 value={specification}
@@ -192,7 +192,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Moisture % <span className="text-red-500">*</span>
+                {t('moisturePercent', 'Moisture %')} <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -203,7 +203,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
                 className="fci-input font-bold text-gray-900"
                 required
               />
-              <span className="text-[10px] text-gray-400">Max permissible: 12-14%</span>
+              <span className="text-[10px] text-gray-400">{t('maxPermissible', 'Max permissible: 12-14%')}</span>
             </div>
           </div>
 
@@ -212,14 +212,14 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
             <table className="w-full text-xs">
               <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
                 <tr>
-                  <th className="p-2.5 text-left">QUALITY PARAMETER</th>
-                  <th className="p-2.5 text-center w-36">MAX VALUE(%)</th>
-                  <th className="p-2.5 text-center w-48">ANALYSIS RESULT(%)</th>
+                  <th className="p-2.5 text-left">{t('qualityParameter', 'QUALITY PARAMETER')}</th>
+                  <th className="p-2.5 text-center w-36">{t('maxValue', 'MAX VALUE(%)')}</th>
+                  <th className="p-2.5 text-center w-48">{t('analysisResult', 'ANALYSIS RESULT(%)')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
                 <tr className="hover:bg-gray-50">
-                  <td className="p-2.5 font-medium">Luster Loss</td>
+                  <td className="p-2.5 font-medium">{t('lusterLoss', 'Luster Loss')}</td>
                   <td className="p-2.5 text-center font-bold text-gray-600">1</td>
                   <td className="p-2 text-center">
                     <input
@@ -231,7 +231,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50 bg-[#E8F5E9]/40">
-                  <td className="p-2.5 font-medium">Other Food grains</td>
+                  <td className="p-2.5 font-medium">{t('otherFoodGrains', 'Other Food grains')}</td>
                   <td className="p-2.5 text-center font-bold text-gray-600">2</td>
                   <td className="p-2 text-center">
                     <input
@@ -243,7 +243,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50 bg-[#E8F5E9]/60">
-                  <td className="p-2.5 font-medium">Damaged grains</td>
+                  <td className="p-2.5 font-medium">{t('damagedGrains', 'Damaged grains')}</td>
                   <td className="p-2.5 text-center font-bold text-gray-600">2</td>
                   <td className="p-2 text-center">
                     <input
@@ -255,7 +255,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="p-2.5 font-medium">Slightly damaged grains</td>
+                  <td className="p-2.5 font-medium">{t('slightlyDamagedGrains', 'Slightly damaged grains')}</td>
                   <td className="p-2.5 text-center font-bold text-gray-600">4</td>
                   <td className="p-2 text-center">
                     <input
@@ -274,7 +274,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
           <div className="space-y-4 pt-2">
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-2">
-                Quality Status
+                {t('qualityStatus', 'Quality Status')}
               </label>
               <div className="flex items-center gap-6 text-sm">
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -286,7 +286,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
                     onChange={() => setStatus('Accepted')}
                     className="w-4 h-4 text-[#0F623D] focus:ring-[#0F623D]"
                   />
-                  <span className="font-semibold text-emerald-800">Accepted</span>
+                  <span className="font-semibold text-emerald-800">{t('accepted', 'Accepted')}</span>
                 </label>
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
@@ -297,7 +297,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
                     onChange={() => setStatus('Rejected')}
                     className="w-4 h-4 text-red-600 focus:ring-red-500"
                   />
-                  <span className="font-semibold text-red-700">Rejected</span>
+                  <span className="font-semibold text-red-700">{t('rejected', 'Rejected')}</span>
                 </label>
               </div>
             </div>
@@ -310,19 +310,19 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
                 className="w-4 h-4 text-[#0F623D] rounded border-gray-300 focus:ring-[#0F623D]"
                 required
               />
-              <span>Moisture has been recorded with the consent of the Shed In-charge. <span className="text-red-500">*</span></span>
+              <span>{t('moistureConsent', 'Moisture has been recorded with the consent of the Shed In-charge.')} <span className="text-red-500">*</span></span>
             </label>
 
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Remarks
+                {t('remarks', 'Remarks')}
               </label>
               <textarea
                 rows={2}
                 value={remarks}
                 onChange={e => setRemarks(e.target.value)}
                 className="fci-input"
-                placeholder="Enter quality verification remarks..."
+                placeholder={t('enterRemarks', 'Enter quality verification remarks...')}
               />
             </div>
           </div>
@@ -334,13 +334,13 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
               onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
               className="fci-btn-cancel"
             >
-              CANCEL
+              {t('cancel', 'CANCEL')}
             </button>
             <button
               type="submit"
               className="fci-btn-primary"
             >
-              SUBMIT
+              {t('submit', 'SUBMIT')}
             </button>
           </div>
         </form>

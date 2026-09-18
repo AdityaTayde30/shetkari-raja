@@ -51,7 +51,7 @@ export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => voi
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
             <input
               type="text"
-              placeholder="Search..."
+              placeholder={t('searchPlaceholder', 'Search...')}
               value={farmerSearch}
               onChange={e => setFarmerSearch(e.target.value)}
               className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-300 rounded focus:outline-none focus:border-[#0F623D]"
@@ -60,13 +60,13 @@ export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => voi
 
           <div className="flex items-center gap-2">
             <button className="fci-btn-secondary">
-              <Filter className="w-3.5 h-3.5" /> FILTERS
+              <Filter className="w-3.5 h-3.5" /> {t('filters', 'FILTERS')}
             </button>
             <button className="fci-btn-secondary">
-              <AlignJustify className="w-3.5 h-3.5" /> DENSITY
+              <AlignJustify className="w-3.5 h-3.5" /> {t('density', 'DENSITY')}
             </button>
             <button className="fci-btn-secondary">
-              <Download className="w-3.5 h-3.5" /> EXPORT
+              <Download className="w-3.5 h-3.5" /> {t('export', 'EXPORT')}
             </button>
           </div>
         </div>
@@ -76,9 +76,9 @@ export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => voi
           <table className="w-full text-xs">
             <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
               <tr>
-                <th className="p-3 text-left">NAME</th>
-                <th className="p-3 text-center w-48">NO OF BAGS</th>
-                <th className="p-3 text-right w-56 pr-6">QUANTITY (QTLS)</th>
+                <th className="p-3 text-left">{t('farmerName', 'NAME')}</th>
+                <th className="p-3 text-center w-48">{t('noOfBags', 'NO OF BAGS')}</th>
+                <th className="p-3 text-right w-56 pr-6">{t('quantityQtls', 'QUANTITY (QTLS)')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
@@ -118,7 +118,7 @@ export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => voi
 
       {/* Section 2: Dispatch Details (matching thumbnail.jpg & frame_315s.jpg) */}
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 space-y-4">
-        <h2 className="text-base font-bold text-gray-800">Dispatch Details</h2>
+        <h2 className="text-base font-bold text-gray-800">{t('dispatchDetails', 'Dispatch Details')}</h2>
 
         {/* Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -126,7 +126,7 @@ export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => voi
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
             <input
               type="text"
-              placeholder="Search..."
+              placeholder={t('searchPlaceholder', 'Search...')}
               value={dispatchSearch}
               onChange={e => setDispatchSearch(e.target.value)}
               className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-300 rounded focus:outline-none focus:border-[#0F623D]"
@@ -135,13 +135,13 @@ export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => voi
 
           <div className="flex items-center gap-2">
             <button className="fci-btn-secondary">
-              <Filter className="w-3.5 h-3.5" /> FILTERS
+              <Filter className="w-3.5 h-3.5" /> {t('filters', 'FILTERS')}
             </button>
             <button className="fci-btn-secondary">
-              <AlignJustify className="w-3.5 h-3.5" /> DENSITY
+              <AlignJustify className="w-3.5 h-3.5" /> {t('density', 'DENSITY')}
             </button>
             <button className="fci-btn-secondary">
-              <Download className="w-3.5 h-3.5" /> EXPORT
+              <Download className="w-3.5 h-3.5" /> {t('export', 'EXPORT')}
             </button>
           </div>
         </div>
@@ -151,9 +151,9 @@ export const ViewMandiBalancePage: React.FC<{ onNavigate: (route: string) => voi
           <table className="w-full text-xs">
             <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
               <tr>
-                <th className="p-3 text-left">DEPOT NAME</th>
-                <th className="p-3 text-center w-48">NO OF BAGS</th>
-                <th className="p-3 text-right w-56 pr-6">QUANTITY (QTLS)</th>
+                <th className="p-3 text-left">{t('depotName', 'DEPOT NAME')}</th>
+                <th className="p-3 text-center w-48">{t('noOfBags', 'NO OF BAGS')}</th>
+                <th className="p-3 text-right w-56 pr-6">{t('quantityQtls', 'QUANTITY (QTLS)')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">

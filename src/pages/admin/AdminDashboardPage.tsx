@@ -30,12 +30,14 @@ import {
   AppointmentBookingRecord 
 } from '../../lib/supabaseClient';
 import { useProcurement } from '../../context/ProcurementContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface AdminDashboardPageProps {
   onNavigate: (route: string) => void;
 }
 
 export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNavigate }) => {
+  const { t } = useLanguage();
   const { tokens } = useProcurement();
   const [admin, setAdmin] = useState<AdminProfile | null>(null);
   const [allBookings, setAllBookings] = useState<AppointmentBookingRecord[]>([]);
@@ -211,16 +213,16 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'PAID':
-        return <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full font-bold text-[10px]">PAID (DBT SETTLED)</span>;
+        return <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full font-bold text-[10px]">{t('paidDbtSettled', 'PAID (DBT SETTLED)')}</span>;
       case 'WEIGHED':
-        return <span className="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full font-bold text-[10px]">WEIGHED</span>;
+        return <span className="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full font-bold text-[10px]">{t('weighed', 'WEIGHED')}</span>;
       case 'QUALITY_CHECKED':
-        return <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full font-bold text-[10px]">QUALITY ACCEPTED</span>;
+        return <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full font-bold text-[10px]">{t('qualityAccepted', 'QUALITY ACCEPTED')}</span>;
       case 'CANCELLED':
-        return <span className="px-2 py-0.5 bg-red-100 text-red-800 rounded-full font-bold text-[10px]">CANCELLED</span>;
+        return <span className="px-2 py-0.5 bg-red-100 text-red-800 rounded-full font-bold text-[10px]">{t('cancelled', 'CANCELLED')}</span>;
       case 'BOOKED':
       default:
-        return <span className="px-2 py-0.5 bg-gray-100 text-gray-800 rounded-full font-bold text-[10px]">TOKEN BOOKED</span>;
+        return <span className="px-2 py-0.5 bg-gray-100 text-gray-800 rounded-full font-bold text-[10px]">{t('tokenBooked', 'TOKEN BOOKED')}</span>;
     }
   };
 
@@ -234,15 +236,15 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold text-gray-900 tracking-tight">Master Admin Booking Console</h1>
+              <h1 className="text-xl font-bold text-gray-900 tracking-tight">{t('masterAdminBookingConsole', 'Master Admin Booking Console')}</h1>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
                 <Cloud className="w-3 h-3 text-emerald-600" />
-                Live Supabase Connected
+                {t('liveSupabaseConnected', 'Live Supabase Connected')}
               </span>
             </div>
             <p className="text-xs text-gray-500">
-              Logged in as: <strong className="text-gray-800">{admin?.fullName}</strong> ({admin?.email}) • 
-              <span className="text-emerald-700 font-semibold ml-1">Single Administrator Mode</span>
+              {t('loggedInAs', 'Logged in as')}: <strong className="text-gray-800">{admin?.fullName}</strong> ({admin?.email}) • 
+              <span className="text-emerald-700 font-semibold ml-1">{t('singleAdminMode', 'Single Administrator Mode')}</span>
             </p>
           </div>
         </div>
@@ -256,7 +258,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             title="Refresh bookings from Supabase"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-emerald-600' : 'text-gray-500'}`} />
-            <span>{isSyncing ? 'Syncing...' : 'Sync Supabase'}</span>
+            <span>{isSyncing ? 'Syncing...' : t('syncSupabase', 'Sync Supabase')}</span>
           </button>
 
           <button
@@ -264,7 +266,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             className="px-3 py-2 bg-[#0F623D] hover:bg-[#0A4A2D] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
-            <span>Export CSV</span>
+            <span>{t('exportCsv', 'Export CSV')}</span>
           </button>
 
           <button
@@ -272,7 +274,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             className="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5 text-red-600" />
-            <span>Sign Out</span>
+            <span>{t('signOut', 'Sign Out')}</span>
           </button>
         </div>
       </div>
@@ -289,49 +291,49 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-gray-500 uppercase">Total Bookings</span>
+            <span className="text-xs font-semibold text-gray-500 uppercase">{t('totalBookings', 'Total Bookings')}</span>
             <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
               <Calendar className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-black text-gray-900">{totalBookings}</span>
-            <span className="text-xs text-gray-500">appointments</span>
+            <span className="text-xs text-gray-500">{t('appointments', 'appointments')}</span>
           </div>
-          <p className="text-[11px] text-emerald-600 font-medium mt-1">Across all registered mandis</p>
+          <p className="text-[11px] text-emerald-600 font-medium mt-1">{t('acrossMandis', 'Across all registered mandis')}</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-gray-500 uppercase">Active / In-Progress</span>
+            <span className="text-xs font-semibold text-gray-500 uppercase">{t('activeInProgress', 'Active / In-Progress')}</span>
             <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-black text-amber-600">{bookedCount}</span>
-            <span className="text-xs text-gray-500">pending verification</span>
+            <span className="text-xs text-gray-500">{t('pendingVerification', 'pending verification')}</span>
           </div>
-          <p className="text-[11px] text-gray-400 mt-1">Lab test & weighment queue</p>
+          <p className="text-[11px] text-gray-400 mt-1">{t('labWeighmentQueue', 'Lab test & weighment queue')}</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-gray-500 uppercase">Completed / Paid</span>
+            <span className="text-xs font-semibold text-gray-500 uppercase">{t('completedPaid', 'Completed / Paid')}</span>
             <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-black text-blue-700">{paidCount}</span>
-            <span className="text-xs text-gray-500">DBT disbursed</span>
+            <span className="text-xs text-gray-500">{t('dbtDisbursed', 'DBT disbursed')}</span>
           </div>
-          <p className="text-[11px] text-gray-400 mt-1">Voucher generation complete</p>
+          <p className="text-[11px] text-gray-400 mt-1">{t('voucherComplete', 'Voucher generation complete')}</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-gray-500 uppercase">Est. Procurement Value</span>
+            <span className="text-xs font-semibold text-gray-500 uppercase">{t('estProcurementValue', 'Est. Procurement Value')}</span>
             <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#0F623D] flex items-center justify-center">
               <IndianRupee className="w-4 h-4" />
             </div>
@@ -340,7 +342,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             <span className="text-xs font-bold text-gray-500">₹</span>
             <span className="text-2xl font-black text-gray-900">{totalEstimatedValue.toLocaleString('en-IN')}</span>
           </div>
-          <p className="text-[11px] text-gray-400 mt-1">Government MSP commitment</p>
+          <p className="text-[11px] text-gray-400 mt-1">{t('govtMspCommitment', 'Government MSP commitment')}</p>
         </div>
       </div>
 
@@ -353,7 +355,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
             <input
               type="text"
-              placeholder="Search token #, farmer name, reg no, mobile, mandi..."
+              placeholder={t('searchBookingsPlaceholder', 'Search token #, farmer name, reg no, mobile, mandi...')}
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               className="fci-input pl-9"
@@ -364,13 +366,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Status Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-gray-500 font-medium">Status:</span>
+              <span className="text-gray-500 font-medium">{t('status', 'Status')}:</span>
               <select
                 value={statusFilter}
                 onChange={e => setStatusFilter(e.target.value)}
                 className="fci-input py-1 text-xs"
               >
-                <option value="ALL">All Statuses</option>
+                <option value="ALL">{t('allStatuses', 'All Statuses')}</option>
                 <option value="BOOKED">BOOKED</option>
                 <option value="QUALITY_CHECKED">QUALITY_CHECKED</option>
                 <option value="WEIGHED">WEIGHED</option>
@@ -381,19 +383,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
             {/* Commodity Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-gray-500 font-medium">Crop:</span>
+              <span className="text-gray-500 font-medium">{t('crop', 'Crop')}:</span>
               <select
                 value={commodityFilter}
                 onChange={e => setCommodityFilter(e.target.value)}
                 className="fci-input py-1 text-xs"
               >
-                <option value="ALL">All Commodities</option>
-                <option value="Wheat">Wheat</option>
-                <option value="Paddy (Common)">Paddy (Common)</option>
-                <option value="Paddy (Grade A)">Paddy (Grade A)</option>
-                <option value="Barley">Barley</option>
-                <option value="Mustard">Mustard</option>
-                <option value="Gram (Chana)">Gram (Chana)</option>
+                <option value="ALL">{t('allCommodities', 'All Commodities')}</option>
+                <option value="Wheat">{t('Wheat', 'Wheat')}</option>
+                <option value="Paddy (Common)">{t('Paddy (Common)', 'Paddy (Common)')}</option>
+                <option value="Paddy (Grade A)">{t('Paddy (Grade A)', 'Paddy (Grade A)')}</option>
+                <option value="Barley">{t('Barley', 'Barley')}</option>
+                <option value="Mustard">{t('Mustard', 'Mustard')}</option>
+                <option value="Gram (Chana)">{t('Gram (Chana)', 'Gram (Chana)')}</option>
               </select>
             </div>
           </div>
@@ -404,14 +406,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
           <table className="w-full text-xs">
             <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase text-[11px]">
               <tr>
-                <th className="p-3 text-left">Token #</th>
-                <th className="p-3 text-left">Farmer Details</th>
-                <th className="p-3 text-left">Mandi Location</th>
-                <th className="p-3 text-left">Commodity & Variety</th>
-                <th className="p-3 text-left">Schedule Slot</th>
-                <th className="p-3 text-center">MSP / Value</th>
-                <th className="p-3 text-center">Status</th>
-                <th className="p-3 text-right">Admin Actions</th>
+                <th className="p-3 text-left">{t('tokenNumber', 'Token #')}</th>
+                <th className="p-3 text-left">{t('farmerDetails', 'Farmer Details')}</th>
+                <th className="p-3 text-left">{t('mandiLocation', 'Mandi Location')}</th>
+                <th className="p-3 text-left">{t('commodityVariety', 'Commodity & Variety')}</th>
+                <th className="p-3 text-left">{t('scheduleSlot', 'Schedule Slot')}</th>
+                <th className="p-3 text-center">{t('mspValue', 'MSP / Value')}</th>
+                <th className="p-3 text-center">{t('status', 'Status')}</th>
+                <th className="p-3 text-right">{t('adminActions', 'Admin Actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
@@ -419,14 +421,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                 <tr>
                   <td colSpan={8} className="p-8 text-center text-gray-500">
                     <div className="inline-block w-6 h-6 border-2 border-[#0F623D] border-t-transparent rounded-full animate-spin"></div>
-                    <p className="mt-2">Loading booking records from Supabase...</p>
+                    <p className="mt-2">{t('loadingBookingsSupabase', 'Loading booking records from Supabase...')}</p>
                   </td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="p-8 text-center text-gray-500">
-                    <p className="font-semibold text-gray-700">No matching bookings found.</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">Try clearing filters or check back after an appointment is submitted.</p>
+                    <p className="font-semibold text-gray-700">{t('noMatchingBookingsFound', 'No matching bookings found.')}</p>
+                    <p className="text-[11px] text-gray-400 mt-0.5">{t('clearFiltersHint', 'Try clearing filters or check back after an appointment is submitted.')}</p>
                   </td>
                 </tr>
               ) : (
@@ -438,7 +440,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
                     <td className="p-3">
                       <p className="font-semibold text-gray-900">{b.farmer_name}</p>
-                      <p className="text-[10px] text-gray-500 font-mono">Reg: {b.farmer_reg_no}</p>
+                      <p className="text-[10px] text-gray-500 font-mono">{t('reg', 'Reg')}: {b.farmer_reg_no}</p>
                       {b.farmer_mobile && (
                         <p className="text-[10px] text-gray-400 flex items-center gap-1">
                           <Phone className="w-2.5 h-2.5" />
@@ -453,7 +455,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                     </td>
 
                     <td className="p-3">
-                      <span className="font-semibold text-gray-900">{b.commodity}</span>
+                      <span className="font-semibold text-gray-900">{t(b.commodity, b.commodity)}</span>
                       <p className="text-[10px] text-gray-500">{b.variety || 'Standard FAQ'}</p>
                     </td>
 
@@ -464,7 +466,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
                     <td className="p-3 text-center">
                       <span className="font-bold text-gray-900">₹{b.msp_per_qtl || 2275}</span>
-                      <p className="text-[10px] text-gray-400">per Quintal</p>
+                      <p className="text-[10px] text-gray-400">{t('perQuintal', 'per Quintal')}</p>
                     </td>
 
                     <td className="p-3 text-center">
@@ -480,7 +482,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                           title="View Full Booking Dossier"
                         >
                           <Eye className="w-3 h-3 text-emerald-700" />
-                          <span>View</span>
+                          <span>{t('view', 'View')}</span>
                         </button>
 
                         {/* Status update select */}
@@ -491,10 +493,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                           title="Change Booking Status"
                         >
                           <option value="BOOKED">BOOKED</option>
-                          <option value="QUALITY_CHECKED">ACCEPT QUALITY</option>
+                          <option value="QUALITY_CHECKED">{t('acceptQuality', 'ACCEPT QUALITY')}</option>
                           <option value="WEIGHED">WEIGHED</option>
                           <option value="PAID">PAID</option>
-                          <option value="CANCELLED">CANCEL</option>
+                          <option value="CANCELLED">{t('cancel', 'CANCEL')}</option>
                         </select>
 
                         {/* Delete button */}
@@ -516,7 +518,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
         {/* Footer info bar */}
         <div className="p-3 bg-gray-50 border-t border-gray-200 text-[11px] text-gray-500 flex items-center justify-between">
-          <span>Showing {filtered.length} of {allBookings.length} total appointments</span>
+          <span>{t('showing', 'Showing')} {filtered.length} {t('of', 'of')} {allBookings.length} {t('totalAppointments', 'total appointments')}</span>
           <span className="font-mono text-emerald-800">Supabase Table: appointment_bookings</span>
         </div>
       </div>
@@ -528,7 +530,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             <div className="bg-[#0F623D] text-white p-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-amber-300" />
-                <h3 className="font-bold text-sm">Appointment Dossier #{selectedBooking.token_no}</h3>
+                <h3 className="font-bold text-sm">{t('appointmentDossier', 'Appointment Dossier')} #{selectedBooking.token_no}</h3>
               </div>
               <button 
                 onClick={() => setSelectedBooking(null)}
@@ -543,23 +545,23 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
               <div className="bg-emerald-50/60 p-3.5 rounded-lg border border-emerald-200/80">
                 <h4 className="font-bold text-emerald-900 uppercase text-[11px] mb-2 flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5 text-emerald-700" />
-                  Farmer Profile
+                  {t('farmerProfile', 'Farmer Profile')}
                 </h4>
                 <div className="grid grid-cols-2 gap-2 text-gray-800">
                   <div>
-                    <span className="text-gray-500 block text-[10px]">Farmer Name</span>
+                    <span className="text-gray-500 block text-[10px]">{t('farmerName', 'Farmer Name')}</span>
                     <strong className="text-sm">{selectedBooking.farmer_name}</strong>
                   </div>
                   <div>
-                    <span className="text-gray-500 block text-[10px]">Registration Number</span>
+                    <span className="text-gray-500 block text-[10px]">{t('farmerRegNo', 'Registration Number')}</span>
                     <strong className="font-mono">{selectedBooking.farmer_reg_no}</strong>
                   </div>
                   <div>
-                    <span className="text-gray-500 block text-[10px]">Mobile Number</span>
+                    <span className="text-gray-500 block text-[10px]">{t('mobileNumber', 'Mobile Number')}</span>
                     <span>{selectedBooking.farmer_mobile || 'Not recorded'}</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block text-[10px]">Address</span>
+                    <span className="text-gray-500 block text-[10px]">{t('address', 'Address')}</span>
                     <span>{selectedBooking.farmer_address || 'Karnal, Haryana'}</span>
                   </div>
                 </div>
@@ -568,38 +570,38 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
               {/* Commodity & Schedule */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="bg-gray-50 p-3 rounded-lg border border-gray-200">
-                  <span className="text-gray-500 block text-[10px]">Commodity</span>
-                  <strong className="text-gray-900 text-sm">{selectedBooking.commodity}</strong>
-                  <span className="text-gray-400 block text-[10px] mt-1">Variety: {selectedBooking.variety || 'Common'}</span>
+                  <span className="text-gray-500 block text-[10px]">{t('commodity', 'Commodity')}</span>
+                  <strong className="text-gray-900 text-sm">{t(selectedBooking.commodity, selectedBooking.commodity)}</strong>
+                  <span className="text-gray-400 block text-[10px] mt-1">{t('variety', 'Variety')}: {selectedBooking.variety || 'Common'}</span>
                 </div>
 
                 <div className="bg-gray-50 p-3 rounded-lg border border-gray-200">
-                  <span className="text-gray-500 block text-[10px]">MSP Rate</span>
-                  <strong className="text-[#0F623D] text-sm">₹{selectedBooking.msp_per_qtl || 2275} / Qtl</strong>
-                  <span className="text-gray-400 block text-[10px] mt-1">Official CCEA Notification</span>
+                  <span className="text-gray-500 block text-[10px]">{t('mspRate', 'MSP Rate')}</span>
+                  <strong className="text-[#0F623D] text-sm">₹{selectedBooking.msp_per_qtl || 2275} / {t('perQuintal', 'Qtl')}</strong>
+                  <span className="text-gray-400 block text-[10px] mt-1">{t('officialNotification', 'Official CCEA Notification')}</span>
                 </div>
 
                 <div className="bg-gray-50 p-3 rounded-lg border border-gray-200">
-                  <span className="text-gray-500 block text-[10px]">Mandi Hub</span>
+                  <span className="text-gray-500 block text-[10px]">{t('mandiHub', 'Mandi Hub')}</span>
                   <strong className="text-gray-900">{selectedBooking.mandi_name || 'Karnal Mandi Hub'}</strong>
-                  <span className="text-gray-400 block text-[10px] mt-1">Year: {selectedBooking.crop_year || '2024-2025'}</span>
+                  <span className="text-gray-400 block text-[10px] mt-1">{t('cropYear', 'Year')}: {selectedBooking.crop_year || '2024-2025'}</span>
                 </div>
 
                 <div className="bg-gray-50 p-3 rounded-lg border border-gray-200">
-                  <span className="text-gray-500 block text-[10px]">Scheduled Slot</span>
+                  <span className="text-gray-500 block text-[10px]">{t('scheduledSlot', 'Scheduled Slot')}</span>
                   <strong className="text-emerald-900">{selectedBooking.schedule_date}</strong>
-                  <span className="text-gray-500 block text-[10px] mt-1">Time: {selectedBooking.scheduled_time}</span>
+                  <span className="text-gray-500 block text-[10px] mt-1">{t('time', 'Time')}: {selectedBooking.scheduled_time}</span>
                 </div>
               </div>
 
               {/* Current Status Control */}
               <div className="pt-2 border-t border-gray-200 flex items-center justify-between">
                 <div>
-                  <span className="text-gray-500 text-[10px] block">Current Status</span>
+                  <span className="text-gray-500 text-[10px] block">{t('currentStatus', 'Current Status')}</span>
                   {getStatusBadge(selectedBooking.status)}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-gray-500 text-[11px]">Update:</span>
+                  <span className="text-gray-500 text-[11px]">{t('update', 'Update')}:</span>
                   <select
                     value={selectedBooking.status}
                     onChange={e => handleStatusChange(selectedBooking.token_no, e.target.value)}
@@ -620,7 +622,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                 onClick={() => setSelectedBooking(null)}
                 className="fci-btn-primary py-1.5 px-4 text-xs"
               >
-                Close Dossier
+                {t('closeDossier', 'Close Dossier')}
               </button>
             </div>
           </div>

@@ -20,13 +20,11 @@ import {
   Bot,
   Volume2,
   VolumeX,
-  SlidersHorizontal,
-  Smartphone
+  SlidersHorizontal
 } from 'lucide-react';
 import { FciLogo } from '../common/FciLogo';
 import { NotificationsDropdown } from './NotificationsDropdown';
 import { AdvancedLanguageModal } from '../common/AdvancedLanguageModal';
-import { PwaInstallModal } from '../common/PwaInstallModal';
 import { useProcurement } from '../../context/ProcurementContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { SupportedLanguage } from '../../i18n/translations';
@@ -50,7 +48,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
   } = useLanguage();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
-  const [showPwaModal, setShowPwaModal] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(47);
 
@@ -174,16 +171,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
               <span className="hidden sm:inline text-[11px]">ऐका</span>
             </>
           )}
-        </button>
-
-        {/* Mobile PWA App Install Button */}
-        <button
-          onClick={() => setShowPwaModal(true)}
-          className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-400 hover:bg-amber-300 text-gray-950 rounded-md text-xs font-black transition-all shadow-sm active:scale-95 ring-1 ring-amber-300"
-          title="मोबाईलवर अ‍ॅप इन्स्टॉल करा (Install Mobile App on Phone)"
-        >
-          <Smartphone className="w-3.5 h-3.5 text-gray-950" />
-          <span className="hidden md:inline text-[11px]">मोबाईल अ‍ॅप</span>
         </button>
 
         {/* Multi-Language Selector Dropdown + Advanced Hub Trigger */}
@@ -368,9 +355,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
 
       {/* Advanced Multilingual & Voice Control Center Modal */}
       <AdvancedLanguageModal />
-
-      {/* PWA Mobile App Install Modal */}
-      <PwaInstallModal isOpen={showPwaModal} onClose={() => setShowPwaModal(false)} />
     </header>
   );
 };

@@ -43,9 +43,12 @@ interface AiChatbotWidgetProps {
   onNavigate?: (route: string) => void;
 }
 
+import { SupportedLanguage } from '../../i18n/translations';
+import { translatePhrase } from '../../i18n/universalTranslator';
+
 export const AiChatbotWidget: React.FC<AiChatbotWidgetProps> = ({ onNavigate }) => {
   const { currentUser, activeMandi, mspCommodities, tokens } = useProcurement();
-  const { currentLanguage, t } = useLanguage();
+  const { currentLanguage, setLanguage, t } = useLanguage();
 
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -54,7 +57,7 @@ export const AiChatbotWidget: React.FC<AiChatbotWidgetProps> = ({ onNavigate }) 
   const [isListening, setIsListening] = useState(false);
   const [ttsEnabled, setTtsEnabled] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [selectedChatLang, setSelectedChatLang] = useState<'mr' | 'hi' | 'en'>('mr');
+  const [selectedChatLang, setSelectedChatLang] = useState<SupportedLanguage>(currentLanguage);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -62,40 +65,119 @@ export const AiChatbotWidget: React.FC<AiChatbotWidgetProps> = ({ onNavigate }) 
 
   const isMerchant = currentUser?.role === 'merchant';
 
-  // Initial welcome message based on user role
-  const getInitialMessages = (): ChatMessage[] => [
-    {
-      id: 'msg-welcome-1',
-      sender: 'bot',
-      text: isMerchant
-        ? `नमस्कार ${currentUser?.name || 'व्यापारी महोदय'}! 🏢\n\nमी **शेतकरी राजा AI सहाय्यक** आहे. डेपो गोदाम, शेड आणि स्टॅक क्षमता, आर्द्रता मानके (FAQ), किंवा प्रलंबित टोकन मंजुरी याबद्दल आपल्याला काय मदत हवी आहे?`
-        : `नमस्कार ${currentUser?.name || 'शेतकरी बांधवांनो'}! 🙏🌾\n\nमी **शेतकरी राजा AI कृषी सहाय्यक** आहे. मी तुम्हाला:\n• **हमीभाव (MSP) व थेट बाजारभाव**\n• **मंडी आवक टोकन बुकिंग**\n• **धान्य गुणवत्ता व आर्द्रता (Moisture) मानके**\n• **बियाणे, खते व पीक रोग सल्ला**\nयामध्ये त्वरित मदत करू शकतो. खालील पर्यायांमधून निवडा किंवा प्रश्न टाईप करा:`,
-      timestamp: 'आत्ताच',
-      actionUrl: isMerchant ? '/mandiProcurement/stacking' : '/mandiProcurement/tokenBooking',
-      actionLabel: isMerchant ? 'डेपो शेड व स्टॅक तपासा ➔' : 'नवीन टोकन बुक करा ➔',
-      actionIcon: isMerchant ? 'stacking' : 'token'
+  // Synchronize chat language with portal language
+  useEffect(() => {
+    setSelectedChatLang(currentLanguage);
+  }, [currentLanguage]);
+
+  // Initial welcome message based on user role and language
+  const getInitialMessages = (): ChatMessage[] => {
+    let welcomeText = '';
+    if (isMerchant) {
+      if (selectedChatLang === 'hi') {
+        welcomeText = `नमस्कार ${currentUser?.name || 'व्यापारी महोदय'}! 🏢\n\nमैं **शेतकरी राजा एआई सहायक** हूँ। डिपो गोदाम, शेड एवं स्टैक क्षमता, गुणवत्ता मानक (FAQ), या लंबित टोकन स्वीकृति के बारे में आपको क्या जानकारी चाहिए?`;
+      } else if (selectedChatLang === 'en') {
+        welcomeText = `Hello ${currentUser?.name || 'Merchant'}! 🏢\n\nI am **Shetkari Raja AI Assistant**. How can I help you with depot storage, sheds and stacks, FAQ quality standards, or pending truck approvals?`;
+      } else {
+        welcomeText = `नमस्कार ${currentUser?.name || 'व्यापारी महोदय'}! 🏢\n\nमी **शेतकरी राजा AI सहाय्यक** आहे. डेपो गोदाम, शेड आणि स्टॅक क्षमता, आर्द्रता मानके (FAQ), किंवा प्रलंबित टोकन मंजुरी याबद्दल आपल्याला काय मदत हवी आहे?`;
+      }
+    } else {
+      if (selectedChatLang === 'hi') {
+        welcomeText = `नमस्कार ${currentUser?.name || 'किसान भाई'}! 🙏🌾\n\nमैं **शेतकरी राजा एआई कृषि सहायक** हूँ। मैं आपको:\n• **न्यूनतम समर्थन मूल्य (MSP) एवं लाइव मंडी भाव**\n• **मंडी खरीद टोकन बुकिंग**\n• **अनाज गुणवत्ता एवं नमी (Moisture) मानक**\n• **बीज, खाद एवं फसल रोग प्रबंधन**\nमें तुरंत सहायता कर सकता हूँ। कृपया नीचे दिए विकल्पों में से चुनें या प्रश्न लिखें:`;
+      } else if (selectedChatLang === 'en') {
+        welcomeText = `Hello ${currentUser?.name || 'Farmer Friend'}! 🙏🌾\n\nI am your **Shetkari Raja AI Agri Assistant**. I can instantly help you with:\n• **MSP Rates & Live APMC Spot Market Prices**\n• **Online Mandi Arrival Token Booking**\n• **FCI Grain Quality & Permissible Moisture Standards**\n• **Seed, Fertilizer & Crop Disease Guidance**\nSelect a quick option below or type your question:`;
+      } else {
+        welcomeText = `नमस्कार ${currentUser?.name || 'शेतकरी बांधवांनो'}! 🙏🌾\n\nमी **शेतकरी राजा AI कृषी सहाय्यक** आहे. मी तुम्हाला:\n• **हमीभाव (MSP) व थेट बाजारभाव**\n• **मंडी आवक टोकन बुकिंग**\n• **धान्य गुणवत्ता व आर्द्रता (Moisture) मानके**\n• **बियाणे, खते व पीक रोग सल्ला**\nयामध्ये त्वरित मदत करू शकतो. खालील पर्यायांमधून निवडा किंवा प्रश्न टाईप करा:`;
+      }
     }
-  ];
+
+    return [
+      {
+        id: 'msg-welcome-1',
+        sender: 'bot',
+        text: welcomeText,
+        timestamp: 'आत्ताच',
+        actionUrl: isMerchant ? '/mandiProcurement/stacking' : '/mandiProcurement/tokenBooking',
+        actionLabel: isMerchant ? 'डेपो शेड व स्टॅक तपासा ➔' : 'नवीन टोकन बुक करा ➔',
+        actionIcon: isMerchant ? 'stacking' : 'token'
+      }
+    ];
+  };
 
   const [messages, setMessages] = useState<ChatMessage[]>(getInitialMessages);
 
-  // Quick Suggestion Chips
-  const suggestionChips = isMerchant
-    ? [
+  // Re-generate welcome message on language change if only welcome message exists
+  useEffect(() => {
+    setMessages(prev => {
+      if (prev.length <= 1) {
+        return getInitialMessages();
+      }
+      return prev;
+    });
+  }, [selectedChatLang]);
+
+  // Multilingual Suggestion Chips
+  const getSuggestionChips = () => {
+    if (isMerchant) {
+      if (selectedChatLang === 'hi') {
+        return [
+          { label: '🏢 शेड एवं स्टैक क्षमता कैसे जांचें?', query: 'डिपो में शेड और स्टैक भंडारण के नियम क्या हैं?' },
+          { label: '📋 लंबित टोकन स्वीकृति सूची', query: 'मंडी से आने वाले ट्रकों की लंबित स्वीकृति सूची कैसे देखें?' },
+          { label: '💧 डिपो के लिए नमी सीमा (FAQ)', query: 'एफसीआई गोदाम में गेहूं भंडारण के लिए अधिकतम नमी कितनी होनी चाहिए?' },
+          { label: '📊 DSR रिपोर्ट कैसे बनाएं?', query: 'Daily Statement of Receipt (DSR) रिपोर्ट कैसे देखें?' },
+          { label: '⚖️ आज के लाइव APMC भाव', query: 'विभिन्न मंडियों के आज के हाजिर भाव क्या हैं?' }
+        ];
+      }
+      if (selectedChatLang === 'en') {
+        return [
+          { label: '🏢 How to check shed & stack capacity?', query: 'What are depot shed and stacking storage guidelines?' },
+          { label: '📋 Pending truck approval list', query: 'How to view pending token approvals from Mandi?' },
+          { label: '💧 Permissible storage moisture (FAQ)', query: 'What is maximum grain moisture for FCI warehouse receipt?' },
+          { label: '📊 Daily Statement of Receipt (DSR)', query: 'How to generate Daily Statement of Receipt (DSR) report?' },
+          { label: '⚖️ Live APMC spot rates', query: 'What are modal spot rates across markets today?' }
+        ];
+      }
+      return [
         { label: '🏢 शेड व स्टॅक क्षमता कशी तपासावी?', query: 'डेपोमध्ये शेड आणि स्टॅक साठवणूक नियम काय आहेत?' },
         { label: '📋 प्रलंबित टोकन मंजुरी यादी', query: 'मंडीमधून येणाऱ्या ट्रकची प्रलंबित टोकन मंजुरी कशी तपासावी?' },
         { label: '💧 गोदामासाठी आर्द्रता मर्यादा (FAQ)', query: 'एफसीआय गोदामात गहू साठवणुकीसाठी जास्तीत जास्त आर्द्रता किती चालते?' },
         { label: '📊 DSR अहवाल कसा तयार करावा?', query: 'Daily Statement of Receipt (DSR) अहवाल कसा पाहायचा?' },
         { label: '⚖️ आजचे लाईव्ह APMC दर', query: 'विविध बाजारांमधील आजचे सरासरी स्पॉट भाव काय आहेत?' }
-      ]
-    : [
-        { label: '🌾 गव्हाचा आजचा MSP हमीभाव किती?', query: 'गव्हाचा २०२४-२५ चा सरकारी हमीभाव (MSP) किती आहे?' },
-        { label: '📅 नवीन टोकन कसे बुक करायचे?', query: 'मंडीत धान्य आणण्यासाठी टोकन कसे बुक करायचे?' },
-        { label: '💧 आर्द्रतेची (Moisture) कमाल मर्यादा काय?', query: 'एफसीआय गुणवत्ता तपासणीमध्ये आर्द्रतेची कमाल मर्यादा किती आहे?' },
-        { label: '🌱 हरभरा व सोयाबीन खतांचे नियोजन', query: 'हरभरा आणि सोयाबीन पिकासाठी खतांचे योग्य प्रमाण काय आहे?' },
-        { label: '⚡ लाईव्ह APMC थेट बाजारभाव', query: 'जवळच्या मंडयांमधील आजचे थेट बाजारभाव दाखवा' },
-        { label: '🔬 AI धान्य गुणवत्ता स्कॅनर', query: 'AI गुणवत्ता ग्रेडर कसे काम करते?' }
       ];
+    }
+
+    // Farmer suggestions
+    if (selectedChatLang === 'hi') {
+      return [
+        { label: '🌾 गेहूं का आज का समर्थन मूल्य (MSP) कितना है?', query: 'गेहूं का 2024-25 का सरकारी समर्थन मूल्य (MSP) कितना है?' },
+        { label: '📅 नया खरीद टोकन कैसे बुक करें?', query: 'मंडी में उपज लाने हेतु टोकन कैसे बुक करें?' },
+        { label: '💧 नमी (Moisture) की अधिकतम सीमा क्या है?', query: 'एफसीआई गुणवत्ता जांच में अधिकतम नमी सीमा कितनी है?' },
+        { label: '🌱 चना एवं सोयाबीन खाद प्रबंधन', query: 'चना और सोयाबीन फसल के लिए उर्वरक की अनुशंसित मात्रा क्या है?' },
+        { label: '⚡ लाइव एपीएमसी हाजिर भाव', query: 'निकटतम मंडियों के आज के लाइव भाव दिखाएं' },
+        { label: '🔬 एआई अनाज गुणवत्ता स्कैनर', query: 'एआई गुणवत्ता ग्रेडर कैसे कार्य करता है?' }
+      ];
+    }
+    if (selectedChatLang === 'en') {
+      return [
+        { label: "🌾 What is today's Wheat MSP rate?", query: 'What is the official 2024-25 Wheat Minimum Support Price (MSP)?' },
+        { label: '📅 How to book a new Mandi token?', query: 'How do I book an arrival token to sell wheat at the Mandi?' },
+        { label: '💧 What is the maximum permissible moisture?', query: 'What is the FCI FAQ moisture limit for grain acceptance?' },
+        { label: '🌱 Gram & Soyabean fertilizer schedule', query: 'What is the recommended fertilizer schedule for Gram and Soybean?' },
+        { label: '⚡ Live APMC spot prices', query: 'Show me today live spot market prices for major APMCs' },
+        { label: '🔬 AI computer vision grain grader', query: 'How does AI grain quality grading work?' }
+      ];
+    }
+    return [
+      { label: '🌾 गव्हाचा आजचा MSP हमीभाव किती?', query: 'गव्हाचा २०२४-२५ चा सरकारी हमीभाव (MSP) किती आहे?' },
+      { label: '📅 नवीन टोकन कसे बुक करायचे?', query: 'मंडीत धान्य आणण्यासाठी टोकन कसे बुक करायचे?' },
+      { label: '💧 आर्द्रतेची (Moisture) कमाल मर्यादा काय?', query: 'एफसीआय गुणवत्ता तपासणीमध्ये आर्द्रतेची कमाल मर्यादा किती आहे?' },
+      { label: '🌱 हरभरा व सोयाबीन खतांचे नियोजन', query: 'हरभरा आणि सोयाबीन पिकासाठी खतांचे योग्य प्रमाण काय आहे?' },
+      { label: '⚡ लाईव्ह APMC थेट बाजारभाव', query: 'जवळच्या मंडयांमधील आजचे थेट बाजारभाव दाखवा' },
+      { label: '🔬 AI धान्य गुणवत्ता स्कॅनर', query: 'AI गुणवत्ता ग्रेडर कसे काम करते?' }
+    ];
+  };
+
+  const suggestionChips = getSuggestionChips();
 
   // Auto-scroll to bottom of chat
   useEffect(() => {
@@ -118,6 +200,21 @@ export const AiChatbotWidget: React.FC<AiChatbotWidgetProps> = ({ onNavigate }) 
     return () => window.removeEventListener('open-ai-chat', handleOpenChat);
   }, []);
 
+  const bcpMap: Record<string, string> = {
+    mr: 'mr-IN',
+    hi: 'hi-IN',
+    pa: 'pa-IN',
+    gu: 'gu-IN',
+    te: 'te-IN',
+    ta: 'ta-IN',
+    kn: 'kn-IN',
+    ml: 'ml-IN',
+    bn: 'bn-IN',
+    or: 'or-IN',
+    as: 'as-IN',
+    en: 'en-IN'
+  };
+
   // Text to Speech playback
   const speakText = (text: string) => {
     if (!ttsEnabled || !window.speechSynthesis) return;
@@ -125,8 +222,8 @@ export const AiChatbotWidget: React.FC<AiChatbotWidgetProps> = ({ onNavigate }) 
       window.speechSynthesis.cancel();
       const cleanText = text.replace(/[*#_•]/g, '').replace(/👉.*$/, '');
       const utterance = new SpeechSynthesisUtterance(cleanText);
-      utterance.lang = selectedChatLang === 'mr' ? 'mr-IN' : selectedChatLang === 'hi' ? 'hi-IN' : 'en-IN';
-      utterance.rate = 1.0;
+      utterance.lang = bcpMap[selectedChatLang] || 'hi-IN';
+      utterance.rate = 0.95;
       window.speechSynthesis.speak(utterance);
     } catch (e) {
       console.warn('Speech synthesis error:', e);
@@ -149,7 +246,7 @@ export const AiChatbotWidget: React.FC<AiChatbotWidgetProps> = ({ onNavigate }) 
 
     try {
       const recognition = new SpeechRecognition();
-      recognition.lang = selectedChatLang === 'mr' ? 'mr-IN' : selectedChatLang === 'hi' ? 'hi-IN' : 'en-IN';
+      recognition.lang = bcpMap[selectedChatLang] || 'hi-IN';
       recognition.continuous = false;
       recognition.interimResults = false;
 
@@ -440,33 +537,29 @@ export const AiChatbotWidget: React.FC<AiChatbotWidgetProps> = ({ onNavigate }) 
           <div className="bg-emerald-50 px-3 py-1.5 border-b border-emerald-100 flex items-center justify-between text-xs select-none">
             <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-900">
               <span className="text-[10px] text-gray-500 font-normal">भाषा:</span>
-              <button
-                type="button"
-                onClick={() => setSelectedChatLang('mr')}
-                className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                  selectedChatLang === 'mr' ? 'bg-[#0F623D] text-white shadow-xs' : 'text-gray-600 hover:bg-white'
-                }`}
-              >
-                मराठी
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedChatLang('hi')}
-                className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                  selectedChatLang === 'hi' ? 'bg-[#0F623D] text-white shadow-xs' : 'text-gray-600 hover:bg-white'
-                }`}
-              >
-                हिंदी
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedChatLang('en')}
-                className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                  selectedChatLang === 'en' ? 'bg-[#0F623D] text-white shadow-xs' : 'text-gray-600 hover:bg-white'
-                }`}
-              >
-                English
-              </button>
+              {[
+                { code: 'mr', label: 'मराठी' },
+                { code: 'hi', label: 'हिंदी' },
+                { code: 'pa', label: 'ਪੰਜਾਬੀ' },
+                { code: 'gu', label: 'ગુજરાતી' },
+                { code: 'en', label: 'EN' }
+              ].map(item => (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => {
+                    setSelectedChatLang(item.code as SupportedLanguage);
+                    setLanguage(item.code as SupportedLanguage);
+                  }}
+                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all ${
+                    selectedChatLang === item.code 
+                      ? 'bg-[#0F623D] text-white shadow-xs' 
+                      : 'text-gray-600 hover:bg-white'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
 
             <button

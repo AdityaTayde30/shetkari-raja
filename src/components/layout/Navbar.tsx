@@ -15,12 +15,16 @@ import {
   MapPin,
   Globe,
   ChevronDown,
-  Check,
-  Sparkles,
-  Bot
+  Check, 
+  Sparkles, 
+  Bot,
+  Volume2,
+  VolumeX,
+  SlidersHorizontal
 } from 'lucide-react';
 import { FciLogo } from '../common/FciLogo';
 import { NotificationsDropdown } from './NotificationsDropdown';
+import { AdvancedLanguageModal } from '../common/AdvancedLanguageModal';
 import { useProcurement } from '../../context/ProcurementContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { SupportedLanguage } from '../../i18n/translations';
@@ -32,7 +36,16 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) => {
   const { currentUser, logout, switchRole, resetDemoData, activeMandi } = useProcurement();
-  const { currentLanguage, setLanguage, t, supportedLanguages, currentLanguageMeta } = useLanguage();
+  const { 
+    currentLanguage, 
+    setLanguage, 
+    t, 
+    supportedLanguages, 
+    currentLanguageMeta,
+    isSpeaking,
+    readCurrentScreen,
+    setIsAdvancedModalOpen
+  } = useLanguage();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -137,7 +150,58 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-900 animate-pulse"></span>
         </button>
 
-        {/* Multi-Language Selector Dropdown (12 Indian Languages) */}
+        {/* Audio Screen Speaker (वाचन सहाय्यक / Listen to Screen) */}
+        <button
+          onClick={readCurrentScreen}
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold transition-all shadow-sm border ${
+            isSpeaking
+              ? 'bg-red-500 hover:bg-red-600 text-white border-red-400 animate-pulse'
+              : 'bg-white/10 hover:bg-white/20 text-white border-white/20'
+          }`}
+          title={isSpeaking ? 'वाचन थांबवा (Stop Speech)' : 'सध्याची स्क्रीन ऐका (Listen to Screen)'}
+        >
+          {isSpeaking ? (
+            <>
+              <VolumeX className="w-3.5 h-3.5 text-white" />
+              <span className="hidden sm:inline text-[11px]">थांबवा</span>
+            </>
+          ) : (
+            <>
+              <Volume2 className="w-3.5 h-3.5 text-amber-300" />
+              <span className="hidden sm:inline text-[11px]">ऐका</span>
+            </>
+          )}
+        </button>
+
+        {/* Quick Language Switcher Pills (1-Click Instant Switching) */}
+        <div className="hidden xl:flex items-center gap-1 bg-black/20 p-0.5 rounded-lg border border-white/10">
+          {[
+            { code: 'mr', label: 'मराठी', flag: '🚩' },
+            { code: 'hi', label: 'हिंदी', flag: '🇮🇳' },
+            { code: 'pa', label: 'ਪੰਜਾਬੀ', flag: '🌾' },
+            { code: 'gu', label: 'ગુજરાતી', flag: '🦁' },
+            { code: 'en', label: 'EN', flag: '🌐' }
+          ].map(quick => {
+            const isCur = currentLanguage === quick.code;
+            return (
+              <button
+                key={quick.code}
+                onClick={() => setLanguage(quick.code as SupportedLanguage)}
+                className={`px-2 py-0.5 rounded text-[11px] font-bold transition-all flex items-center gap-1 ${
+                  isCur
+                    ? 'bg-amber-400 text-gray-950 shadow-sm font-extrabold ring-1 ring-amber-300'
+                    : 'text-emerald-100 hover:text-white hover:bg-white/10'
+                }`}
+                title={`Switch to ${quick.label}`}
+              >
+                <span>{quick.flag}</span>
+                <span>{quick.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Multi-Language Selector Dropdown + Advanced Hub Trigger */}
         <div className="relative">
           <button 
             onClick={() => setShowLangMenu(!showLangMenu)}
@@ -150,13 +214,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           </button>
 
           {showLangMenu && (
-            <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-gray-200 text-gray-800 py-2 z-50 text-xs max-h-96 overflow-y-auto">
+            <div className="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-2xl border border-gray-200 text-gray-800 py-2 z-50 text-xs max-h-96 overflow-y-auto">
               <div className="px-3 py-1.5 border-b border-gray-100 bg-gray-50 flex items-center justify-between">
                 <span className="font-bold text-gray-700 text-[11px] uppercase tracking-wider flex items-center gap-1">
                   <Globe className="w-3.5 h-3.5 text-[#0F623D]" />
                   {t('selectLanguage', 'भारतीय भाषा निवडा (Languages)')}
                 </span>
                 <span className="text-[10px] text-gray-400 font-semibold">12 Languages</span>
+              </div>
+
+              {/* Button to open Full Advanced Multilingual Hub */}
+              <div className="p-2 border-b border-gray-100 bg-emerald-50/50">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowLangMenu(false);
+                    setIsAdvancedModalOpen(true);
+                  }}
+                  className="w-full py-1.5 px-3 bg-[#0F623D] hover:bg-[#0A4A2D] text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-amber-300" />
+                  <span>प्रगत भाषा व व्हॉइस नियंत्रण कक्ष उघडा</span>
+                </button>
               </div>
 
               <div className="py-1">
@@ -189,12 +268,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           )}
         </div>
 
-        {/* Accessibility */}
+        {/* Accessibility / Advanced Settings */}
         <button 
+          onClick={() => setIsAdvancedModalOpen(true)}
           className="p-1.5 hover:bg-white/10 rounded-md transition-colors"
-          title="Accessibility Settings"
+          title="प्रगत भाषा व व्हॉइस सेटिंग्ज (Advanced Language Hub)"
         >
-          <Accessibility className="w-4 h-4 opacity-90" />
+          <Accessibility className="w-4 h-4 text-amber-300" />
         </button>
 
         {/* Notifications with Live Badge */}
@@ -300,6 +380,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           )}
         </div>
       </div>
+
+      {/* Advanced Multilingual & Voice Control Center Modal */}
+      <AdvancedLanguageModal />
     </header>
   );
 };

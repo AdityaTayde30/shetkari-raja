@@ -31,6 +31,7 @@ import { useProcurement, USERS } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
 import { NotificationsDropdown } from '../components/layout/NotificationsDropdown';
 import { AdvancedLanguageModal } from '../components/common/AdvancedLanguageModal';
+import { PwaInstallModal } from '../components/common/PwaInstallModal';
 import { SupportedLanguage } from '../i18n/translations';
 import { UserRole } from '../types';
 import { Footer } from '../components/layout/Footer';
@@ -53,6 +54,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
     setIsAdvancedModalOpen
   } = useLanguage();
   const [showLangMenu, setShowLangMenu] = useState(false);
+  const [showPwaModal, setShowPwaModal] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [unreadCount, setUnreadCount] = useState(47);
 
@@ -258,6 +260,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
                 <span className="hidden sm:inline text-[11px]">स्क्रीन ऐका</span>
               </>
             )}
+          </button>
+
+          {/* Mobile App Install Button */}
+          <button
+            type="button"
+            onClick={() => setShowPwaModal(true)}
+            className="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 rounded-lg text-gray-950 font-black text-xs flex items-center gap-1.5 transition-all shadow-md active:scale-95 ring-1 ring-amber-300"
+            title="मोबाईलवर अ‍ॅप इन्स्टॉल करा (Install Mobile App)"
+          >
+            <Smartphone className="w-4 h-4 text-gray-950" />
+            <span className="hidden sm:inline">मोबाईल अ‍ॅप इन्स्टॉल करा</span>
+            <span className="sm:hidden">अ‍ॅप</span>
           </button>
 
           {/* Multi-Language Dropdown */}
@@ -970,6 +984,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
 
       {/* Advanced Multilingual & Voice Control Center Modal */}
       <AdvancedLanguageModal />
+
+      {/* PWA Mobile App Install Modal */}
+      <PwaInstallModal isOpen={showPwaModal} onClose={() => setShowPwaModal(false)} />
 
       <Footer onNavigate={onNavigate} />
     </div>

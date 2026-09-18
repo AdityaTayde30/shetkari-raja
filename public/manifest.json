@@ -1,0 +1,67 @@
+{
+  "name": "शेतकरी राजा - Mandi Procurement & Agro Logistics",
+  "short_name": "शेतकरी राजा",
+  "description": "अखिल भारतीय शेतकरी हमीभाव खरेदी, कृषी वाहतूक, थेट APMC बाजारभाव व मंडी व्यवस्थापन पोर्टल",
+  "start_url": "/?source=pwa",
+  "id": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "window-controls-overlay"],
+  "background_color": "#0F623D",
+  "theme_color": "#0F623D",
+  "orientation": "portrait-primary",
+  "lang": "mr-IN",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "agriculture", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live APMC Spot Rates",
+      "short_name": "बाजार भाव",
+      "description": "थेट APMC बाजार भाव तपासा",
+      "url": "/#/liveMandiPrices",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Krishi Transport",
+      "short_name": "कृषी वाहतूक",
+      "description": "शेतशिवार ते मंडी वाहन बुकिंग",
+      "url": "/#/transport",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Quality Grader",
+      "short_name": "AI प्रत",
+      "description": "धान्य गुणवत्ता स्कॅनर",
+      "url": "/#/innovation/qualityGrading",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Krishi Advisory",
+      "short_name": "कृषी सल्ला",
+      "description": "बियाणे व खते मार्गदर्शन",
+      "url": "/#/innovation/agriAdvisor",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

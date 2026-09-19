@@ -105,10 +105,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <>
       {/* 1. PERSISTENT COMPACT SIDE DASHBOARD RAIL (Always visible on mobile, and visible on desktop when collapsed) */}
       <aside 
-        className={`
-          w-14 md:w-16 bg-[#093D25] text-white fixed top-14 bottom-0 left-0 z-30 flex flex-col justify-between items-center py-2 select-none border-r border-[#072F1D] shadow-md transition-all duration-200
-          ${isOpen ? 'hidden md:hidden' : 'flex'}
-        `}
+        className="w-14 md:w-16 bg-[#093D25] text-white fixed top-14 bottom-0 left-0 z-30 flex flex-col justify-between items-center py-2 select-none border-r border-[#072F1D] shadow-md transition-all duration-200"
       >
         <div className="flex flex-col items-center space-y-1.5 w-full">
           {/* Menu Expand Trigger */}

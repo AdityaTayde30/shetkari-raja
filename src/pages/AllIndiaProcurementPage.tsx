@@ -174,7 +174,7 @@ export const AllIndiaProcurementPage: React.FC<{ onNavigate: (route: string) => 
               />
             </div>
 
-            <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-md text-xs font-medium">
+            <div className="flex flex-wrap items-center gap-1 bg-gray-100 p-1 rounded-md text-xs font-medium max-w-full">
               {['All', 'North', 'West', 'South', 'Central', 'East'].map(zone => (
                 <button
                   key={zone}
@@ -274,7 +274,7 @@ export const AllIndiaProcurementPage: React.FC<{ onNavigate: (route: string) => 
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-md text-xs font-medium">
+          <div className="flex flex-wrap items-center gap-1.5 bg-gray-100 p-1 rounded-md text-xs font-medium max-w-full">
             {['All', 'Cereal', 'Pulse', 'Oilseed', 'Commercial'].map(cat => (
               <button
                 key={cat}

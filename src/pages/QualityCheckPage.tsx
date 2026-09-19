@@ -75,7 +75,7 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
         </button>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-8 w-full max-w-full overflow-hidden">
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Row 1: Token select & farmer meta */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -208,13 +208,13 @@ export const QualityCheckPage: React.FC<{ onNavigate: (route: string) => void }>
           </div>
 
           {/* Quality Parameter Limits Table (matching frame_135s.jpg & 150s.jpg) */}
-          <div className="border border-gray-200 rounded overflow-hidden">
+          <div className="border border-gray-200 rounded overflow-x-auto w-full max-w-full">
             <table className="w-full text-xs">
               <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
                 <tr>
                   <th className="p-2.5 text-left">{t('qualityParameter', 'QUALITY PARAMETER')}</th>
-                  <th className="p-2.5 text-center w-36">{t('maxValue', 'MAX VALUE(%)')}</th>
-                  <th className="p-2.5 text-center w-48">{t('analysisResult', 'ANALYSIS RESULT(%)')}</th>
+                  <th className="p-2.5 text-center min-w-[90px]">{t('maxValue', 'MAX VALUE(%)')}</th>
+                  <th className="p-2.5 text-center min-w-[120px]">{t('analysisResult', 'ANALYSIS RESULT(%)')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">

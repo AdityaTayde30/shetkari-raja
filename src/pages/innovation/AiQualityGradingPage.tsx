@@ -387,7 +387,7 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
           <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
             {/* Viewport Header & Mode Tabs */}
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-gray-100">
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 max-w-full">
                 <button
                   onClick={() => {
                     stopCamera();

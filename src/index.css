@@ -13,6 +13,12 @@
   body {
     @apply bg-[#F5F7F6] text-gray-800 font-sans;
   }
+  table {
+    max-width: 100%;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    max-width: 100%;
+  }
 }
 
 /* Custom styles for official Anna Darpan look */

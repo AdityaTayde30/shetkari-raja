@@ -82,20 +82,20 @@ export const GovtAnalyticsPage: React.FC = () => {
       </div>
 
       {/* District Performance Table */}
-      <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-6 space-y-4">
+      <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-4 sm:p-6 space-y-4 w-full max-w-full overflow-hidden">
         <div className="flex justify-between items-center border-b pb-3">
           <h3 className="font-bold text-gray-800 text-sm">{t('districtProcurementTracking', 'District-Wise Procurement Tracking (Haryana Region)')}</h3>
           <span className="text-xs text-gray-400">Updated Hourly via InnerTube API</span>
         </div>
 
-        <div className="overflow-x-auto border border-gray-200 rounded">
+        <div className="overflow-x-auto border border-gray-200 rounded w-full max-w-full">
           <table className="w-full text-xs">
             <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
               <tr>
                 <th className="p-3 text-left">{t('district', 'District')}</th>
                 <th className="p-3 text-center">{t('seasonTarget', 'Season Target (LMT)')}</th>
                 <th className="p-3 text-center">{t('actualProcured', 'Actual Procured (LMT)')}</th>
-                <th className="p-3 text-left w-64">{t('completionProgress', 'Completion Progress')}</th>
+                <th className="p-3 text-left min-w-[120px] max-w-xs">{t('completionProgress', 'Completion Progress')}</th>
                 <th className="p-3 text-center">{t('status', 'Status')}</th>
               </tr>
             </thead>

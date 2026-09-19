@@ -223,26 +223,8 @@ const INITIAL_DEPOT_RECEIPTS: DepotReceipt[] = [
 const ProcurementContext = createContext<ProcurementContextType | undefined>(undefined);
 
 export const ProcurementProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return sessionStorage.getItem('shetkari_auth_session') === 'true';
-  });
-
-  const [currentUser, setCurrentUser] = useState<User | null>(() => {
-    const isAuth = sessionStorage.getItem('shetkari_auth_session') === 'true';
-    if (!isAuth) {
-      return null;
-    }
-    const savedRole = (sessionStorage.getItem('shetkari_auth_role') as UserRole) || 'farmer';
-    const savedUserStr = sessionStorage.getItem('shetkari_auth_user');
-    if (savedUserStr) {
-      try {
-        return JSON.parse(savedUserStr);
-      } catch {
-        // fallback
-      }
-    }
-    return USERS[savedRole] || USERS.farmer;
-  });
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   
   const [tokens, setTokens] = useState<MandiToken[]>(() => {
     const saved = localStorage.getItem(`${STORAGE_KEY}_tokens`);

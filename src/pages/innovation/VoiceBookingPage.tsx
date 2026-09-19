@@ -182,11 +182,11 @@ export const VoiceBookingPage: React.FC<{ onNavigate: (route: string) => void }>
       </div>
 
       {/* Language Selector Bar */}
-      <div className="bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex items-center justify-between gap-3 overflow-x-auto">
+      <div className="bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 max-w-full">
         <span className="text-xs font-bold text-gray-700 flex items-center gap-1.5 flex-shrink-0">
           <Languages className="w-4 h-4 text-[#0F623D]" /> {t('selectLanguage', 'Select Language:')}
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-w-full">
           {LANGUAGES.map(l => (
             <button
               key={l.code}

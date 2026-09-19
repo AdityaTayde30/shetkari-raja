@@ -117,7 +117,7 @@ export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = 
         </div>
       )}
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 space-y-4">
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 space-y-4 w-full max-w-full overflow-hidden">
         {/* Search */}
         <div className="relative max-w-sm">
           <Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -131,7 +131,7 @@ export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = 
         </div>
 
         {/* Table */}
-        <div className="overflow-x-auto border border-gray-200 rounded">
+        <div className="overflow-x-auto border border-gray-200 rounded w-full max-w-full">
           <table className="w-full text-xs">
             <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
               <tr>

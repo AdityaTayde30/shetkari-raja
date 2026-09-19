@@ -284,15 +284,15 @@ export const DepotRecordQualityPage: React.FC<{ onNavigate: (route: string) => v
         <p className="text-xs text-gray-500">{t('recordQualitySubtitle', 'Depot Lab Technical Assistant Grain Assessment Confirmation')}</p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-8 w-full max-w-full overflow-hidden">
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="border border-gray-200 rounded overflow-hidden">
+          <div className="border border-gray-200 rounded overflow-x-auto w-full max-w-full">
             <table className="w-full text-xs">
               <thead className="bg-[#CFE6D8] text-gray-900 font-bold uppercase">
                 <tr>
                   <th className="p-2.5 text-left">{t('qualityParam', 'QUALITY PARAMETER')}</th>
-                  <th className="p-2.5 text-center w-36">{t('maxVal', 'MAX VALUE(%)')}</th>
-                  <th className="p-2.5 text-center w-48">{t('analysisResult', 'ANALYSIS RESULT(%)')}</th>
+                  <th className="p-2.5 text-center min-w-[90px]">{t('maxVal', 'MAX VALUE(%)')}</th>
+                  <th className="p-2.5 text-center min-w-[120px]">{t('analysisResult', 'ANALYSIS RESULT(%)')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -767,7 +767,7 @@ export const DepotDsrReportPage: React.FC<{ onNavigate: (route: string) => void 
         </div>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 md:p-8 w-full max-w-full overflow-hidden">
         {/* Report Header (matching frame_560s.jpg) */}
         <div className="text-center pb-4 mb-4 border-b">
           <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wide">

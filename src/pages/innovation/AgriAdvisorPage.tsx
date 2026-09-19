@@ -215,7 +215,7 @@ export const AgriAdvisorPage: React.FC = () => {
         </div>
 
         {/* Quick Presets Strip */}
-        <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 text-xs">
+        <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 text-xs w-full max-w-full">
           <span className="text-emerald-200 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0">
             <Sliders className="w-3.5 h-3.5 text-amber-300" /> {t('quickPresets', 'झटपट नमुना (Presets):')}
           </span>

@@ -45,7 +45,9 @@ import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 export const App: React.FC = () => {
   const { isAuthenticated } = useProcurement();
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
-    return window.location.hash.replace('#', '') || '/home';
+    const hash = window.location.hash.replace('#', '');
+    if (hash.startsWith('/admin')) return hash;
+    return '/login';
   });
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
@@ -173,7 +175,7 @@ export const App: React.FC = () => {
         />
 
         <main 
-          className={`flex-1 w-[calc(100%-3.5rem)] md:w-auto max-w-full overflow-x-hidden p-3 sm:p-6 md:p-8 pb-12 transition-all duration-200 ${
+          className={`flex-1 min-w-0 w-[calc(100%-3.5rem)] md:w-auto max-w-full overflow-x-hidden p-3 sm:p-6 md:p-8 pb-12 transition-all duration-200 ${
             sidebarOpen ? 'ml-14 md:ml-64' : 'ml-14 md:ml-16'
           }`}
         >

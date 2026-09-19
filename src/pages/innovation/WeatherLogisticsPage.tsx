@@ -110,14 +110,14 @@ export const WeatherLogisticsPage: React.FC = () => {
         </div>
 
         {/* Mandi Selector */}
-        <div className="flex items-center gap-3 bg-white/10 p-2 rounded-xl backdrop-blur-sm border border-white/20">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 bg-white/10 p-2 rounded-xl backdrop-blur-sm border border-white/20 max-w-full">
           <MapPin className="w-4 h-4 text-amber-300" />
-          <div>
+          <div className="min-w-0 flex-1">
             <span className="block text-[9px] uppercase tracking-wider text-emerald-200 font-bold">{t('selectMandiYard', 'Select Mandi Yard')}:</span>
             <select
               value={selectedMandiId}
               onChange={e => setSelectedMandiId(e.target.value)}
-              className="bg-transparent text-white font-bold text-sm outline-none cursor-pointer pr-4"
+              className="bg-transparent text-white font-bold text-sm outline-none cursor-pointer pr-4 max-w-[200px] sm:max-w-none truncate w-full"
             >
               {SUPPORTED_MANDI_LOCATIONS.map(m => (
                 <option key={m.id} value={m.id} className="text-gray-900 bg-white font-medium">

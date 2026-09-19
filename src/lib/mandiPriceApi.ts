@@ -107,10 +107,9 @@ async function fetchGovMandiData(filters?: {
 
   const queryString = queryParams.toString();
 
-  // Array of endpoints to try: 1. Vite Proxy, 2. Direct data.gov.in
+  // Use proxy endpoint (avoids browser CORS restrictions on data.gov.in)
   const endpointsToTry = [
-    `${PROXY_BASE}?${queryString}`,
-    `${DIRECT_BASE}?${queryString}`
+    `${PROXY_BASE}?${queryString}`
   ];
 
   for (const url of endpointsToTry) {
@@ -131,9 +130,8 @@ async function fetchGovMandiData(filters?: {
 
       const data = await res.json();
 
-      // If data.gov.in responded with rate limit or error, move to fallback
+      // If data.gov.in responded with rate limit or error, use fallback without logging errors
       if (data.error || !data.records || !Array.isArray(data.records)) {
-        console.warn('data.gov.in rate note:', data.error || data.message);
         continue;
       }
 

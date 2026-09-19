@@ -28,7 +28,9 @@ import {
   Shield,
   Bot,
   Sparkles,
-  X
+  X,
+  ChevronsRight,
+  Menu
 } from 'lucide-react';
 import { DecorativeSwoosh } from '../common/FciLogo';
 import { useLanguage } from '../../context/LanguageContext';
@@ -39,13 +41,15 @@ interface SidebarProps {
   isOpen: boolean;
   onNavigate: (route: string) => void;
   onClose?: () => void;
+  onToggle?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   currentRoute,
   isOpen,
   onNavigate,
-  onClose
+  onClose,
+  onToggle
 }) => {
   const { t } = useLanguage();
   const { currentUser } = useProcurement();
@@ -65,6 +69,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const isActive = (route: string) => currentRoute === route;
 
+  const farmerRailItems = [
+    { route: '/home', icon: <Home className="w-5 h-5" />, title: t('home', 'मुख्यपृष्ठ (Home)') },
+    { route: '/allIndiaProcurement', icon: <Globe className="w-5 h-5" />, title: t('allIndiaHub', 'अखिल भारतीय खरेदी केंद्र') },
+    { route: '/liveMandiPrices', icon: <Scale className="w-5 h-5" />, title: t('spotPrices', 'थेट बाजार भाव (APMC Spot Rates)') },
+    { route: '/mandiProcurement/tokenBooking', icon: <Store className="w-5 h-5" />, title: t('mandiProcurement', 'मंडी खरेदी प्रक्रिया') },
+    { route: '/innovation/qualityGrading', icon: <CheckCircle2 className="w-5 h-5" />, title: t('aiQualityGrader', 'AI गुणवत्ता तपासणी (FAQ)') },
+    { route: '/mandiProcurement/createToken', icon: <PackageCheck className="w-5 h-5" />, title: t('depotReceipt', 'मंडी / एजन्सी पावती') },
+    { route: '/innovation/agriAdvisor', icon: <Sprout className="w-5 h-5" />, title: t('aiKrishiAdvisor', 'AI कृषी सल्ला (Advisor)') },
+    { route: '/transport', icon: <Truck className="w-5 h-5" />, title: t('transportLogistics', 'कृषी वाहतूक व लॉजिस्टिक्स') }
+  ];
+
+  const merchantRailItems = [
+    { route: '/home', icon: <Home className="w-5 h-5" />, title: t('home', 'मुख्यपृष्ठ (Home)') },
+    { route: '/allIndiaProcurement', icon: <Globe className="w-5 h-5" />, title: t('allIndiaHub', 'अखिल भारतीय खरेदी केंद्र') },
+    { route: '/liveMandiPrices', icon: <Scale className="w-5 h-5" />, title: t('spotPrices', 'थेट बाजार भाव (APMC Spot Rates)') },
+    { route: '/mandiProcurement/stacking', icon: <Warehouse className="w-5 h-5" />, title: t('shedsAndStacks', 'डेपो शेड्स व स्टॅक्स') },
+    { route: '/mandiProcurement/tokenList', icon: <Clock className="w-5 h-5" />, title: t('pendingApprovalList', 'प्रलंबित मंजुरी यादी') },
+    { route: '/reports/depotDSRReport', icon: <FileText className="w-5 h-5" />, title: t('dsrReport', 'दैनिक पावती अहवाल (DSR)') },
+    { route: '/mandiProcurement/gatePassExit', icon: <LogOut className="w-5 h-5" />, title: t('exitGatepass', 'गेट पास व एक्झिट नोंद') },
+    { route: '/transport', icon: <Truck className="w-5 h-5" />, title: t('merchantFreightHub', 'घाऊक मालवाहतूक व फ्लीट') }
+  ];
+
+  const railItems = isMerchant ? merchantRailItems : farmerRailItems;
+
   const itemClass = (route: string) => `
     flex items-center gap-3 px-4 py-2.5 text-xs font-medium transition-all duration-150 relative cursor-pointer select-none
     ${isActive(route) 
@@ -75,19 +103,88 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      {/* Mobile Semi-transparent Backdrop Overlay */}
+      {/* 1. PERSISTENT COMPACT SIDE DASHBOARD RAIL (Always visible on mobile, and visible on desktop when collapsed) */}
+      <aside 
+        className={`
+          w-14 md:w-16 bg-[#093D25] text-white fixed top-14 bottom-0 left-0 z-30 flex flex-col justify-between items-center py-2 select-none border-r border-[#072F1D] shadow-md transition-all duration-200
+          ${isOpen ? 'hidden md:hidden' : 'flex'}
+        `}
+      >
+        <div className="flex flex-col items-center space-y-1.5 w-full">
+          {/* Menu Expand Trigger */}
+          <button
+            onClick={onToggle}
+            className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 flex items-center justify-center transition-all shadow-sm active:scale-95 mb-0.5 group"
+            title="विस्तृत साइड डॅशबोर्ड उघडा"
+          >
+            <Menu className="w-5 h-5 group-hover:scale-110 transition-transform" />
+          </button>
+
+          {/* Quick Role Dot */}
+          <div 
+            className="w-7 h-1.5 rounded-full mb-1" 
+            style={{ backgroundColor: isMerchant ? '#F59E0B' : '#10B981' }}
+            title={isMerchant ? 'व्यापारी (Merchant)' : 'शेतकरी (Farmer)'}
+          />
+
+          {/* Icons List */}
+          {railItems.map(item => {
+            const active = isActive(item.route);
+            return (
+              <button
+                key={item.route}
+                onClick={() => onNavigate(item.route)}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all relative group ${
+                  active 
+                    ? 'bg-amber-400 text-gray-950 font-extrabold shadow-md scale-105 ring-2 ring-amber-300/60' 
+                    : 'text-emerald-100 hover:text-white hover:bg-white/10'
+                }`}
+                title={item.title}
+              >
+                {item.icon}
+                {/* Active Indicator dot */}
+                {active && (
+                  <span className="absolute -right-0.5 top-1.5 w-1.5 h-1.5 rounded-full bg-emerald-950"></span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Bottom AI Bot Launcher & Expand Icon */}
+        <div className="flex flex-col items-center space-y-2 w-full pt-2 border-t border-emerald-800/40">
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
+            className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-gray-950 flex items-center justify-center shadow-md active:scale-95 ring-2 ring-amber-400/40"
+            title="शेतकरी राजा AI सहाय्यक"
+          >
+            <Bot className="w-5 h-5" />
+          </button>
+
+          <button
+            onClick={onToggle}
+            className="p-1 rounded text-emerald-300 hover:text-white transition-colors"
+            title="विस्तृत डॅशबोर्ड उघडा"
+          >
+            <ChevronsRight className="w-4 h-4" />
+          </button>
+        </div>
+      </aside>
+
+      {/* 2. FULL EXPANDED SIDEBAR / SLIDE-OUT DRAWER */}
+      {/* Mobile Semi-transparent Backdrop Overlay when Full Drawer is Open */}
       {isOpen && (
         <div 
           onClick={onClose}
-          className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-35 transition-opacity duration-200"
+          className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-200"
           title="डॅशबोर्ड बंद करा"
         />
       )}
 
       <aside 
         className={`
-          w-64 max-w-[82vw] bg-[#0F623D] text-white fixed top-14 bottom-0 left-0 overflow-y-auto z-40 flex flex-col justify-between select-none border-r border-[#0A4A2D] shadow-2xl transition-transform duration-300 ease-in-out
-          ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+          w-64 max-w-[85vw] bg-[#0F623D] text-white fixed top-14 bottom-0 left-0 overflow-y-auto z-50 flex flex-col justify-between select-none border-r border-[#0A4A2D] shadow-2xl transition-transform duration-300 ease-in-out
+          ${isOpen ? 'translate-x-0' : '-translate-x-full md:hidden'}
         `}
       >
         <div className="py-2 z-10">

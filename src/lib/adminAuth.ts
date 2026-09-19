@@ -40,7 +40,12 @@ export async function isSingleAdminRegistered(): Promise<boolean> {
     return true;
   }
 
-  // 2. Check remote Supabase database
+  // 2. Only query remote if user is on admin routes or hash includes admin
+  if (typeof window !== 'undefined' && !window.location.hash.includes('admin')) {
+    return false;
+  }
+
+  // 3. Check remote Supabase database
   try {
     const remoteAdmin = await getSupabaseAdminAccount();
     if (remoteAdmin) {

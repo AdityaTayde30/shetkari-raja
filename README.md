@@ -1,5 +1,5 @@
 # 🌾 शेतकरी राजा (Shetkari Raja)
-### National Mandi Procurement & Depot Dispatch Management System
+## National Mandi Procurement & Depot Dispatch Management System
 
 ![Shetkari Raja Mandi Procurement Portal](screenshots/github_screenshot.png)
 
@@ -52,8 +52,8 @@ A production-grade E-Procurement platform modeled after the **Food Corporation o
 
 ```bash
 # Clone the repository
-git clone <YOUR_GITHUB_REPO_URL>
-cd SIH
+git clone https://github.com/your-username/shetkari-raja.git
+cd shetkari-raja
 
 # Install dependencies
 npm install
@@ -67,7 +67,11 @@ The portal will run at `http://localhost:5173/`.
 ### Build for Production
 
 ```bash
+# Web Build
 npm run build
+
+# Android APK Build (via Capacitor)
+npm run apk:build
 ```
 
 ---
@@ -87,5 +91,6 @@ Click any of the **Quick Select Video Login Profile** buttons on the login scree
 ## 🛠️ Tech Stack
 - **Frontend**: React 18, TypeScript, Vite
 - **Styling**: Tailwind CSS, Lucide React
+- **Mobile**: Capacitor (Android)
 - **Backend & Database**: Supabase (PostgreSQL, Row Level Security)
-- **Deployment**: Vite SPA
+- **Deployment**: Vite SPA / Android App

@@ -18,8 +18,12 @@ import {
   Zap,
   Sliders,
   AlertTriangle,
-  Info
+  Info,
+  Image as ImageIcon,
+  Smartphone
 } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import { Camera as CapCamera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { useLanguage } from '../../context/LanguageContext';
 import { useProcurement } from '../../context/ProcurementContext';
 import { 
@@ -131,7 +135,40 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
     };
   }, []);
 
-  // Camera Handlers
+  // Native Mobile Camera & Gallery Handlers (Capacitor)
+  const handleNativeCamera = async (source: CameraSource = CameraSource.Camera) => {
+    setCameraError(null);
+    try {
+      const photo = await CapCamera.getPhoto({
+        quality: 90,
+        allowEditing: false,
+        resultType: CameraResultType.DataUrl,
+        source: source,
+        promptLabelHeader: 'धान्याचा फोटो निवडा',
+        promptLabelPhoto: 'गॅलरीतून निवडा',
+        promptLabelPicture: 'कॅमेऱ्याने फोटो काढा'
+      });
+      if (photo?.dataUrl) {
+        setCurrentImageSrc(photo.dataUrl);
+        setCurrentImageId(source === CameraSource.Photos ? 'gallery_photo' : 'captured_camera');
+        stopCamera();
+        setActiveMode('presets');
+        executeGrading(photo.dataUrl);
+      }
+    } catch (err: any) {
+      console.warn('Native camera capture note:', err);
+      if (err?.message && !err.message.includes('User cancelled') && !err.message.includes('cancelled')) {
+        if (!Capacitor.isNativePlatform()) {
+          setActiveMode('camera');
+          startCamera();
+        } else {
+          setCameraError('कॅमेरा उघडण्यात अडचण आली. कृपया मोबाईलमधील कॅमेरा परवानगी तपासा.');
+        }
+      }
+    }
+  };
+
+  // Camera Handlers (Web / Fallback)
   const startCamera = async () => {
     setCameraError(null);
     try {
@@ -388,6 +425,27 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
             {/* Viewport Header & Mode Tabs */}
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-gray-100">
               <div className="flex flex-wrap items-center gap-1.5 max-w-full">
+                {/* 1. Native Mobile Camera Button (Top Priority on Mobile) */}
+                <button
+                  onClick={() => handleNativeCamera(CameraSource.Camera)}
+                  className="px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-[#0F623D] hover:bg-[#0A4A2D] text-white shadow-sm active:scale-95 border border-emerald-400/40"
+                  title="मोबाईल कॅमेऱ्याने धान्याचा फोटो काढा"
+                >
+                  <Camera className="w-3.5 h-3.5 text-amber-300" />
+                  <span>📸 कॅमेऱ्याने फोटो काढा</span>
+                </button>
+
+                {/* 2. Native Photo Gallery Button */}
+                <button
+                  onClick={() => handleNativeCamera(CameraSource.Photos)}
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-[#0F623D] border border-emerald-200"
+                  title="गॅलरीतून फोटो निवडा"
+                >
+                  <ImageIcon className="w-3.5 h-3.5" />
+                  <span>🖼️ गॅलरीतून निवडा</span>
+                </button>
+
+                {/* 3. FCI Benchmarks */}
                 <button
                   onClick={() => {
                     stopCamera();
@@ -400,9 +458,10 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  <span>FCI Benchmarks</span>
+                  <span>FCI नमुने</span>
                 </button>
 
+                {/* 4. Desktop Live Webcam */}
                 <button
                   onClick={() => {
                     setActiveMode('camera');
@@ -414,17 +473,18 @@ export const AiQualityGradingPage: React.FC<{ onNavigate: (route: string) => voi
                       : 'text-gray-600 hover:bg-gray-100'
                   }`}
                 >
-                  <Camera className="w-3.5 h-3.5" />
-                  <span>Live Webcam</span>
+                  <Smartphone className="w-3.5 h-3.5" />
+                  <span>वेबकॅम</span>
                 </button>
 
+                {/* 5. Custom File Upload */}
                 <label className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   activeMode === 'upload' 
                     ? 'bg-emerald-100 text-[#0F623D]' 
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}>
                   <Upload className="w-3.5 h-3.5" />
-                  <span>{t('uploadCustomPhoto', 'Upload Photo')}</span>
+                  <span>अपलोड</span>
                   <input
                     type="file"
                     accept="image/*"

@@ -48,19 +48,23 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Skip chrome-extension, API calls, and external requests
+  // Skip chrome-extension, API calls, Vite dev modules, and external requests
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/src/')) return;
+  if (url.pathname.startsWith('/@')) return;
+  if (url.pathname.startsWith('/node_modules/')) return;
+  if (url.pathname.includes('hot-update')) return;
 
   event.respondWith(
     fetch(event.request)
       .then((response) => {
         // Cache successful responses for static assets
-        if (response.status === 200) {
+        if (response.status === 200 && response.type === 'basic') {
           const resClone = response.clone();
           caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, resClone);
-          });
+            cache.put(event.request, resClone).catch(() => {});
+          }).catch(() => {});
         }
         return response;
       })

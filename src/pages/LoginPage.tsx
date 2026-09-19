@@ -34,6 +34,7 @@ import { AdvancedLanguageModal } from '../components/common/AdvancedLanguageModa
 import { SupportedLanguage } from '../i18n/translations';
 import { UserRole } from '../types';
 import { Footer } from '../components/layout/Footer';
+import { PwaInstallModal } from '../components/common/PwaInstallModal';
 
 interface LoginPageProps {
   onLoginSuccess: () => void;
@@ -68,6 +69,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
   // Modals
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
+  const [showInstallModal, setShowInstallModal] = useState(false);
 
   // Forgot Password State
   const [forgotContact, setForgotContact] = useState('');
@@ -579,6 +581,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
               </div>
             </form>
 
+            {/* Mobile App Install Button */}
+            <div className="pt-3">
+              <button
+                type="button"
+                onClick={() => setShowInstallModal(true)}
+                className="w-full py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-[#0F623D] border border-emerald-200 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-sm active:scale-95 group"
+              >
+                <Smartphone className="w-4 h-4 text-[#0F623D] group-hover:scale-110 transition-transform" />
+                <span>📲 मोबाईलमध्ये अ‍ॅप कसे इन्स्टॉल करावे? (Install Guide)</span>
+              </button>
+            </div>
+
             <div className="mt-8 text-center text-xs text-gray-400">
               {t('App Version: 1.0', 'App Version: 1.0')} • Shetkari Raja Unified System
             </div>
@@ -970,6 +984,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
 
       {/* Advanced Multilingual & Voice Control Center Modal */}
       <AdvancedLanguageModal />
+
+      <PwaInstallModal 
+        isOpen={showInstallModal} 
+        onClose={() => setShowInstallModal(false)} 
+      />
 
       <Footer onNavigate={onNavigate} />
     </div>

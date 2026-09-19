@@ -30,7 +30,9 @@ import {
   Sparkles,
   X,
   ChevronsRight,
-  Menu
+  Menu,
+  Smartphone,
+  Download
 } from 'lucide-react';
 import { DecorativeSwoosh } from '../common/FciLogo';
 import { useLanguage } from '../../context/LanguageContext';
@@ -148,8 +150,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </div>
 
-        {/* Bottom AI Bot Launcher & Expand Icon */}
+        {/* Bottom AI Bot Launcher & App Install & Expand Icon */}
         <div className="flex flex-col items-center space-y-2 w-full pt-2 border-t border-emerald-800/40">
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent('open-pwa-install'))}
+            className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 flex items-center justify-center transition-all shadow-sm active:scale-95 border border-white/10"
+            title="मोबाईल अ‍ॅप इंस्टॉल करा (Install App)"
+          >
+            <Smartphone className="w-5 h-5 text-amber-300" />
+          </button>
+
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
             className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-gray-950 flex items-center justify-center shadow-md active:scale-95 ring-2 ring-amber-400/40"
@@ -542,6 +552,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           <Sparkles className="w-3 h-3 text-emerald-950" />
           <span>AI चॅट सुरू करा (Ask AI)</span>
+        </button>
+      </div>
+
+      {/* Mobile App Install Card in Drawer */}
+      <div className="mx-3 mb-2 p-2.5 bg-gradient-to-r from-amber-500/20 to-emerald-800/40 rounded-xl border border-amber-400/40 shadow-sm flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-amber-400 text-gray-950 flex items-center justify-center font-bold flex-shrink-0 shadow-sm">
+            <Smartphone className="w-4 h-4" />
+          </div>
+          <div className="min-w-0 leading-tight">
+            <p className="text-xs font-bold text-white truncate">मोबाईल अ‍ॅप स्थापित करा</p>
+            <p className="text-[9px] text-amber-200 truncate">Android & iPhone PWA App</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent('open-pwa-install'))}
+          className="px-2.5 py-1 bg-amber-400 hover:bg-amber-300 text-gray-950 font-black text-[10px] rounded-lg shadow-sm flex items-center gap-1 active:scale-95 flex-shrink-0"
+        >
+          <Download className="w-3 h-3" />
+          <span>Install</span>
         </button>
       </div>
 

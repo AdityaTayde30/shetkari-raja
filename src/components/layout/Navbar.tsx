@@ -20,7 +20,8 @@ import {
   Bot,
   Volume2,
   VolumeX,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Smartphone
 } from 'lucide-react';
 import { FciLogo } from '../common/FciLogo';
 import { NotificationsDropdown } from './NotificationsDropdown';
@@ -136,6 +137,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           <span className="text-[10px] bg-emerald-800 text-white px-1.5 py-0.2 rounded font-mono font-bold">
             {activeMandi.stateCode}
           </span>
+        </button>
+
+        {/* Mobile App Install Button */}
+        <button
+          onClick={() => window.dispatchEvent(new CustomEvent('open-pwa-install'))}
+          className="flex items-center gap-1 px-1.5 sm:px-2 py-1 bg-white/10 hover:bg-white/20 rounded-md text-[11px] sm:text-xs font-bold text-amber-300 border border-amber-400/30 transition-colors shadow-sm"
+          title="मोबाईल अ‍ॅप इंस्टॉल करा (Install App)"
+        >
+          <Smartphone className="w-3.5 h-3.5 text-amber-300" />
+          <span className="hidden md:inline">अ‍ॅप इन्स्टॉल</span>
         </button>
 
         {/* AI Chatbot Pop Launcher Button */}

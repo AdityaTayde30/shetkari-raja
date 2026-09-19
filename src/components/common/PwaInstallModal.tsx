@@ -27,7 +27,11 @@ export const PwaInstallModal: React.FC<{
   const [copied, setCopied] = useState(false);
   const [deviceTab, setDeviceTab] = useState<'android' | 'ios' | 'qr'>('android');
 
-  const localNetworkUrl = `http://${window.location.hostname === 'localhost' ? '10.242.16.156' : window.location.hostname}:3000`;
+  const localNetworkUrl = typeof window !== 'undefined'
+    ? (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://30.0.30.58:3000' 
+        : window.location.origin)
+    : 'http://30.0.30.58:3000';
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {

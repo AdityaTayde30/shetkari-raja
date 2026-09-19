@@ -39,6 +39,7 @@ import { KrishiTransportPage } from './pages/KrishiTransportPage';
 // Admin & Layout Components
 import { Footer } from './components/layout/Footer';
 import { AiChatbotWidget } from './components/common/AiChatbotWidget';
+import { PwaInstallModal } from './components/common/PwaInstallModal';
 import { AdminAuthPage } from './pages/admin/AdminAuthPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 
@@ -55,6 +56,13 @@ export const App: React.FC = () => {
     }
     return false;
   });
+  const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
+
+  useEffect(() => {
+    const handleOpenInstall = () => setShowInstallModal(true);
+    window.addEventListener('open-pwa-install', handleOpenInstall);
+    return () => window.removeEventListener('open-pwa-install', handleOpenInstall);
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -193,6 +201,11 @@ export const App: React.FC = () => {
       <Footer onNavigate={navigate} />
 
       <AiChatbotWidget onNavigate={navigate} />
+      
+      <PwaInstallModal 
+        isOpen={showInstallModal} 
+        onClose={() => setShowInstallModal(false)} 
+      />
     </div>
   );
 };

@@ -29,3 +29,9 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Mobile build outputs
+apk/*.apk
+android/.gradle/
+android/build/
+android/app/build/

@@ -52,12 +52,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(47);
 
   return (
-    <header className="bg-[#0F623D] text-white h-14 fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 shadow-md select-none">
+    <header className="bg-[#0F623D] text-white h-14 fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-2 sm:px-4 shadow-md select-none">
       {/* Left section: Hamburger + Logo + Brand */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3">
         <button 
           onClick={onToggleSidebar}
-          className="p-1.5 hover:bg-white/10 rounded-md transition-all active:scale-95 text-white"
+          className="p-1 sm:p-1.5 hover:bg-white/10 rounded-md transition-all active:scale-95 text-white"
           title="Toggle Navigation Menu"
         >
           <Menu className="w-5 h-5" />
@@ -65,14 +65,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
 
         <div 
           onClick={() => onNavigate('/home')}
-          className="flex items-center gap-2.5 cursor-pointer hover:opacity-95 transition-opacity"
+          className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer hover:opacity-95 transition-opacity"
         >
           <FciLogo size="sm" variant="white" />
           <div className="flex flex-col leading-tight">
-            <span className="font-bold text-base tracking-wide text-white">
+            <span className="font-bold text-sm sm:text-base tracking-wide text-white whitespace-nowrap">
               {t('appName', 'शेतकरी राजा')}
             </span>
-            <span className="text-[9px] text-emerald-200 tracking-wider font-semibold uppercase">
+            <span className="text-[8px] sm:text-[9px] text-emerald-200 tracking-wider font-semibold uppercase hidden md:inline">
               {t('appSubtitle', 'Shetkari Raja Portal')}
             </span>
           </div>
@@ -94,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
       </div>
 
       {/* Right section: System Badges, Quick Portals & Profile */}
-      <div className="flex items-center gap-2 sm:gap-3 text-white">
+      <div className="flex items-center gap-1 sm:gap-2.5 text-white">
         {/* Quick App Icons (as shown in Anna Darpan UI) */}
         <div className="hidden lg:flex items-center gap-2 mr-2 text-[10px] font-medium">
           <button 
@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
         {/* All-India Active Mandi Hub Badge */}
         <button
           onClick={() => onNavigate('/allIndiaProcurement')}
-          className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 rounded-md border border-white/20 text-xs font-semibold text-emerald-100 transition-colors shadow-inner"
+          className="hidden md:flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 rounded-md border border-white/20 text-xs font-semibold text-emerald-100 transition-colors shadow-inner"
           title="All-India Procurement: Switch Mandi / State"
         >
           <MapPin className="w-3.5 h-3.5 text-amber-300 flex-shrink-0" />
@@ -141,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
         {/* AI Chatbot Pop Launcher Button */}
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
-          className="flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-gray-900 rounded-md text-xs font-extrabold transition-all shadow-sm active:scale-95 border border-amber-300 ring-2 ring-amber-400/30"
+          className="flex items-center gap-1 px-1.5 sm:px-2.5 py-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-gray-900 rounded-md text-[11px] sm:text-xs font-extrabold transition-all shadow-sm active:scale-95 border border-amber-300 ring-1 sm:ring-2 ring-amber-400/30"
           title="शेतकरी राजा AI सहाय्यक उघडा (AI Chatbot)"
         >
           <Bot className="w-3.5 h-3.5 text-emerald-950" />
@@ -153,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
         {/* Audio Screen Speaker (वाचन सहाय्यक / Listen to Screen) */}
         <button
           onClick={readCurrentScreen}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold transition-all shadow-sm border ${
+          className={`flex items-center gap-1 px-1.5 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all shadow-sm border ${
             isSpeaking
               ? 'bg-red-500 hover:bg-red-600 text-white border-red-400 animate-pulse'
               : 'bg-white/10 hover:bg-white/20 text-white border-white/20'
@@ -177,11 +177,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
         <div className="relative">
           <button 
             onClick={() => setShowLangMenu(!showLangMenu)}
-            className="px-2.5 py-1 bg-white/10 hover:bg-white/20 rounded-md text-xs font-bold flex items-center gap-1.5 transition-colors border border-white/15"
+            className="px-1.5 sm:px-2.5 py-1 bg-white/10 hover:bg-white/20 rounded-md text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition-colors border border-white/15"
             title="Select Indian Language (१२ भारतीय भाषा)"
           >
             <Languages className="w-3.5 h-3.5 text-amber-300" />
-            <span className="font-semibold text-white">{currentLanguageMeta.nativeName}</span>
+            <span className="font-semibold text-white hidden sm:inline">{currentLanguageMeta.nativeName}</span>
+            <span className="font-semibold text-white sm:hidden text-[10px] uppercase">{currentLanguageMeta.code}</span>
             <ChevronDown className="w-3 h-3 text-emerald-200" />
           </button>
 
@@ -240,10 +241,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
           )}
         </div>
 
-        {/* Accessibility / Advanced Settings */}
+        {/* Accessibility / Advanced Settings (accessible in language menu on mobile) */}
         <button 
           onClick={() => setIsAdvancedModalOpen(true)}
-          className="p-1.5 hover:bg-white/10 rounded-md transition-colors"
+          className="hidden sm:flex p-1.5 hover:bg-white/10 rounded-md transition-colors"
           title="प्रगत भाषा व व्हॉइस सेटिंग्ज (Advanced Language Hub)"
         >
           <Accessibility className="w-4 h-4 text-amber-300" />
@@ -253,7 +254,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
         <div className="relative">
           <button 
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-1.5 hover:bg-white/10 rounded-md transition-colors relative"
+            className="p-1 sm:p-1.5 hover:bg-white/10 rounded-md transition-colors relative"
             title="Procurement Notifications (सूचना)"
           >
             <Bell className="w-4 h-4 opacity-90" />
@@ -280,7 +281,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
               resetDemoData();
             }
           }}
-          className="p-1.5 hover:bg-white/10 rounded-md transition-colors text-emerald-200"
+          className="hidden lg:flex p-1.5 hover:bg-white/10 rounded-md transition-colors text-emerald-200"
           title="Reset Tutorial Demo Data"
         >
           <RefreshCw className="w-4 h-4" />
@@ -290,9 +291,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, onNavigate }) =
         <div className="relative">
           <button 
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center gap-2 pl-2 pr-2 py-1 hover:bg-white/10 rounded-md transition-all text-xs"
+            className="flex items-center gap-1.5 p-1 sm:px-2 py-1 hover:bg-white/10 rounded-md transition-all text-xs"
           >
-            <div className="w-7 h-7 rounded-full bg-white text-[#0F623D] font-bold flex items-center justify-center text-xs shadow-sm">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white text-[#0F623D] font-bold flex items-center justify-center text-[10px] sm:text-xs shadow-sm">
               {currentUser?.initials || 'US'}
             </div>
             <span className="hidden sm:inline font-medium text-emerald-100 text-[11px]">

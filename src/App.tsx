@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useProcurement } from './context/ProcurementContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
+import { MobileBottomNav } from './components/layout/MobileBottomNav';
 
 // Pages
 import { LoginPage } from './pages/LoginPage';
@@ -163,10 +164,11 @@ export const App: React.FC = () => {
           currentRoute={currentRoute}
           isOpen={sidebarOpen}
           onNavigate={navigate}
+          onClose={() => setSidebarOpen(false)}
         />
 
         <main 
-          className={`flex-1 p-4 sm:p-8 transition-all duration-200 ${
+          className={`flex-1 w-full max-w-full overflow-x-hidden p-3 sm:p-6 md:p-8 pb-20 md:pb-8 transition-all duration-200 ${
             sidebarOpen ? 'md:ml-64' : 'ml-0'
           }`}
         >
@@ -182,6 +184,14 @@ export const App: React.FC = () => {
       </div>
 
       <Footer onNavigate={navigate} />
+
+      {/* Persistent Mobile Bottom Navigation Dock */}
+      <MobileBottomNav 
+        currentRoute={currentRoute}
+        onNavigate={navigate}
+        onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+        isSidebarOpen={sidebarOpen}
+      />
 
       <AiChatbotWidget onNavigate={navigate} />
     </div>

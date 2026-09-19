@@ -27,7 +27,8 @@ import {
   Sprout,
   Shield,
   Bot,
-  Sparkles
+  Sparkles,
+  X
 } from 'lucide-react';
 import { DecorativeSwoosh } from '../common/FciLogo';
 import { useLanguage } from '../../context/LanguageContext';
@@ -37,12 +38,14 @@ interface SidebarProps {
   currentRoute: string;
   isOpen: boolean;
   onNavigate: (route: string) => void;
+  onClose?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   currentRoute,
   isOpen,
-  onNavigate
+  onNavigate,
+  onClose
 }) => {
   const { t } = useLanguage();
   const { currentUser } = useProcurement();
@@ -52,7 +55,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [depotReceiptOpen, setDepotReceiptOpen] = useState(true);
   const [reportsOpen, setReportsOpen] = useState(true);
 
-  if (!isOpen) return null;
+  // Wrap navigation so mobile drawer auto-closes on selection
+  const handleNav = (route: string) => {
+    onNavigate(route);
+    if (typeof window !== 'undefined' && window.innerWidth < 768 && onClose) {
+      onClose();
+    }
+  };
 
   const isActive = (route: string) => currentRoute === route;
 
@@ -65,8 +74,37 @@ export const Sidebar: React.FC<SidebarProps> = ({
   `;
 
   return (
-    <aside className="w-64 bg-[#0F623D] text-white fixed top-14 bottom-0 left-0 overflow-y-auto z-30 flex flex-col justify-between select-none border-r border-[#0A4A2D] shadow-xl">
-      <div className="py-2 z-10">
+    <>
+      {/* Mobile Semi-transparent Backdrop Overlay */}
+      {isOpen && (
+        <div 
+          onClick={onClose}
+          className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-35 transition-opacity duration-200"
+          title="डॅशबोर्ड बंद करा"
+        />
+      )}
+
+      <aside 
+        className={`
+          w-64 max-w-[82vw] bg-[#0F623D] text-white fixed top-14 bottom-0 left-0 overflow-y-auto z-40 flex flex-col justify-between select-none border-r border-[#0A4A2D] shadow-2xl transition-transform duration-300 ease-in-out
+          ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+        `}
+      >
+        <div className="py-2 z-10">
+          {/* Mobile Header with Close Button */}
+          <div className="md:hidden flex items-center justify-between px-3 py-2.5 mb-2 bg-black/35 border-b border-white/10">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              <span className="text-xs font-black text-amber-300">शेतकरी राजा साइड मेनू</span>
+            </div>
+            <button 
+              onClick={onClose}
+              className="p-1 px-2 rounded-md bg-white/15 hover:bg-white/25 text-white flex items-center gap-1 text-[11px] font-bold"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>बंद करा</span>
+            </button>
+          </div>
         {/* Role Portal Indicator Badge */}
         <div className="mx-3 mb-2.5 px-3 py-2 bg-black/25 rounded-lg border border-white/15 flex items-center justify-between shadow-inner">
           <div className="flex items-center gap-2">
@@ -85,7 +123,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* 1. Home (Common to both) */}
         <div 
-          onClick={() => onNavigate('/home')}
+          onClick={() => handleNav('/home')}
           className={itemClass('/home')}
         >
           <Home className="w-4 h-4 text-white" />
@@ -94,7 +132,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* 2. All-India Hub (Common to both) */}
         <div 
-          onClick={() => onNavigate('/allIndiaProcurement')}
+          onClick={() => handleNav('/allIndiaProcurement')}
           className={`flex items-center gap-2.5 px-4 py-2 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none my-1 rounded-md mx-2 border ${
             isActive('/allIndiaProcurement')
               ? 'bg-amber-400 text-gray-900 border-amber-300 shadow-md font-extrabold'
@@ -110,7 +148,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* 3. Live APMC Spot Rates (Common to both) */}
         <div 
-          onClick={() => onNavigate('/liveMandiPrices')}
+          onClick={() => handleNav('/liveMandiPrices')}
           className={`flex items-center gap-2.5 px-4 py-2 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none my-1 rounded-md mx-2 border ${
             isActive('/liveMandiPrices')
               ? 'bg-amber-400 text-emerald-950 border-amber-300 shadow-md font-extrabold'
@@ -138,7 +176,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* 4. Sheds and Stacks */}
             <div 
-              onClick={() => onNavigate('/mandiProcurement/stacking')}
+              onClick={() => handleNav('/mandiProcurement/stacking')}
               className={itemClass('/mandiProcurement/stacking')}
             >
               <Warehouse className="w-4 h-4 text-amber-300" />
@@ -147,7 +185,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* 5. Pending Approval List */}
             <div 
-              onClick={() => onNavigate('/mandiProcurement/tokenList')}
+              onClick={() => handleNav('/mandiProcurement/tokenList')}
               className={itemClass('/mandiProcurement/tokenList')}
             >
               <Clock className="w-4 h-4 text-amber-300" />
@@ -156,7 +194,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* Depot Statement of Receipt Report */}
             <div 
-              onClick={() => onNavigate('/reports/depotDSRReport')}
+              onClick={() => handleNav('/reports/depotDSRReport')}
               className={itemClass('/reports/depotDSRReport')}
             >
               <FileText className="w-4 h-4 text-emerald-200" />
@@ -165,7 +203,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* Commercial Gate Pass Exit */}
             <div 
-              onClick={() => onNavigate('/mandiProcurement/gatePassExit')}
+              onClick={() => handleNav('/mandiProcurement/gatePassExit')}
               className={itemClass('/mandiProcurement/gatePassExit')}
             >
               <LogOut className="w-4 h-4 text-emerald-200" />
@@ -174,7 +212,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* Freight & Fleet Hub (Transport for Merchant) */}
             <div 
-              onClick={() => onNavigate('/transport')}
+              onClick={() => handleNav('/transport')}
               className={`flex items-center gap-2.5 px-4 py-2 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none my-1 rounded-md mx-2 border ${
                 isActive('/transport')
                   ? 'bg-amber-400 text-gray-950 border-amber-300 shadow-md font-extrabold'
@@ -212,7 +250,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {mandiProcOpen && (
                 <div className="flex flex-col space-y-0.5">
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/tokenBooking')}
+                    onClick={() => handleNav('/mandiProcurement/tokenBooking')}
                     className={itemClass('/mandiProcurement/tokenBooking')}
                   >
                     <Bookmark className="w-4 h-4" />
@@ -220,7 +258,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/qualityCheck')}
+                    onClick={() => handleNav('/mandiProcurement/qualityCheck')}
                     className={itemClass('/mandiProcurement/qualityCheck')}
                   >
                     <CheckCircle2 className="w-4 h-4" />
@@ -228,7 +266,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/updateWeighment')}
+                    onClick={() => handleNav('/mandiProcurement/updateWeighment')}
                     className={itemClass('/mandiProcurement/updateWeighment')}
                   >
                     <Scale className="w-4 h-4" />
@@ -236,7 +274,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/paymentDetails')}
+                    onClick={() => handleNav('/mandiProcurement/paymentDetails')}
                     className={itemClass('/mandiProcurement/paymentDetails')}
                   >
                     <CreditCard className="w-4 h-4" />
@@ -244,7 +282,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/dispatchToDepot')}
+                    onClick={() => handleNav('/mandiProcurement/dispatchToDepot')}
                     className={itemClass('/mandiProcurement/dispatchToDepot')}
                   >
                     <Truck className="w-4 h-4" />
@@ -252,7 +290,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/tokenList')}
+                    onClick={() => handleNav('/mandiProcurement/tokenList')}
                     className={itemClass('/mandiProcurement/tokenList')}
                   >
                     <ListOrdered className="w-4 h-4" />
@@ -260,7 +298,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/viewMandiBalance')}
+                    onClick={() => handleNav('/mandiProcurement/viewMandiBalance')}
                     className={itemClass('/mandiProcurement/viewMandiBalance')}
                   >
                     <Building2 className="w-4 h-4" />
@@ -268,7 +306,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/switchtomandiuser/284')}
+                    onClick={() => handleNav('/mandiProcurement/switchtomandiuser/284')}
                     className={itemClass('/mandiProcurement/switchtomandiuser/284')}
                   >
                     <Store className="w-4 h-4" />
@@ -280,7 +318,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* 5. AI Quality Grader */}
             <div 
-              onClick={() => onNavigate('/innovation/qualityGrading')}
+              onClick={() => handleNav('/innovation/qualityGrading')}
               className={itemClass('/innovation/qualityGrading')}
             >
               <CheckCircle2 className="w-4 h-4 text-amber-300" />
@@ -303,7 +341,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {depotReceiptOpen && (
                 <div className="flex flex-col space-y-0.5">
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/createToken')}
+                    onClick={() => handleNav('/mandiProcurement/createToken')}
                     className={itemClass('/mandiProcurement/createToken')}
                   >
                     <Bookmark className="w-4 h-4" />
@@ -311,7 +349,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/inWeight')}
+                    onClick={() => handleNav('/mandiProcurement/inWeight')}
                     className={itemClass('/mandiProcurement/inWeight')}
                   >
                     <Scale className="w-4 h-4" />
@@ -319,7 +357,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/recordQuality')}
+                    onClick={() => handleNav('/mandiProcurement/recordQuality')}
                     className={itemClass('/mandiProcurement/recordQuality')}
                   >
                     <Droplet className="w-4 h-4" />
@@ -327,7 +365,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/stacking')}
+                    onClick={() => handleNav('/mandiProcurement/stacking')}
                     className={itemClass('/mandiProcurement/stacking')}
                   >
                     <Layers className="w-4 h-4" />
@@ -335,7 +373,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/outWeight')}
+                    onClick={() => handleNav('/mandiProcurement/outWeight')}
                     className={itemClass('/mandiProcurement/outWeight')}
                   >
                     <Scale className="w-4 h-4" />
@@ -343,7 +381,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/gatePassExit')}
+                    onClick={() => handleNav('/mandiProcurement/gatePassExit')}
                     className={itemClass('/mandiProcurement/gatePassExit')}
                   >
                     <LogOut className="w-4 h-4" />
@@ -351,7 +389,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
 
                   <div 
-                    onClick={() => onNavigate('/mandiProcurement/taToMandiMapping')}
+                    onClick={() => handleNav('/mandiProcurement/taToMandiMapping')}
                     className={itemClass('/mandiProcurement/taToMandiMapping')}
                   >
                     <Users className="w-4 h-4" />
@@ -363,7 +401,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* 7. AI Krishi Advisory */}
             <div 
-              onClick={() => onNavigate('/innovation/agriAdvisor')}
+              onClick={() => handleNav('/innovation/agriAdvisor')}
               className={itemClass('/innovation/agriAdvisor')}
             >
               <Sprout className="w-4 h-4 text-amber-300" />
@@ -372,7 +410,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* 8. Transport & Logistics (कृषी वाहतूक) */}
             <div 
-              onClick={() => onNavigate('/transport')}
+              onClick={() => handleNav('/transport')}
               className={`flex items-center gap-2.5 px-4 py-2 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none my-1 rounded-md mx-2 border ${
                 isActive('/transport')
                   ? 'bg-amber-400 text-gray-950 border-amber-300 shadow-md font-extrabold'
@@ -418,5 +456,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <DecorativeSwoosh position="bottom-left" />
       </div>
     </aside>
+    </>
   );
 };

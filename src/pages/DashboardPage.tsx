@@ -74,7 +74,7 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
       <div 
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="rounded-2xl overflow-hidden shadow-xl text-white relative p-6 sm:p-10 flex flex-col justify-end min-h-[220px] transition-all duration-200 ease-out border border-emerald-500/40 group select-none"
+        className="rounded-2xl overflow-hidden shadow-xl text-white relative p-4 sm:p-6 md:p-10 flex flex-col justify-end min-h-[190px] sm:min-h-[220px] transition-all duration-200 ease-out border border-emerald-500/40 group select-none"
         style={{
           transform: tilt.isHovered 
             ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.012, 1.012, 1.012)`
@@ -97,17 +97,18 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
         )}
 
         {/* Top 3D Floating Controls */}
-        <div className="absolute top-4 right-4 z-20 flex items-center gap-2" style={{ transform: 'translateZ(40px)' }}>
+        <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-2" style={{ transform: 'translateZ(40px)' }}>
           <button
             onClick={(e) => {
               e.stopPropagation();
               setShowFull3DModal(true);
             }}
-            className="px-3 py-1.5 bg-black/40 hover:bg-black/60 text-amber-300 hover:text-amber-200 rounded-full text-xs font-bold transition-all backdrop-blur-md border border-amber-300/40 shadow-lg flex items-center gap-1.5 active:scale-95"
+            className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-black/40 hover:bg-black/60 text-amber-300 hover:text-amber-200 rounded-full text-xs font-bold transition-all backdrop-blur-md border border-amber-300/40 shadow-lg flex items-center gap-1.5 active:scale-95"
             title="Open Full 3D Panoramic Landscape View"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>3D Panoramic View</span>
+            <span className="hidden sm:inline">3D Panoramic View</span>
+            <span className="sm:hidden text-[11px]">3D View</span>
             <Maximize2 className="w-3 h-3 ml-0.5" />
           </button>
         </div>
@@ -340,9 +341,9 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           <p className="text-xs text-gray-500">{t('execDashboardSubtitle', 'Real-time surveillance of Mandi inwards, storage utilization & quality analysis')}</p>
         </div>
 
-        <div className="flex items-center gap-3 bg-gray-50 px-4 py-2 rounded-md border border-gray-200 text-xs font-semibold text-gray-700">
-          <Calendar className="w-4 h-4 text-[#0F623D]" />
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 bg-gray-50 px-3 sm:px-4 py-2 rounded-md border border-gray-200 text-xs font-semibold text-gray-700">
+          <Calendar className="w-4 h-4 text-[#0F623D] flex-shrink-0" />
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <span>{t('startDate', 'Start Date')}: <strong className="text-gray-900">{startDate}</strong></span>
             <span className="text-gray-400">|</span>
             <span>{t('endDate', 'End Date')}: <strong className="text-gray-900">{endDate}</strong></span>

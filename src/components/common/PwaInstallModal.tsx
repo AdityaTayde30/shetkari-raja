@@ -252,16 +252,18 @@ export const PwaInstallModal: React.FC<{
           <div className="space-y-3 bg-gray-50 p-4 rounded-2xl border border-gray-200 text-xs">
             <div className="text-center space-y-2">
               <div className="inline-block p-3 bg-white rounded-xl shadow-md border border-gray-200">
-                {/* Visual QR Code Display */}
-                <div className="w-36 h-36 mx-auto bg-emerald-900 text-white flex flex-col items-center justify-center rounded-lg p-2 relative overflow-hidden">
-                  <QrCode className="w-24 h-24 text-amber-300" />
-                  <span className="text-[9px] font-mono text-emerald-200 mt-1 font-black tracking-widest">
-                    SCAN WITH PHONE
-                  </span>
+                {/* Visual Scannable QR Code Display */}
+                <div className="w-40 h-40 mx-auto bg-white flex flex-col items-center justify-center rounded-xl p-1 relative overflow-hidden border border-emerald-300 shadow-inner">
+                  <img 
+                    src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(localNetworkUrl)}`}
+                    alt="Scan QR to open app on mobile" 
+                    className="w-full h-full object-contain rounded-lg"
+                    loading="lazy"
+                  />
                 </div>
               </div>
               <p className="text-[11px] text-gray-600 font-semibold">
-                आपल्या मोबाईल कॅमेऱ्याने किंवा गुगल लेन्सने हा क्यूआर कोड स्कॅन करा
+                आपल्या मोबाईल कॅमेऱ्याने किंवा गुगल लेन्सने (Google Lens) हा QR कोड स्कॅन करा आणि थेट उघडा
               </p>
             </div>
 

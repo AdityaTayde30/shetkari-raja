@@ -230,10 +230,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-[#0F623D] font-sans">
+    <div className="min-h-screen w-full flex flex-col bg-[#0F623D] font-sans max-w-full overflow-x-hidden">
       <div className="flex-1 w-full flex flex-col md:flex-row">
         {/* Left Branding Hero Section with Farmer & Nature Background */}
-        <div className="md:w-7/12 login-hero-bg text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+        <div className="md:w-7/12 login-hero-bg text-white p-4 sm:p-6 md:p-12 flex flex-col justify-between relative overflow-hidden">
         {/* Top utilities */}
         <div className="flex flex-wrap items-center gap-2 z-20">
           {/* Audio Screen Speaker */}
@@ -363,33 +363,33 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
         </div>
 
         {/* Center Content */}
-        <div className="my-auto py-12 max-w-xl z-10">
-          <div className="mb-6 flex items-center gap-4">
-            <FciLogo size="xl" variant="white" />
-            <div className="h-14 w-[1px] bg-white/30 hidden sm:block"></div>
+        <div className="my-auto py-3 md:py-12 max-w-xl z-10">
+          <div className="mb-3 md:mb-6 flex items-center gap-3 md:gap-4">
+            <FciLogo size="xl" variant="white" className="w-12 h-12 md:w-16 md:h-16 flex-shrink-0" />
+            <div className="h-12 md:h-14 w-[1px] bg-white/30 hidden sm:block"></div>
             <div>
-              <p className="text-xs uppercase tracking-widest text-emerald-200 font-semibold">{t('govtOfIndia', 'Government of India')}</p>
-              <h2 className="text-lg font-bold tracking-wide">{t('fciHindi', 'भारतीय खाद्य निगम')}</h2>
-              <p className="text-xs text-emerald-100">{t('foodCorpOfIndia', 'Food Corporation of India')}</p>
+              <p className="text-[10px] md:text-xs uppercase tracking-widest text-emerald-200 font-semibold">{t('govtOfIndia', 'Government of India')}</p>
+              <h2 className="text-base md:text-lg font-bold tracking-wide">{t('fciHindi', 'भारतीय खाद्य निगम')}</h2>
+              <p className="text-[10px] md:text-xs text-emerald-100">{t('foodCorpOfIndia', 'Food Corporation of India')}</p>
             </div>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-2 md:mb-4 tracking-tight leading-tight">
             {t('sabkoAnn', 'सबको अन्न सबको जीवन')}
           </h1>
 
-          <div className="mb-4">
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+          <div className="mb-2 md:mb-4">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-1 md:mb-2">
               {t('welcomeTitle', 'Welcome To शेतकरी राजा')}
             </h3>
-            <div className="w-16 h-1 bg-[#E75B26] rounded-full mb-4"></div>
+            <div className="w-16 h-1 bg-[#E75B26] rounded-full mb-2 md:mb-4"></div>
           </div>
 
-          <p className="text-emerald-50 text-sm leading-relaxed mb-6 font-light">
+          <p className="hidden md:block text-emerald-50 text-sm leading-relaxed mb-6 font-light">
             {t('loginHeroDesc', 'शेतकरी राजा is a digital portal designed to bring transparency, efficiency, and empowerment to farmers and mandis under the Food Corporation of India (FCI) framework. It provides a real-time view of food stocks, procurement, and supply chain operations, ensuring that every grain reaches its destination with trust and accuracy.')}
           </p>
 
-          <div className="flex flex-wrap gap-2 text-xs">
+          <div className="hidden md:flex flex-wrap gap-2 text-xs">
             <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">{t('realtimeMandiFlow', '✓ Real-time Mandi Flow')}</span>
             <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">{t('directFarmerPayment', '✓ Direct Farmer Token & Payment')}</span>
             <span className="px-3 py-1 bg-white/10 rounded-full border border-white/20 font-medium">{t('automatedDepot', '✓ Automated Depot Weighbridge & Stacking')}</span>
@@ -397,7 +397,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
         </div>
 
         {/* Footer info */}
-        <div className="text-xs text-emerald-200/80 z-10 flex items-center justify-between">
+        <div className="text-xs text-emerald-200/80 z-10 hidden md:flex items-center justify-between">
           <p>{t('fciCopyright', '© Food Corporation of India. All rights reserved.')}</p>
           <p className="font-mono">Portal: uat.shetkariraja.gov.in</p>
         </div>
@@ -408,7 +408,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
       </div>
 
         {/* Right Login Box Section */}
-        <div className="md:w-5/12 bg-white flex flex-col justify-center items-center p-6 sm:p-12 relative shadow-2xl">
+        <div className="md:w-5/12 bg-white flex flex-col justify-center items-center p-4 sm:p-8 md:p-12 relative shadow-2xl w-full max-w-full overflow-x-hidden">
           <div className="w-full max-w-md">
             {/* Top Logo */}
             <div className="flex flex-col items-center mb-6">

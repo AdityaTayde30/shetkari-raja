@@ -223,8 +223,26 @@ const INITIAL_DEPOT_RECEIPTS: DepotReceipt[] = [
 const ProcurementContext = createContext<ProcurementContextType | undefined>(undefined);
 
 export const ProcurementProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentUser, setCurrentUser] = useState<User | null>(() => USERS.farmer);
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    return sessionStorage.getItem('shetkari_auth_session') === 'true';
+  });
+
+  const [currentUser, setCurrentUser] = useState<User | null>(() => {
+    const isAuth = sessionStorage.getItem('shetkari_auth_session') === 'true';
+    if (!isAuth) {
+      return null;
+    }
+    const savedRole = (sessionStorage.getItem('shetkari_auth_role') as UserRole) || 'farmer';
+    const savedUserStr = sessionStorage.getItem('shetkari_auth_user');
+    if (savedUserStr) {
+      try {
+        return JSON.parse(savedUserStr);
+      } catch {
+        // fallback
+      }
+    }
+    return USERS[savedRole] || USERS.farmer;
+  });
   
   const [tokens, setTokens] = useState<MandiToken[]>(() => {
     const saved = localStorage.getItem(`${STORAGE_KEY}_tokens`);
@@ -284,26 +302,32 @@ export const ProcurementProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   const login = (role: UserRole, customUser?: Partial<User>) => {
     const base = USERS[role] || USERS.farmer;
-    if (customUser) {
-      setCurrentUser({
-        ...base,
-        ...customUser,
-        role,
-        roleName: role === 'merchant' ? 'Merchant (व्यापारी)' : 'Farmer (शेतकरी)'
-      });
-    } else {
-      setCurrentUser(base);
-    }
+    const user: User = customUser ? {
+      ...base,
+      ...customUser,
+      role,
+      roleName: role === 'merchant' ? 'Merchant (व्यापारी)' : 'Farmer (शेतकरी)'
+    } : base;
+    setCurrentUser(user);
     setIsAuthenticated(true);
+    sessionStorage.setItem('shetkari_auth_session', 'true');
+    sessionStorage.setItem('shetkari_auth_role', role);
+    sessionStorage.setItem('shetkari_auth_user', JSON.stringify(user));
   };
 
   const logout = () => {
     setCurrentUser(null);
     setIsAuthenticated(false);
+    sessionStorage.removeItem('shetkari_auth_session');
+    sessionStorage.removeItem('shetkari_auth_role');
+    sessionStorage.removeItem('shetkari_auth_user');
   };
 
   const switchRole = (role: UserRole) => {
-    setCurrentUser(USERS[role]);
+    const user = USERS[role] || USERS.farmer;
+    setCurrentUser(user);
+    sessionStorage.setItem('shetkari_auth_role', role);
+    sessionStorage.setItem('shetkari_auth_user', JSON.stringify(user));
   };
 
   const bookToken = (tokenData: Omit<MandiToken, 'id' | 'status'>): MandiToken => {

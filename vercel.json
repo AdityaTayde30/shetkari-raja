@@ -1,0 +1,19 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/api/datagov/(.*)",
+      "destination": "https://api.data.gov.in/$1"
+    },
+    {
+      "source": "/api/roboflow/(.*)",
+      "destination": "https://detect.roboflow.com/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

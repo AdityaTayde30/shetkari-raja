@@ -1,0 +1,8 @@
+android/
+apk/
+node_modules/
+.git/
+.vscode/
+screenshots/
+DTL/
+*.apk

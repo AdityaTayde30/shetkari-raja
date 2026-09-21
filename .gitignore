@@ -35,3 +35,6 @@ apk/*.apk
 android/.gradle/
 android/build/
 android/app/build/
+
+# Unrelated local directories
+DTL/

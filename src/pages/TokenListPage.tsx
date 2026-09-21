@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
-import { Search, PlusCircle, CheckCircle, Scale, CreditCard, RefreshCw, Database, Cloud } from 'lucide-react';
+import { Search, PlusCircle, CheckCircle, Scale, CreditCard, RefreshCw, Database, Cloud, Radio } from 'lucide-react';
 import { FarmerPaymentSlipModal } from '../components/slips/FarmerPaymentSlipModal';
 import { MandiToken } from '../types';
 import { fetchAppointmentBookings } from '../lib/supabaseClient';
@@ -163,7 +163,25 @@ export const TokenListPage: React.FC<{ onNavigate: (route: string) => void }> = 
                   </td>
                   <td className="p-3 text-center">{getStatusBadge(tok.status)}</td>
                   <td className="p-3 text-right">
-                    <div className="flex items-center justify-end gap-1.5">
+                    <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                      <button
+                        onClick={() => onNavigate('/mandiProcurement/liveQueue')}
+                        className="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded font-bold text-[10px] flex items-center gap-1 border border-red-200"
+                        title="थेट रांग स्थिती तपासा"
+                      >
+                        <Radio className="w-2.5 h-2.5 text-red-600 animate-pulse" />
+                        <span>रांग</span>
+                      </button>
+
+                      <button
+                        onClick={() => onNavigate('/mandiProcurement/paymentStatus')}
+                        className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-[#0F623D] rounded font-bold text-[10px] flex items-center gap-1 border border-emerald-200"
+                        title="पेमेंट स्थिती व जमा पावती"
+                      >
+                        <CreditCard className="w-2.5 h-2.5 text-[#0F623D]" />
+                        <span>पेमेंट</span>
+                      </button>
+
                       {tok.status === 'BOOKED' && (
                         <button
                           onClick={() => onNavigate('/mandiProcurement/qualityCheck')}

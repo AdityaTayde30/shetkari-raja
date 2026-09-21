@@ -15,6 +15,8 @@ import { PaymentDetailsPage } from './pages/PaymentDetailsPage';
 import { ViewMandiBalancePage } from './pages/ViewMandiBalancePage';
 import { DispatchToDepotPage } from './pages/DispatchToDepotPage';
 import { TokenListPage } from './pages/TokenListPage';
+import { LiveQueuePositionPage } from './pages/LiveQueuePositionPage';
+import { PaymentStatusPage } from './pages/PaymentStatusPage';
 import { 
   DepotCreateTokenPage,
   DepotInWeightPage,
@@ -140,6 +142,10 @@ export const App: React.FC = () => {
         return <DepotDsrReportPage onNavigate={navigate} />;
       case '/mandiProcurement/tokenList':
         return <TokenListPage onNavigate={navigate} />;
+      case '/mandiProcurement/liveQueue':
+        return <LiveQueuePositionPage onNavigate={navigate} />;
+      case '/mandiProcurement/paymentStatus':
+        return <PaymentStatusPage onNavigate={navigate} />;
       case '/mandiProcurement/switchtomandiuser/284':
         return <MandiProfilePage onNavigate={navigate} />;
       case '/mandiProcurement/taToMandiMapping':

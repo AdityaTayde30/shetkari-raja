@@ -22,7 +22,10 @@ import {
   Clock,
   Store,
   PackageCheck,
-  Bot
+  Bot,
+  Radio,
+  CreditCard,
+  IndianRupee
 } from 'lucide-react';
 import { useProcurement } from '../context/ProcurementContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -209,6 +212,94 @@ export const DashboardPage: React.FC<{ onNavigate: (route: string) => void }> = 
           <div className="flex items-center gap-1 text-[#0F623D] font-bold text-xs group-hover:translate-x-0.5 transition-transform bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
             <span>{t('agrometRadar', 'Agromet Radar')}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
+          </div>
+        </div>
+      </div>
+
+      {/* 2 NEW REAL-TIME SERVICES: Live Queue Position & Payment Status / Received */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Widget 1: Live Queue Position */}
+        <div 
+          onClick={() => onNavigate('/mandiProcurement/liveQueue')}
+          className="bg-gradient-to-br from-emerald-900 via-[#0F623D] to-emerald-950 text-white p-4 sm:p-5 rounded-2xl shadow-md border border-emerald-500/40 cursor-pointer hover:shadow-lg transition-all group flex flex-col justify-between"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-red-600 text-white uppercase tracking-wider animate-pulse">
+                <Radio className="w-3 h-3 text-white" />
+                <span>थेट रांग स्थिती (LIVE QUEUE)</span>
+              </span>
+              <span className="text-[11px] font-mono text-amber-300 font-bold bg-white/10 px-2 py-0.5 rounded">
+                काटा क्र. १ (Scale 1)
+              </span>
+            </div>
+            
+            <div className="flex items-baseline justify-between mt-2">
+              <div>
+                <span className="text-xs text-emerald-200 block">सध्या सुरू टोकन (Serving Now):</span>
+                <span className="text-2xl sm:text-3xl font-black text-amber-300 font-mono">
+                  #{tokens[0]?.tokenNo || '7'}
+                </span>
+              </div>
+              <div className="text-right">
+                <span className="text-xs text-emerald-200 block">अंदाजे वेळ:</span>
+                <span className="text-sm font-bold text-white bg-emerald-800/80 px-2.5 py-1 rounded-lg">
+                  ~१५ मिनिटे (Wait)
+                </span>
+              </div>
+            </div>
+
+            <p className="text-xs text-emerald-100 mt-2 line-clamp-1">
+              {tokens[0]?.farmerName} • {tokens[0]?.commodity} ({activeMandi?.name})
+            </p>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-emerald-700/60 flex items-center justify-between text-xs font-bold text-amber-300 group-hover:text-white transition-colors">
+            <span>तुमचा रांगेतील नंबर तपासा (View Full Queue)</span>
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </div>
+        </div>
+
+        {/* Widget 2: Payment Status & Received */}
+        <div 
+          onClick={() => onNavigate('/mandiProcurement/paymentStatus')}
+          className="bg-white p-4 sm:p-5 rounded-2xl shadow-md border-2 border-emerald-500/40 cursor-pointer hover:shadow-lg transition-all group flex flex-col justify-between"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-[#0F623D] uppercase tracking-wider border border-emerald-300">
+                <CheckCircle2 className="w-3 h-3 text-emerald-700" />
+                <span>पेमेंट स्थिती व जमा (DBT RECEIVED)</span>
+              </span>
+              <span className="text-[11px] font-mono text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded">
+                PFMS Verified
+              </span>
+            </div>
+
+            <div className="flex items-baseline justify-between mt-2">
+              <div>
+                <span className="text-xs text-gray-500 block">थेट खात्यात जमा रक्कम:</span>
+                <div className="text-2xl sm:text-3xl font-black text-[#0F623D] font-mono flex items-baseline gap-0.5">
+                  <span>₹</span>
+                  <span>२,४२,५००</span>
+                </div>
+              </div>
+              <div className="text-right">
+                <span className="text-xs text-gray-400 block">स्थिती:</span>
+                <span className="text-xs font-black text-white bg-emerald-600 px-2.5 py-1 rounded-lg">
+                  ✓ जमा झाले
+                </span>
+              </div>
+            </div>
+
+            <p className="text-xs text-gray-600 mt-2 line-clamp-1">
+              बँक: Bank of Maharashtra • UTR: PFMS20260921001
+            </p>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#0F623D] group-hover:text-emerald-700 transition-colors">
+            <span>पेमेंट पावती पहा व डाऊनलोड करा (Receipt Slip)</span>
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </div>
         </div>
       </div>

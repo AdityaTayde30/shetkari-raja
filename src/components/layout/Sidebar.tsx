@@ -32,7 +32,8 @@ import {
   ChevronsRight,
   Menu,
   Smartphone,
-  Download
+  Download,
+  Radio
 } from 'lucide-react';
 import { DecorativeSwoosh } from '../common/FciLogo';
 import { useLanguage } from '../../context/LanguageContext';
@@ -73,6 +74,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const farmerRailItems = [
     { route: '/home', icon: <Home className="w-5 h-5" />, title: t('home', 'मुख्यपृष्ठ (Home)') },
+    { route: '/mandiProcurement/liveQueue', icon: <Radio className="w-5 h-5 text-amber-300" />, title: 'थेट रांग स्थिती (Live Queue)' },
+    { route: '/mandiProcurement/paymentStatus', icon: <CreditCard className="w-5 h-5 text-emerald-300" />, title: 'पेमेंट स्थिती व जमा रक्कम' },
     { route: '/allIndiaProcurement', icon: <Globe className="w-5 h-5" />, title: t('allIndiaHub', 'अखिल भारतीय खरेदी केंद्र') },
     { route: '/liveMandiPrices', icon: <Scale className="w-5 h-5" />, title: t('spotPrices', 'थेट बाजार भाव (APMC Spot Rates)') },
     { route: '/mandiProcurement/tokenBooking', icon: <Store className="w-5 h-5" />, title: t('mandiProcurement', 'मंडी खरेदी प्रक्रिया') },
@@ -353,6 +356,38 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
               {mandiProcOpen && (
                 <div className="flex flex-col space-y-0.5">
+                  {/* 1. Live Queue Tracker (Primary Farmer Feature) */}
+                  <div 
+                    onClick={() => handleNav('/mandiProcurement/liveQueue')}
+                    className={`flex items-center justify-between px-4 py-2.5 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none rounded-r-full my-0.5 ${
+                      isActive('/mandiProcurement/liveQueue')
+                        ? 'bg-amber-400 text-gray-950 font-black shadow-md'
+                        : 'text-amber-300 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Radio className="w-4 h-4 text-red-400 animate-pulse" />
+                      <span>थेट रांग स्थिती (Live Queue)</span>
+                    </div>
+                    <span className="text-[9px] bg-red-600 text-white px-1.5 py-0.2 rounded-full font-black">LIVE</span>
+                  </div>
+
+                  {/* 2. Payment Status & Received (DBT/PFMS) */}
+                  <div 
+                    onClick={() => handleNav('/mandiProcurement/paymentStatus')}
+                    className={`flex items-center justify-between px-4 py-2.5 text-xs font-bold transition-all duration-150 relative cursor-pointer select-none rounded-r-full my-0.5 ${
+                      isActive('/mandiProcurement/paymentStatus')
+                        ? 'bg-amber-400 text-gray-950 font-black shadow-md'
+                        : 'text-emerald-200 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <CreditCard className="w-4 h-4 text-emerald-300" />
+                      <span>पेमेंट स्थिती व जमा रक्कम</span>
+                    </div>
+                    <span className="text-[9px] bg-emerald-700 text-amber-300 px-1.5 py-0.2 rounded-full font-black">DBT</span>
+                  </div>
+
                   <div 
                     onClick={() => handleNav('/mandiProcurement/tokenBooking')}
                     className={itemClass('/mandiProcurement/tokenBooking')}
